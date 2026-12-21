@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Portal de notícias de IA — nomes e skills abertas de grandes marcas</title>
-<meta name="description" content="Portal de notícias: quem trabalha em grandes marcas de IA e abriu skills, com analogia simples, contexto aplicado e o essencial de cada matéria.">
+<title>Portal de notícias de IA — repositórios, skills e o que vale testar</title>
+<meta name="description" content="Notícias de IA para o profissional aplicado: consequência primeiro, termo explicado, prova com fonte oficial, risco dito e regra de bolso em cada matéria.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -51,8 +51,6 @@ a{color:inherit}code,.mono{overflow-wrap:anywhere}
   background:var(--yellow);color:var(--yellow-ink);transition:transform .15s}
 .btn:hover{transform:translateY(-1px)}
 .btn.ghost{background:transparent;color:var(--on-black);border-color:#555}
-.btn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.btn.light{background:var(--surface);border-color:var(--ink);color:var(--ink)}
 .cover-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .cover-stats div{border:1px solid #333;border-radius:12px;padding:10px 14px;background:#181818}
 .cover-stats b{display:block;font-size:1.3rem;line-height:1.1}
@@ -75,11 +73,11 @@ a{color:inherit}code,.mono{overflow-wrap:anywhere}
 /* ---------- Layout do portal ---------- */
 .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;padding:36px 0 8px}
 @media(min-width:980px){.layout{grid-template-columns:minmax(0,1fr) 320px}}
-section{padding:26px 0 6px;scroll-margin-top:200px}
+section{padding:26px 0 6px;scroll-margin-top:210px}
 h2{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(1.7rem,4.4vw,2.4rem);line-height:1.12;margin:0 0 8px}
 h2 .bar{display:inline-block;width:.5em;height:.5em;background:var(--yellow);margin-right:.35em}
 .sub{color:var(--muted);max-width:70ch;margin:0 0 22px}
-aside .side{position:sticky;top:196px;display:flex;flex-direction:column;gap:16px}
+aside .side{position:sticky;top:206px;display:flex;flex-direction:column;gap:16px}
 .side-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
 .side-box h3{margin:0 0 12px;font-size:1.02rem}
 .side-box p{margin:0 0 12px;color:var(--muted);font-size:.93rem}
@@ -103,7 +101,6 @@ aside .side{position:sticky;top:196px;display:flex;flex-direction:column;gap:16p
   font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:12px}
 .cat{background:var(--yellow);color:var(--yellow-ink);font-weight:600;border-radius:999px;padding:3px 11px}
 .post h3{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(1.45rem,3.6vw,1.95rem);line-height:1.16;margin:0 0 10px}
-.post h3 a{text-decoration:none}
 .post .dek{font-size:1.04rem;color:var(--muted);margin:0 0 16px;max-width:66ch}
 .who{display:flex;gap:14px;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:16px}
 .mono-badge{flex:none;width:50px;height:50px;border-radius:14px;background:var(--black);color:var(--on-black);
@@ -120,6 +117,22 @@ aside .side{position:sticky;top:196px;display:flex;flex-direction:column;gap:16p
   border-bottom:3px solid var(--yellow);word-break:break-all}
 .repo-link:hover{background:var(--yellow);color:var(--yellow-ink)}
 .lic{font-family:"IBM Plex Mono",monospace;font-size:.79rem;color:var(--muted)}
+.regra{display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border-radius:12px;padding:14px 16px;margin:16px 0 4px;font-size:.97rem}
+.regra b{flex:none;font-family:"IBM Plex Mono",monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;background:var(--ink);color:var(--bg);border-radius:7px;padding:4px 9px;margin-top:2px}
+
+/* ---------- Auditoria de repositório ---------- */
+.audit{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:18px 0 4px}
+@media(min-width:760px){.audit{grid-template-columns:150px minmax(0,1fr)}}
+.score{background:var(--black);color:var(--on-black);border-radius:14px;padding:18px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.score b{font-size:2.2rem;line-height:1}
+.score span{font-family:"IBM Plex Mono",monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:#b9b9b2}
+.score .verdict{margin-top:10px;background:var(--yellow);color:var(--yellow-ink);font-weight:800;border-radius:999px;padding:5px 12px;font-size:.85rem;text-transform:none;letter-spacing:0;font-family:"Archivo",sans-serif}
+.audit-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+@media(min-width:560px){.audit-grid{grid-template-columns:1fr 1fr}}
+.audit-grid div{padding:12px 16px;border-bottom:1px solid var(--line);font-size:.93rem}
+.audit-grid div:nth-last-child(-n+2){border-bottom:0}
+@media(max-width:559px){.audit-grid div:nth-last-child(2){border-bottom:1px solid var(--line)}}
+.audit-grid b{display:block;font-family:"IBM Plex Mono",monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:3px}
 
 /* ---------- Balões explicativos ---------- */
 .baloes{margin:18px 0 4px}
@@ -137,10 +150,10 @@ aside .side{position:sticky;top:196px;display:flex;flex-direction:column;gap:16p
 .balao b{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
 .balao p{margin:0}
 .balao code{font-family:"IBM Plex Mono",monospace;font-size:.85em;background:var(--surface2);padding:1px 6px;border-radius:6px}
-.empty{display:none;background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);padding:28px;text-align:center;color:var(--muted)}
+.empty{display:none;background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);padding:28px;text-align:center;color:var(--muted);margin-top:16px}
 .empty.show{display:block}
 
-/* ---------- Manchete ---------- */
+/* ---------- Manchete e método ---------- */
 .manchete{background:var(--black);color:var(--on-black);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
 .manchete .meta{color:#b9b9b2}
 .manchete h3{color:var(--on-black);font-size:clamp(1.7rem,4.6vw,2.5rem)}
@@ -153,6 +166,15 @@ aside .side{position:sticky;top:196px;display:flex;flex-direction:column;gap:16p
 .frente h4{margin:0 0 8px;font-size:1.05rem}
 .frente p{margin:0;color:#c9c9c2;font-size:.94rem}
 .frente code{font-family:"IBM Plex Mono",monospace;font-size:.85em;color:var(--yellow)}
+.manchete .regra{background:#181818;border:1px solid #383838;color:#f2f2ee}
+.manchete .regra b{background:var(--yellow);color:var(--yellow-ink)}
+.method{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.method h3{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:1.5rem;margin:0 0 8px}
+.method p{margin:0 0 14px;max-width:70ch}
+.method .steps{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.method .steps span{font-family:"IBM Plex Mono",monospace;font-size:.8rem;border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:600}
+.method .steps span b{background:var(--yellow);color:var(--yellow-ink);border-radius:50%;display:inline-grid;place-items:center;width:20px;height:20px;margin-right:7px;font-size:.72rem}
+.method .ref{font-size:.92rem;color:var(--muted)}
 
 /* ---------- Plantão das empresas ---------- */
 .briefs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
@@ -167,7 +189,8 @@ aside .side{position:sticky;top:196px;display:flex;flex-direction:column;gap:16p
 .brief p b{color:var(--ink)}
 .brief code{font-family:"IBM Plex Mono",monospace;font-size:.84em;background:var(--surface2);padding:1px 6px;border-radius:6px;color:var(--ink)}
 .brief .balao{margin-top:20px}
-.brief .repo-link{font-size:.92rem;margin-top:10px}
+.brief .repo-link{font-size:.92rem;margin-top:12px}
+.brief .regra{font-size:.9rem}
 
 /* ---------- Lacunas e fontes ---------- */
 .warn{background:var(--warn-bg);border:1.5px solid var(--warn-line);border-radius:var(--radius);padding:22px}
@@ -182,7 +205,6 @@ aside .side{position:sticky;top:196px;display:flex;flex-direction:column;gap:16p
 .fontes a{display:inline-flex;align-items:center;min-height:36px;color:var(--on-black);text-decoration:none;border-bottom:2px solid #444;word-break:break-all}
 .fontes a:hover{border-bottom-color:var(--yellow);color:var(--yellow)}
 .fontes .who{color:#9a9a93;font-family:"IBM Plex Mono",monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;display:block;margin-top:10px}
-
 </style>
 </head>
 <body>
@@ -191,19 +213,19 @@ aside .side{position:sticky;top:196px;display:flex;flex-direction:column;gap:16p
 <header class="cover">
   <div class="wrap">
     <p class="kicker">Portal de notícias · IA aplicada · 21 de dezembro de 2026</p>
-    <h1>Notícia de IA que dá para entender<span class="dot">.</span></h1>
-    <p class="lead">Quem trabalha em grandes marcas de IA e desenvolvimento abriu skills para qualquer pessoa usar. Aqui cada matéria vem com fonte, em português direto — e balões que explicam o termo complicado sem enrolar.</p>
-    <p class="byline">Matérias com <b>vínculo, licença e adoção conferidos</b> nas fontes. O que a pesquisa não confirmou aparece como lacuna, sem chute.</p>
+    <h1>IA trabalhando, sem você virar refém da ferramenta<span class="dot">.</span></h1>
+    <p class="lead">Para o profissional aplicado que quer IA na rotina sem perder custo, segurança e critério. Cada notícia abre pela consequência, explica o termo, mostra a prova com fonte oficial, diz o risco e fecha com uma regra de bolso.</p>
+    <p class="byline">Nesta edição: <b>12 repositórios acima de 50 mil stars auditados</b>, as pessoas de grandes marcas que abriram skills e o plantão das empresas — com <b>link da fonte oficial em cada matéria</b>.</p>
     <div class="cover-cta">
-      <a class="btn" href="#noticias">Ler as notícias</a>
-      <a class="btn ghost" href="#empresas">Plantão das empresas</a>
+      <a class="btn" href="#repositorios">Ver os repositórios auditados</a>
+      <a class="btn ghost" href="#noticias">Ler as notícias</a>
       <a class="btn ghost" href="#fontes">Ver as fontes</a>
     </div>
     <div class="cover-stats">
+      <div><b>12 repos</b><span>acima de 50 mil stars, auditados</span></div>
       <div><b>10 matérias</b><span>pessoas e o que abriram</span></div>
       <div><b>12 notas</b><span>plantão das empresas</span></div>
-      <div><b>3 balões</b><span>analogia, prática e essencial</span></div>
-      <div><b>21 dez 2026</b><span>fontes conferidas</span></div>
+      <div><b>Fonte oficial</b><span>link clicável em cada matéria</span></div>
     </div>
   </div>
 </header>
@@ -212,17 +234,19 @@ aside .side{position:sticky;top:196px;display:flex;flex-direction:column;gap:16p
   <div class="wrap">
     <label class="search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      <input id="q" type="search" placeholder="Buscar nome, empresa ou skill — ex.: Notion, grill-me, Vercel…" aria-label="Buscar nome, empresa ou skill">
+      <input id="q" type="search" placeholder="Buscar nome, empresa, repositório ou termo — ex.: n8n, grill-me, agente…" aria-label="Buscar nome, empresa, repositório ou termo">
     </label>
     <div class="chips" role="group" aria-label="Filtrar matérias">
       <button class="chip" data-filter="todos" aria-pressed="true">Todas</button>
+      <button class="chip" data-filter="repo" aria-pressed="false">Repositórios +50k</button>
       <button class="chip" data-filter="pessoa" aria-pressed="false">Pessoas</button>
       <button class="chip" data-filter="empresa" aria-pressed="false">Empresas</button>
       <button class="chip" data-filter="nicho" aria-pressed="false">Nicho</button>
     </div>
     <nav class="navlinks" aria-label="Seções do portal">
-      <a href="#manchete">Manchete</a><a href="#noticias">Notícias</a><a href="#empresas">Empresas</a>
-      <a href="#transparencia">Lacunas</a><a href="#fontes">Fontes</a><button class="chip" id="theme-toggle" type="button" aria-pressed="false">Tema escuro</button>
+      <a href="#manchete">Manchete</a><a href="#repositorios">Repositórios +50k</a><a href="#noticias">Notícias</a>
+      <a href="#empresas">Empresas</a><a href="#transparencia">Lacunas</a><a href="#fontes">Fontes</a>
+      <button class="chip" id="theme-toggle" type="button" aria-pressed="false">Tema escuro</button>
     </nav>
   </div>
 </div>
@@ -234,334 +258,607 @@ aside .side{position:sticky;top:196px;display:flex;flex-direction:column;gap:16p
   <article class="manchete">
     <p class="meta" style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px">
       <span class="cat">Manchete</span><span>Leitura rápida · 2 min</span></p>
-    <h3 style="font-family:'Newsreader',Georgia,serif;font-weight:600;line-height:1.14;margin:0 0 10px">O maior retorno não está nos pacotes gigantes. Está em três frentes simples.</h3>
-    <p class="dek" style="margin:0;max-width:66ch">Para quem usa Notion, Google Sheets, sites e automação, comece por aqui. Pacotes como <span class="mono">pstack</span> e <span class="mono">gstack</span> valem como leitura de princípios, não adoção integral.</p>
+    <h3 style="font-family:'Newsreader',Georgia,serif;font-weight:600;line-height:1.14;margin:0 0 10px">Star não é qualidade. Dois repositórios acima de 55 mil stars estão arquivados — e a auditoria separa o que vale testar do que é só vitrine.</h3>
+    <p class="dek" style="margin:0;max-width:66ch">Auditamos 12 repositórios novos acima de 50 mil stars (API oficial do GitHub, 21 dez 2026): facilidade, manutenção, custo, licença e risco. A promessa é simples e tem limite: nota de utilidade para quem está começando a aplicar IA — não ranking de popularidade.</p>
     <div class="frentes">
-      <div class="frente"><span class="num">Frente 1</span><h4>Notion oficial + documentos da Anthropic</h4>
-        <p>Skills oficiais do Notion para bases, captura de conhecimento e digest semanal — e <code>xlsx</code>, <code>docx</code>, <code>pdf</code>, <code>pptx</code> e <code>skill-creator</code> da Anthropic. Utilidade direta no fluxo atual.</p></div>
-      <div class="frente"><span class="num">Frente 2</span><h4>Método de escopo e entrevista</h4>
-        <p><code>grill-me</code> e <code>grill-with-docs</code> (Matt Pocock) e <code>interview-me</code> + spec (Addy Osmani), adaptados a briefings de análise, glossário de métricas e escopo de automação.</p></div>
-      <div class="frente"><span class="num">Frente 3</span><h4>Pesquisa com fontes</h4>
-        <p>O padrão enxuto do <code>deep-research</code> do Google Gemini: subperguntas, fontes primárias, relatório citado e lacunas explícitas — para concorrentes, fornecedores e tendências.</p></div>
+      <div class="frente"><span class="num">Teste primeiro</span><h4>AnythingLLM ou Ollama + Open WebUI</h4>
+        <p>Conversar com os próprios documentos ou rodar modelo local, sem mensalidade. Depois, <code>MarkItDown</code> para preparar os arquivos e <code>Whisper</code> para transcrever áudio.</p></div>
+      <div class="frente"><span class="num">Automatize com freio</span><h4>n8n, com aprovação humana</h4>
+        <p>Automação visual nota 9,0 — mas credencial real erra em escala. Conta de teste, aprovação antes de enviar e nunca compartilhar fluxo com chave.</p></div>
+      <div class="frente"><span class="num">Observe antes</span><h4>browser-use e servidores MCP</h4>
+        <p>Entregar o mouse ou a chave da máquina para a IA é o passo de maior risco da lista. Estude, limite custo e permissão; teste depois.</p></div>
     </div>
+    <div class="regra"><b>Regra de bolso</b><span>Popularidade mede visibilidade. Quem decide o teste é manutenção recente, licença clara e risco que você consegue controlar.</span></div>
   </article>
 </section>
 
+<section id="metodo">
+  <div class="method">
+    <h3>Como lemos cada notícia aqui</h3>
+    <p>Escrevemos para quem trabalha, estuda ou toca um negócio pequeno, já usa IA ou está começando a automatizar tarefas repetidas — e não quer depender de uma ferramenta só. A apresentação foi espelhada no jeito de explicar do canal <a class="repo-link" href="https://www.youtube.com/@maestrosdaia/videos" target="_blank" rel="noopener">Maestros da IA ↗</a>, estudado por descrições, capítulos e transcrições acessíveis, sem copiar roteiro nem frase: consequência antes da definição, promessa aplicável com limite, prova com fonte e fechamento que devolve a decisão a você.</p>
+    <div class="steps" aria-label="Ordem de explicação de cada matéria">
+      <span><b>1</b>Termo</span><span><b>2</b>Diferença</span><span><b>3</b>Mecanismo</span>
+      <span><b>4</b>Aplicação</span><span><b>5</b>Risco e custo</span><span><b>6</b>Decisão</span>
+    </div>
+    <p class="ref">Toda matéria traz balões de analogia simples, contexto aplicado e o essencial — e o link <b>Fonte oficial</b> para a empresa, o projeto ou o repositório primário, para você conferir sem depender de vídeo ou matéria de terceiro. O que não deu para confirmar aparece em <a href="#transparencia">Lacunas e cuidados</a>, sem chute.</p>
+  </div>
+</section>
+
+<section id="repositorios">
+  <h2><span class="bar"></span>Repositórios +50k: auditoria de utilidade</h2>
+  <p class="sub">Doze repositórios novos acima de 50 mil stars, conferidos na API oficial do GitHub em <b>21 dez 2026</b> (stars, forks, último commit), com licença lida no arquivo <span class="mono">LICENSE</span> e facilidade, custo e risco pelo README oficial de cada um. Nota = utilidade para quem está aplicando IA (facilidade × manutenção × custo × risco). Toque em <b>“Balões explicativos”</b> para a analogia, o contexto e o essencial.</p>
+  <div class="feed" id="repos">
+    <article class="post" id="repo-n8n" data-kind="repo" data-search="n8n automacao visual agentes workflow integracoes fair-code">
+      <p class="meta"><span class="cat">Repositório +50k</span><span>Auditoria · 21 dez 2026</span><span>214.815 stars</span></p>
+      <h3>n8n: a automação vira desenho — e a IA é só um dos blocos</h3>
+      <p class="dek">O risco não é automatizar. É automatizar com credencial real, sem ninguém aprovando, e errar em escala.</p>
+      <p class="body"><span class="lbl">O que muda:</span> em vez de pedir tudo a um chat, você monta a esteira em blocos visíveis — gatilho, ação, condição — com centenas de integrações, agentes com ferramentas, aprovação humana e registro do que rodou. Código só entra quando o bloco não resolve. <span class="lbl">Prova e limite:</span> commit no dia da auditoria e adoção altíssima; mas a licença é fair-code (Sustainable Use), não MIT — vender como serviço tem restrições, e as partes Enterprise são separadas.</p>
+      <div class="audit"><div class="score"><b>9,0</b><span>Nota de utilidade</span><span class="verdict">Vale testar</span></div>
+        <div class="audit-grid">
+          <div><b>Stars · 21 dez 2026</b>214.815 stars · 61.915 forks · último commit 21 dez 2026</div>
+          <div><b>Licença</b>Sustainable Use (fair-code) + partes Enterprise</div>
+          <div><b>Risco / custo</b>Credencial real erra em escala. Grátis hospedando (Docker) ou assinatura na nuvem; modelo de IA à parte.</div>
+          <div><b>Caso de uso</b>Formulário → resumo com IA → planilha → envio ao grupo só após aprovação humana.</div>
+        </div></div>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p>Uma receita desenhada em setas: cada bloco passa o trabalho adiante, e a IA é um dos cozinheiros — não a cozinha inteira.</p></div>
+        <div class="balao"><b>Na prática</b><p>Automação visível que qualquer pessoa da equipe lê, corrige e aprova antes de rodar com dados reais.</p></div>
+        <div class="balao"><b>O essencial</b><p>Poderoso e ativo, mas licença fair-code: leia as restrições antes de transformar em serviço.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Automatize primeiro o que tem aprovação humana no meio. Autonomia total é a última etapa, não a primeira.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener">Fonte oficial — github.com/n8n-io/n8n ↗</a></div>
+    </article>
+
+    <article class="post" id="repo-markitdown" data-kind="repo" data-search="markitdown microsoft pdf word excel markdown documento converter">
+      <p class="meta"><span class="cat">Repositório +50k</span><span>Auditoria · 21 dez 2026</span><span>203.194 stars</span></p>
+      <h3>MarkItDown: antes de a IA ler seu arquivo, alguém precisa traduzir</h3>
+      <p class="dek">PDF, Word, PowerPoint, Excel, imagem, áudio e HTML viram Markdown limpo — o formato que a IA entende sem tropeçar.</p>
+      <p class="body"><span class="lbl">O que muda:</span> em vez de copiar e colar documento na conversa, você converte uma vez e alimenta a IA com títulos, listas, tabelas e links preservados. O README é honesto: a saída é para IA e texto, não fidelidade visual. <span class="lbl">Prova e limite:</span> projeto da Microsoft, MIT, commit em 14 dez 2026; pede Python e não tem janela — a primeira vez pede passo a passo, depois é um comando. PDF escaneado e tabela complexa podem sair imperfeitos.</p>
+      <div class="audit"><div class="score"><b>9,0</b><span>Nota de utilidade</span><span class="verdict">Vale testar</span></div>
+        <div class="audit-grid">
+          <div><b>Stars · 21 dez 2026</b>203.194 stars · 15.616 forks · último commit 14 dez 2026</div>
+          <div><b>Licença</b>MIT</div>
+          <div><b>Risco / custo</b>Gratuito. O README alerta: roda com as permissões de quem executa — cuidado com arquivo de origem desconhecida.</div>
+          <div><b>Caso de uso</b>Apostila ou manual em Markdown como base de perguntas, resumos e estudo.</div>
+        </div></div>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p>Passar a receita escrita à mão para uma ficha limpa: o conteúdo é o mesmo, mas agora dá para ler sem esforço.</p></div>
+        <div class="balao"><b>Na prática</b><p>É a primeira etapa de “converse com meus documentos”: arquivo parado vira material que a IA consulta.</p></div>
+        <div class="balao"><b>O essencial</b><p>Simples e MIT; pede Python e uma conferida na saída antes de confiar.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Documento mal convertido gera resposta confiante e errada. Confira a tradução antes de culpar o modelo.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener">Fonte oficial — github.com/microsoft/markitdown ↗</a></div>
+    </article>
+    <article class="post" id="repo-ollama" data-kind="repo" data-search="ollama modelo local offline privacidade computador llm">
+      <p class="meta"><span class="cat">Repositório +50k</span><span>Auditoria · 21 dez 2026</span><span>190.906 stars</span></p>
+      <h3>Ollama: o modelo de IA dentro do seu computador, sem mensalidade</h3>
+      <p class="dek">A consequência é privacidade e custo zero por uso. O limite é o hardware que você já tem.</p>
+      <p class="body"><span class="lbl">O que muda:</span> instala e executa modelos abertos localmente em Windows, macOS e Linux; no modo local, o texto não sai da máquina. É também a base de outras ferramentas desta lista. <span class="lbl">Prova e limite:</span> commit no dia da auditoria, programa MIT — mas cada modelo tem licença própria, e modelo pequeno erra mais. O README também cita nuvem: local só é local se você usar o modo local.</p>
+      <div class="audit"><div class="score"><b>9,0</b><span>Nota de utilidade</span><span class="verdict">Vale testar</span></div>
+        <div class="audit-grid">
+          <div><b>Stars · 21 dez 2026</b>190.906 stars · 19.757 forks · último commit 21 dez 2026</div>
+          <div><b>Licença</b>MIT (programa); cada modelo, licença própria</div>
+          <div><b>Risco / custo</b>Gratuito; o custo é hardware e memória. Baixe modelo só de fonte conhecida.</div>
+          <div><b>Caso de uso</b>Resumir e reescrever textos pessoais offline, sem custo por uso e sem enviar a terceiros.</div>
+        </div></div>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p>Máquina de café própria: sem fila e sem pagar por xícara — mas a qualidade depende do grão e da máquina.</p></div>
+        <div class="balao"><b>Na prática</b><p>Teste modelos, mantenha texto sensível em casa e descubra o que roda bem no seu computador.</p></div>
+        <div class="balao"><b>O essencial</b><p>Fácil de instalar; respeite o limite do hardware e a licença de cada modelo.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Local resolve privacidade e custo. Para tarefa difícil, compare com o modelo grande antes de decidir.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/ollama/ollama" target="_blank" rel="noopener">Fonte oficial — repositório do Ollama ↗</a><span class="lic">ollama/ollama</span></div>
+    </article>
+    <article class="post" id="repo-dify" data-kind="repo" data-search="dify agente rag documentos app api fluxo publicar">
+      <p class="meta"><span class="cat">Repositório +50k</span><span>Auditoria · 21 dez 2026</span><span>163.436 stars</span></p>
+      <h3>Dify: a oficina completa para publicar um assistente que outras pessoas usam</h3>
+      <p class="dek">Fluxo, base de documentos e publicação em app ou API no mesmo lugar. O custo escondido é operar servidor.</p>
+      <p class="body"><span class="lbl">O que muda:</span> em vez de um chat só seu, você monta agentes e fluxos, liga uma base de documentos (RAG — a IA consulta seus arquivos antes de responder) e publica com tela para outras pessoas. <span class="lbl">Prova e limite:</span> commit no dia da auditoria; licença Apache 2.0 modificada, com condições comerciais extras. Na nuvem é médio-fácil; instalando são vários serviços. App publicado pode expor documento interno se o acesso for mal configurado.</p>
+      <div class="audit"><div class="score"><b>7,5</b><span>Nota de utilidade</span><span class="verdict">Vale testar (nuvem)</span></div>
+        <div class="audit-grid">
+          <div><b>Stars · 21 dez 2026</b>163.436 stars · 25.909 forks · último commit 21 dez 2026</div>
+          <div><b>Licença</b>Apache 2.0 modificada</div>
+          <div><b>Risco / custo</b>Nuvem grátis/paga ou servidor próprio; modelo à parte. Sobrepõe n8n e Langflow — escolha um.</div>
+          <div><b>Caso de uso</b>Assistente que responde a partir de um manual, com link restrito ao grupo.</div>
+        </div></div>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p>Um food truck montado, não só a receita: cozinha, balcão e atendimento no mesmo veículo.</p></div>
+        <div class="balao"><b>Na prática</b><p>Mostre um aplicativo funcionando para a equipe em vez de explicar o conceito no abstrato.</p></div>
+        <div class="balao"><b>O essencial</b><p>Comece na nuvem. Assumir servidor é decisão para depois que o uso provar valor.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Publicou para outras pessoas? Acesso e documento interno viram problema seu. Restrinja antes de divulgar.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/langgenius/dify" target="_blank" rel="noopener">Fonte oficial — repositório do Dify ↗</a><span class="lic">langgenius/dify</span></div>
+    </article>
+    <article class="post" id="repo-open-webui" data-kind="repo" data-search="open webui chat ollama tela conversa local historico">
+      <p class="meta"><span class="cat">Repositório +50k</span><span>Auditoria · 21 dez 2026</span><span>161.616 stars</span></p>
+      <h3>Open WebUI: modelo local sem tela é motor sem painel</h3>
+      <p class="dek">A conversa com histórico e vários modelos, na sua máquina — desde que você não abra a porta para a internet sem senha.</p>
+      <p class="body"><span class="lbl">O que muda:</span> quem instalou o Ollama ganha uma tela de chat auto-hospedada, que funciona offline e também fala com APIs compatíveis. Instalação por Docker ou pip, com app desktop em repositório separado. <span class="lbl">Prova e limite:</span> commit em 19 dez 2026; licença própria que exige preservar a marca — não é MIT. Exposto na internet sem senha forte, vira serviço público rodando no seu computador.</p>
+      <div class="audit"><div class="score"><b>8,0</b><span>Nota de utilidade</span><span class="verdict">Vale testar</span></div>
+        <div class="audit-grid">
+          <div><b>Stars · 21 dez 2026</b>161.616 stars · 23.435 forks · último commit 19 dez 2026</div>
+          <div><b>Licença</b>Open WebUI License (preservar marca)</div>
+          <div><b>Risco / custo</b>Gratuito hospedando; modelo local ou API paga. Mantenha local ou com senha forte.</div>
+          <div><b>Caso de uso</b>Chat privado em casa, comparando modelos locais lado a lado.</div>
+        </div></div>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p>Volante, banco e painel num motor que já funcionava: o Ollama gera a força, aqui você dirige.</p></div>
+        <div class="balao"><b>Na prática</b><p>Usar modelo local sem terminal, com histórico organizado e troca de modelo num clique.</p></div>
+        <div class="balao"><b>O essencial</b><p>Ótimo para uso próprio; a licença pede a marca preservada e o acesso, controlado.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Open WebUI é tela de conversa; AnythingLLM é documentos. Não confunda os dois papéis.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/open-webui/open-webui" target="_blank" rel="noopener">Fonte oficial — repositório do Open WebUI ↗</a><span class="lic">open-webui/open-webui</span></div>
+    </article>
+    <article class="post" id="repo-langflow" data-kind="repo" data-search="langflow agentes blocos visual api mcp python aprender">
+      <p class="meta"><span class="cat">Repositório +50k</span><span>Auditoria · 21 dez 2026</span><span>157.405 stars</span></p>
+      <h3>Langflow: o agente vira desenho de caixas ligadas por fios</h3>
+      <p class="dek">A melhor sala de aula de agentes da lista: você vê onde a resposta nasce — e onde ela erra.</p>
+      <p class="body"><span class="lbl">O que muda:</span> construtor visual de agentes e fluxos; o fluxo pronto vira API ou servidor MCP, e cada componente pode ser alterado em Python. Desktop, Docker ou pip. <span class="lbl">Prova e limite:</span> MIT, commit em 18 dez 2026. Desenho bonito não garante resposta boa: fluxo pode quebrar entre versões e precisa ser testado com perguntas reais.</p>
+      <div class="audit"><div class="score"><b>8,0</b><span>Nota de utilidade</span><span class="verdict">Vale testar</span></div>
+        <div class="audit-grid">
+          <div><b>Stars · 21 dez 2026</b>157.405 stars · 10.528 forks · último commit 18 dez 2026</div>
+          <div><b>Licença</b>MIT</div>
+          <div><b>Risco / custo</b>Gratuito; o custo está no modelo (API paga ou local). Conceitos pedem explicação guiada.</div>
+          <div><b>Caso de uso</b>Pergunta → busca nos documentos do grupo → resposta mostrando o trecho usado.</div>
+        </div></div>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p>Blocos de encaixe antes da marcenaria: você monta, desmonta e entende a estrutura sem serrar madeira.</p></div>
+        <div class="balao"><b>Na prática</b><p>Ponte para quem quer entender agente peça por peça antes de programar de verdade.</p></div>
+        <div class="balao"><b>O essencial</b><p>MIT e didático; o desenho é o começo, o teste com pergunta real é a prova.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Se você não sabe explicar cada caixa do desenho, ainda não tem um agente — tem um diagrama.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/langflow-ai/langflow" target="_blank" rel="noopener">Fonte oficial — repositório do Langflow ↗</a><span class="lic">langflow-ai/langflow</span></div>
+    </article>
+    <article class="post" id="repo-comfyui" data-kind="repo" data-search="comfyui imagem video nos gpu criacao visual">
+      <p class="meta"><span class="cat">Repositório +50k</span><span>Auditoria · 21 dez 2026</span><span>152.256 stars</span></p>
+      <h3>ComfyUI: a caixa-preta da imagem vira mesa de som, botão por botão</h3>
+      <p class="dek">Para quem cria visual e quer repetir o processo com os mesmos parâmetros — não apertar “gerar” e torcer.</p>
+      <p class="body"><span class="lbl">O que muda:</span> motor visual por nós para imagem, vídeo, 3D e áudio, em desktop, versão portátil ou nuvem. O README afirma rodar modelos grandes com 4 GB de VRAM e 8 GB de RAM — confirme na sua máquina. <span class="lbl">Prova e limite:</span> commit no dia da auditoria, GPL-3.0; modelos e nós de terceiros têm licenças próprias, e os “partner nodes” são modelos fechados pagos. Nó desconhecido é código de terceiro rodando na sua máquina.</p>
+      <div class="audit"><div class="score"><b>7,5</b><span>Nota de utilidade</span><span class="verdict">Vale testar (visual)</span></div>
+        <div class="audit-grid">
+          <div><b>Stars · 21 dez 2026</b>152.256 stars · 18.365 forks · último commit 21 dez 2026</div>
+          <div><b>Licença</b>GPL-3.0; modelos e nós, licenças próprias</div>
+          <div><b>Risco / custo</b>Gratuito local com GPU decente; nuvem e partner nodes pagos. Direitos de imagem e uso comercial são cuidado seu.</div>
+          <div><b>Caso de uso</b>Variações da mesma cena mantendo personagem e estilo, com o fluxo salvo para repetir.</div>
+        </div></div>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p>Cozinhar medindo os ingredientes em vez de apertar o botão do prato pronto: dá trabalho, mas o resultado se repete.</p></div>
+        <div class="balao"><b>Na prática</b><p>Comece por um fluxo pronto e troque uma peça por vez; repetibilidade é o ganho real.</p></div>
+        <div class="balao"><b>O essencial</b><p>Pede GPU, paciência e leitura da licença de cada modelo antes do uso comercial.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Sem GPU decente, observe. Com GPU, salve o fluxo: processo repetível vale mais que imagem bonita isolada.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/Comfy-Org/ComfyUI" target="_blank" rel="noopener">Fonte oficial — repositório do ComfyUI ↗</a><span class="lic">Comfy-Org/ComfyUI</span></div>
+    </article>
+    <article class="post" id="repo-browser-use" data-kind="repo" data-search="browser-use agente navegador clicar preencher python risco telemetria">
+      <p class="meta"><span class="cat">Repositório +50k</span><span>Auditoria · 21 dez 2026</span><span>124.008 stars</span></p>
+      <h3>browser-use: você entrega o mouse para a IA. Pense antes de entregar a senha junto.</h3>
+      <p class="dek">O maior risco da lista — e, por isso, o item para observar, não para estrear.</p>
+      <p class="body"><span class="lbl">O que muda:</span> biblioteca em Python que faz o modelo usar um navegador real: abrir página, clicar, preencher formulário. Resolve site sem API, economizando cliques repetidos. <span class="lbl">Prova e limite:</span> MIT, commit em 16 dez 2026, telemetria anonimizada ligada por padrão (desligável). Logado na sua conta, o agente pode comprar, apagar ou enviar errado; automatizar pode violar os termos do site, e cada tarefa consome modelo — limite passos e gasto.</p>
+      <div class="audit"><div class="score"><b>6,5</b><span>Nota de utilidade</span><span class="verdict">Observar</span></div>
+        <div class="audit-grid">
+          <div><b>Stars · 21 dez 2026</b>124.008 stars · 13.924 forks · último commit 16 dez 2026</div>
+          <div><b>Licença</b>MIT; nuvem paga separada</div>
+          <div><b>Risco / custo</b>Pede Python 3.11+ e chave de API. Nunca credencial principal ou cartão em teste.</div>
+          <div><b>Caso de uso</b>Coletar preços e horários públicos numa tabela, para conferência humana depois.</div>
+        </div></div>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p>Um estagiário rápido e distraído no seu navegador: executa sem parar, mas precisa de supervisão.</p></div>
+        <div class="balao"><b>Na prática</b><p>Vale para página pública, sem login, com limite de custo — depois de dominar automação com aprovação.</p></div>
+        <div class="balao"><b>O essencial</b><p>Poderoso e perigoso na mesma medida. A ordem importa: primeiro o freio, depois o mouse.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Agente no navegador só em página pública, sem login e com teto de gasto. O resto é aposta.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener">Fonte oficial — repositório do browser-use ↗</a><span class="lic">browser-use/browser-use</span></div>
+    </article>
+    <article class="post" id="repo-whisper" data-kind="repo" data-search="whisper openai transcricao audio video legenda portugues">
+      <p class="meta"><span class="cat">Repositório +50k</span><span>Auditoria · 21 dez 2026</span><span>115.225 stars</span></p>
+      <h3>Whisper: o ouvido que escreve — áudio e vídeo viram texto na sua máquina</h3>
+      <p class="dek">Aula, reunião e entrevista deixam de ser arquivo morto e viram texto buscável, resumível e legendável.</p>
+      <p class="body"><span class="lbl">O que muda:</span> transcrição multilíngue de fala, tradução de fala e identificação de idioma, rodando localmente. <span class="lbl">Prova e limite:</span> código e pesos MIT; último commit em 31 ago 2026 — ritmo menor, projeto maduro, não arquivado; a star aqui é histórica. Pede Python/PyTorch e ffmpeg; modelo maior pede memória e GPU. Erra com ruído e sotaque: revise nomes e números em português antes de publicar.</p>
+      <div class="audit"><div class="score"><b>8,0</b><span>Nota de utilidade</span><span class="verdict">Vale testar</span></div>
+        <div class="audit-grid">
+          <div><b>Stars · 21 dez 2026</b>115.225 stars · 13.973 forks · último commit 31 ago 2026</div>
+          <div><b>Licença</b>MIT (código e pesos)</div>
+          <div><b>Risco / custo</b>Gratuito. Não é registro oficial sem revisão; gravar terceiros pede consentimento.</div>
+          <div><b>Caso de uso</b>Áudio do encontro vira texto, resumo e lista de tarefas.</div>
+        </div></div>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p>O colega que anota a reunião inteira — e troca um nome de vez em quando, por isso você confere.</p></div>
+        <div class="balao"><b>Na prática</b><p>Legenda, resumo e busca dentro de gravações que antes ninguém revisitaria.</p></div>
+        <div class="balao"><b>O essencial</b><p>Maduro e MIT; a revisão humana de nomes e números continua obrigatória.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Transcrição é rascunho rápido, não ata oficial. Quem assina é você.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/openai/whisper" target="_blank" rel="noopener">Fonte oficial — repositório do Whisper (OpenAI) ↗</a><span class="lic">openai/whisper</span></div>
+    </article>
+    <article class="post" id="repo-mcp-servers" data-kind="repo" data-search="mcp model context protocol servidores ferramentas permissao seguranca">
+      <p class="meta"><span class="cat">Repositório +50k</span><span>Auditoria · 21 dez 2026</span><span>93.054 stars</span></p>
+      <h3>Servidores MCP de referência: a tomada padrão entre a IA e suas ferramentas</h3>
+      <p class="dek">Entender MCP é entender como o agente ganha acesso à sua máquina — e por que permissão mínima não é detalhe.</p>
+      <p class="body"><span class="lbl">O que muda:</span> o Model Context Protocol padroniza como a IA acessa ferramentas e dados com controle; este repositório traz os servidores de referência. O próprio README avisa: são exemplos educacionais, não produção. <span class="lbl">Prova e limite:</span> commit em 18 dez 2026; código novo Apache 2.0, antigo MIT, documentação CC-BY-4.0. Servidor MCP é uma chave que a IA usa na sua máquina ou conta: só instale o conhecido, com acesso mínimo e somente leitura quando possível.</p>
+      <div class="audit"><div class="score"><b>7,0</b><span>Nota de utilidade</span><span class="verdict">Observar e estudar</span></div>
+        <div class="audit-grid">
+          <div><b>Stars · 21 dez 2026</b>93.054 stars · 12.090 forks · último commit 18 dez 2026</div>
+          <div><b>Licença</b>Apache 2.0 (novo) / MIT (antigo)</div>
+          <div><b>Risco / custo</b>Gratuito; alguns servidores chamam APIs pagas. Configurar cliente e permissões pede cuidado.</div>
+          <div><b>Caso de uso</b>Assistente que lê somente uma pasta de estudos, nada além dela.</div>
+        </div></div>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p>O mesmo plugue para vários aparelhos: você não refaz a fiação a cada ferramenta nova.</p></div>
+        <div class="balao"><b>Na prática</b><p>Ligar a IA aos seus arquivos e serviços com permissão controlada e revogável.</p></div>
+        <div class="balao"><b>O essencial</b><p>Estude o padrão; segurança vem antes de conectar qualquer coisa.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Permissão mínima, somente leitura e servidor conhecido. Se não sabe o que ele acessa, não conecte.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener">Fonte oficial — servidores MCP de referência ↗</a><span class="lic">modelcontextprotocol/servers</span></div>
+    </article>
+    <article class="post" id="repo-cline" data-kind="repo" data-search="cline agente programacao editor codigo terminal aprovacao">
+      <p class="meta"><span class="cat">Repositório +50k</span><span>Auditoria · 21 dez 2026</span><span>72.268 stars</span></p>
+      <h3>Cline: o par de programação que mora no editor — e pede sua assinatura</h3>
+      <p class="dek">Ele lê o projeto, altera arquivos e roda comandos. A aprovação de cada passo é o que separa ajuda de acidente.</p>
+      <p class="body"><span class="lbl">O que muda:</span> agente aberto dentro do editor, do terminal e em app desktop, trabalhando com vários provedores de modelo. Para quem programa um pouco ou quer aprender com um projeto pequeno. <span class="lbl">Prova e limite:</span> Apache 2.0, commit em 16 dez 2026; o programa é gratuito, o modelo cobra por uso — acompanhe o custo por tarefa. Pode quebrar o projeto ou rodar comando indesejado: pasta de teste, Git e aprovação manual.</p>
+      <div class="audit"><div class="score"><b>7,5</b><span>Nota de utilidade</span><span class="verdict">Vale testar (código)</span></div>
+        <div class="audit-grid">
+          <div><b>Stars · 21 dez 2026</b>72.268 stars · 8.199 forks · último commit 16 dez 2026</div>
+          <div><b>Licença</b>Apache 2.0</div>
+          <div><b>Risco / custo</b>Julgar a alteração exige noção básica. Custo é o modelo, por tarefa.</div>
+          <div><b>Caso de uso</b>Uma página simples, com ajustes revisados um a um antes de aceitar.</div>
+        </div></div>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p>Um colega rápido cujas anotações você confere antes de assinar embaixo.</p></div>
+        <div class="balao"><b>Na prática</b><p>Projeto pequeno sai do papel com revisão passo a passo, sem entregar o volante.</p></div>
+        <div class="balao"><b>O essencial</b><p>Aprovação humana não é opcional; é o recurso principal.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Sem Git e sem pasta de teste, não comece. Com os dois, cada erro vira aprendizado reversível.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/cline/cline" target="_blank" rel="noopener">Fonte oficial — repositório do Cline ↗</a><span class="lic">cline/cline</span></div>
+    </article>
+    <article class="post" id="repo-anythingllm" data-kind="repo" data-search="anythingllm documentos pdf perguntas desktop local rag iniciante">
+      <p class="meta"><span class="cat">Repositório +50k</span><span>Auditoria · 21 dez 2026</span><span>69.461 stars</span></p>
+      <h3>AnythingLLM: a estante que responde — o caminho mais curto para conversar com seus documentos</h3>
+      <p class="dek">A menor star da lista e uma das maiores notas: facilidade conta mais que popularidade.</p>
+      <p class="body"><span class="lbl">O que muda:</span> aplicativo desktop (Windows, macOS e Linux) e Docker para perguntar aos seus documentos, com agentes e modelos locais ou APIs — sem montar peças. Multiusuário só na versão Docker. <span class="lbl">Prova e limite:</span> MIT, commit no dia da auditoria. Resposta confiante pode não estar no documento: peça o trecho e confira. Documento sensível pede modelo local, porque API paga também recebe o conteúdo.</p>
+      <div class="audit"><div class="score"><b>8,5</b><span>Nota de utilidade</span><span class="verdict">Vale testar</span></div>
+        <div class="audit-grid">
+          <div><b>Stars · 21 dez 2026</b>69.461 stars · 7.898 forks · último commit 21 dez 2026</div>
+          <div><b>Licença</b>MIT</div>
+          <div><b>Risco / custo</b>Gratuito; local pede hardware, API cobra e recebe conteúdo.</div>
+          <div><b>Caso de uso</b>PDFs e anotações de um tema, com perguntas respondidas com referência ao trecho.</div>
+        </div></div>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p>Um bibliotecário que leu a prateleira e aponta a página exata da resposta.</p></div>
+        <div class="balao"><b>Na prática</b><p>Arquivo parado vira material consultável para estudar, trabalhar e decidir.</p></div>
+        <div class="balao"><b>O essencial</b><p>Melhor primeira IA com documentos: desktop, MIT e ativo. Confira a fonte da resposta.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Resposta sem trecho citado é opinião do modelo. Peça a página antes de confiar.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/Mintplex-Labs/anything-llm" target="_blank" rel="noopener">Fonte oficial — repositório do AnythingLLM ↗</a><span class="lic">Mintplex-Labs/anything-llm</span></div>
+    </article>
+  </div>
+  <div class="empty">Nenhum repositório bate com essa busca/filtro. Limpe a busca ou volte para “Todas”.</div>
+  <p class="sub" style="margin-top:22px"><b>Fora da lista, de propósito:</b> Flowise (55.627 stars) e AutoGen, da Microsoft (62.011 stars), estão <b>arquivados</b> — pule para projeto novo. O AUTOMATIC1111 (165.431 stars) segue com ritmo menor que o ComfyUI. Ativos acima de 50 mil fora por perfil de programador ou sobreposição, para uma segunda rodada: AutoGPT, LangChain, Transformers, CrewAI, Mem0 e RAGFlow.</p>
+</section>
 <section id="noticias">
   <h2><span class="bar"></span>Notícias: quem abriu o quê</h2>
-  <p class="sub">A informação é a notícia em si: vínculo com data, o que foi aberto, licença e adoção conferidos nas fontes em 21 dez 2026. Toque em <b>“Balões explicativos”</b> em qualquer matéria para ver a analogia básica, o contexto aplicado e o essencial — sem jargão.</p>
-
+  <p class="sub">Skill é instrução reutilizável que o agente lê quando a tarefa pede — diferente de prompt solto, que você repete toda vez, e de agente, que executa com contexto próprio. Aqui, quem trabalha em grandes marcas de IA e desenvolvimento abriu as próprias skills: vínculo com data, licença e adoção conferidos em 21 dez 2026, e <b>Fonte oficial</b> em cada matéria.</p>
   <div class="feed" id="feed">
-
-    <article class="post" id="addy" data-kind="pessoa" data-search="addy osmani google anthropic claude code chrome gemini agent-skills interview-me spec planejamento browser performance acessibilidade adr">
+    <article class="post" id="addy" data-kind="pessoa" data-search="addy osmani google anthropic claude code chrome gemini agent-skills interview-me spec planejamento">
       <p class="meta"><span class="cat">Pessoas</span><span>21 dez 2026</span><span>Leitura de 3 min</span></p>
-      <h3>Addy Osmani levou o método do Google para um pacote aberto de skills — e depois foi para a Anthropic</h3>
+      <h3>O agente começa executando antes de entender o pedido. Addy Osmani abriu o método para inverter essa ordem.</h3>
       <p class="dek">26 skills e 10 comandos que organizam o trabalho em fases: definir, planejar, construir, verificar, revisar e entregar.</p>
       <div class="who"><div class="mono-badge" aria-hidden="true">AO</div>
         <div><b>Addy Osmani</b><span>Ex-Google (14+ anos) · Anthropic em 2026, Member of Technical Staff no Claude Code</span></div></div>
-      <p class="body"><span class="lbl">A notícia:</span> a bio própria diz que em 2026 ele está na Anthropic, após liderar developer experience em Chrome/Gemini e ser Director no Google Cloud AI. Fonte secundária data o anúncio da ida em 8 set 2026 e a criação do repositório em 15 fev 2026, ainda no Google — ou seja, é projeto pessoal, não oficial de nenhuma das duas empresas. O pacote se apresenta como “production-grade engineering skills for AI coding agents” e afirma incorporar práticas de engenharia do Google.</p>
+      <p class="body"><span class="lbl">O conflito:</span> pedir direto ao agente gera resultado rápido e escopo errado. <span class="lbl">Como funciona:</span> a bio própria diz que em 2026 ele está na Anthropic, após liderar developer experience em Chrome/Gemini e ser Director no Google Cloud AI; o repositório foi criado em 15 fev 2026, ainda no Google — projeto pessoal, não oficial de nenhuma das duas empresas. O pacote se apresenta como skills de engenharia de nível de produção e afirma incorporar práticas do Google. <span class="lbl">Prova e limite:</span> adoção alta e MIT, mas é método de pensar, não ferramenta pronta para a sua tarefa.</p>
       <div class="tags"><span>interview-me</span><span>idea-refine</span><span>spec-driven-development</span><span>planning-and-task-breakdown</span><span>context-engineering</span><span>source-driven-development</span><span>browser-testing-with-devtools</span><span>performance-optimization</span><span>accessibility-engineering</span><span>documentation-and-adrs</span><span>shipping-and-launch</span></div>
-      <details class="baloes"><summary>Balões explicativos</summary>
-        <div class="balao-grid">
-          <div class="balao"><b>Analogia simples</b><p>É a ficha técnica de uma cozinha profissional: antes de cozinhar, você define o prato, separa os ingredientes e só entrega depois de provar.</p></div>
-          <div class="balao"><b>Na prática</b><p>Adapte entrevista, spec e planejamento para briefing de campanha, automação e análise; use testes de browser, performance e acessibilidade em lojas e landing pages; registre decisões em ADRs no Notion.</p></div>
-          <div class="balao"><b>O essencial</b><p>O valor está no método de pensar antes de executar — não em skills prontas de marketplace.</p></div>
-        </div></details>
-      <div class="foot"><a class="repo-link" href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">Ver no GitHub ↗</a>
-      <span class="lic">github.com/addyosmani/agent-skills · MIT · ~126 mil stars · 13,1 mil forks (ao vivo em 21 dez 2026)</span></div>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p>A ficha técnica de uma cozinha profissional: antes de cozinhar, você define o prato, separa os ingredientes e só entrega depois de provar.</p></div>
+        <div class="balao"><b>Na prática</b><p>Adapte entrevista, especificação e planejamento para qualquer briefing: projeto, automação, relatório ou página. Registre a decisão e o porquê.</p></div>
+        <div class="balao"><b>O essencial</b><p>O valor está em pensar antes de executar — a etapa que o chat sozinho costuma pular.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Defina, planeje, só então execute. Resultado sem escopo é retrabalho com aparência de velocidade.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">Fonte oficial — repositório do autor ↗</a><span class="lic">addyosmani/agent-skills · MIT · ~126 mil stars · 13,1 mil forks (21 dez 2026)</span></div>
     </article>
-
-    <article class="post" id="matt" data-kind="pessoa" data-search="matt pocock vercel total typescript xstate stately grill-me grill-with-docs research prototype triage skills">
+    <article class="post" id="matt" data-kind="pessoa" data-search="matt pocock vercel total typescript grill-me grill-with-docs research prototype triage skills">
       <p class="meta"><span class="cat">Pessoas</span><span>21 dez 2026</span><span>Leitura de 3 min</span></p>
-      <h3>Matt Pocock publicou as skills que usa para interrogar uma ideia antes de construir qualquer coisa</h3>
+      <h3>Pedido vago gera trabalho errado. Matt Pocock publicou as skills que interrogam a ideia antes de construir.</h3>
       <p class="dek">O maior projeto pessoal da lista: skills pequenas e combináveis, direto do diretório que ele usa no dia a dia.</p>
       <div class="who"><div class="mono-badge" aria-hidden="true">MP</div>
         <div><b>Matt Pocock</b><span>Ex-contratado da Vercel (2022) · antes XState/Stately · hoje ensina em tempo integral</span></div></div>
-      <p class="body"><span class="lbl">A notícia, com a nuance:</span> ele não foi funcionário de longa data. Negociou contrato de 3 dias por semana por 3 meses na Vercel em 2022 (developer advocacy/educação, docs iniciais do Turbopack) enquanto testava o Total TypeScript; quando o curso decolou, saiu para ensinar. Em 3 fev 2026 abriu “Skills for Real Engineers. Straight from my .agents directory”, com filosofia declarada: skills pequenas, adaptáveis e combináveis, sem tomar todo o processo.</p>
+      <p class="body"><span class="lbl">A notícia, com a nuance:</span> ele não foi funcionário de longa data — negociou contrato de 3 dias por semana por 3 meses na Vercel em 2022 enquanto testava o Total TypeScript; quando o curso decolou, saiu para ensinar. Em 3 fev 2026 abriu as skills “for Real Engineers”, com filosofia declarada: peças pequenas, adaptáveis e combináveis, sem tomar todo o processo. <span class="lbl">Prova e limite:</span> 354 mil stars mostram visibilidade, não que cada skill sirva para você sem adaptação.</p>
       <div class="tags"><span>grill-me</span><span>grill-with-docs</span><span>domain-modeling</span><span>research</span><span>prototype</span><span>triage</span><span>to-spec</span><span>to-tickets</span><span>implement</span><span>code-review</span><span>diagnosing-bugs</span><span>tdd</span></div>
-      <details class="baloes"><summary>Balões explicativos</summary>
-        <div class="balao-grid">
-          <div class="balao"><b>Analogia simples</b><p><code>grill-me</code> é o amigo chato e necessário que pergunta “mas o que exatamente você quer?” até o pedido ficar claro.</p></div>
-          <div class="balao"><b>Na prática</b><p>Transforme pedidos vagos (“analisa esse marketplace”) em escopo claro + glossário de métricas; pesquise com fontes; prototipe dashboards e páginas; organize o backlog de automações com <code>triage</code>.</p></div>
-          <div class="balao"><b>O essencial</b><p>Provavelmente o mais adaptável para quem está começando: peças pequenas que cada pessoa monta do seu jeito.</p></div>
-        </div></details>
-      <div class="foot"><a class="repo-link" href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">Ver no GitHub ↗</a>
-      <span class="lic">github.com/mattpocock/skills · MIT · 354.046 stars · 30.010 forks</span></div>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p><code>grill-me</code> é o amigo chato e necessário que pergunta “mas o que exatamente você quer?” até o pedido ficar claro.</p></div>
+        <div class="balao"><b>Na prática</b><p>Transforme pedido vago em escopo claro com glossário dos termos; pesquise com fontes; prototipe antes de comprometer tempo; organize a fila de tarefas com <code>triage</code>.</p></div>
+        <div class="balao"><b>O essencial</b><p>Provavelmente o mais adaptável para quem está começando: peças pequenas que cada pessoa monta do seu jeito.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Tarefa repetida vira skill. Contexto próprio, trabalho em paralelo ou responsável definido pede agente separado.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">Fonte oficial — repositório do autor ↗</a><span class="lic">mattpocock/skills · MIT · 354.046 stars · 30.010 forks</span></div>
     </article>
-
     <article class="post" id="emil" data-kind="pessoa" data-search="emil kowalski vercel linear design motion ui mobile layout shift animate">
       <p class="meta"><span class="cat">Pessoas</span><span>21 dez 2026</span><span>Leitura de 2 min</span></p>
-      <h3>Emil Kowalski abriu o repertório visual que construiu na Vercel e na Linear</h3>
-      <p class="dek">Skills de design, movimento e interface para quem quer que a página pareça — e se comporte — como produto de verdade.</p>
+      <h3>A página está bonita, mas pula, trava e quebra no celular. Emil Kowalski abriu o repertório para revisar isso.</h3>
+      <p class="dek">Skills de design, movimento e interface de quem construiu o visual de produto na Vercel e na Linear.</p>
       <div class="who"><div class="mono-badge" aria-hidden="true">EK</div>
         <div><b>Emil Kowalski</b><span>Ex-Vercel e ex-Linear (visual de produto e marketing) · hoje “AI for UI”</span></div></div>
-      <p class="body"><span class="lbl">A notícia:</span> em 16 mar 2026 ele publicou skills “based on my years of experience working at companies like Vercel and Linear”, com foco em design, motion e UI — incluindo revisão de animações, experiência mobile e correção de layout shift.</p>
+      <p class="body"><span class="lbl">O que muda:</span> em 16 mar 2026 ele publicou skills baseadas nos anos de Vercel e Linear, com foco em design, motion e UI — revisão de animações, experiência mobile e correção de layout shift (quando a página “pula” enquanto carrega). <span class="lbl">Prova e limite:</span> MIT e 67 mil stars; é repertório visual, não resolve processo nem dados.</p>
       <div class="tags"><span>emil-design-eng</span><span>animate</span><span>review-animations</span><span>improve-animations</span><span>apple-design</span><span>mobile-native</span><span>break-ui</span><span>fix-layout-shift</span><span>prototype</span><span>learn-taste</span><span>pick-ui-library</span><span>ui-research</span></div>
-      <details class="baloes"><summary>Balões explicativos</summary>
-        <div class="balao-grid">
-          <div class="balao"><b>Analogia simples</b><p>É o olhar do vitrinista experiente: ele percebe o botão torto e a página que “pula” antes do cliente perceber.</p></div>
-          <div class="balao"><b>Na prática</b><p>Revise lojas e sites, experiência mobile, layout shift e casos extremos de dados em tabelas e cards de produto.</p></div>
-          <div class="balao"><b>O essencial</b><p>Ótimo para vitrine e página; pouco útil para planilha e operação de marketplace.</p></div>
-        </div></details>
-      <div class="foot"><a class="repo-link" href="https://github.com/emilkowalski/skills" target="_blank" rel="noopener">Ver no GitHub ↗</a>
-      <span class="lic">github.com/emilkowalski/skills · MIT · 67.051 stars · 4.082 forks</span></div>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p>O olhar do vitrinista experiente: ele percebe o botão torto e a página que pula antes do visitante perceber.</p></div>
+        <div class="balao"><b>Na prática</b><p>Revise site, página e aplicativo no celular, incluindo casos extremos: texto longo, tabela cheia, tela pequena.</p></div>
+        <div class="balao"><b>O essencial</b><p>Ótimo para a vitrine digital; pouco útil para automação e operação interna.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Animação que atrapalha a leitura não é capricho, é ruído. Movimento serve à tarefa.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/emilkowalski/skills" target="_blank" rel="noopener">Fonte oficial — repositório do autor ↗</a><span class="lic">emilkowalski/skills · MIT · 67.051 stars · 4.082 forks</span></div>
     </article>
-
     <article class="post" id="lauren" data-kind="pessoa" data-search="lauren tan poteto meta netflix cursor react pstack verificacao playbooks">
       <p class="meta"><span class="cat">Pessoas</span><span>21 dez 2026</span><span>Leitura de 3 min</span></p>
-      <h3>Lauren Tan colocou 22 playbooks de verificação dentro do repositório oficial do Cursor</h3>
-      <p class="dek">Não é um repo pessoal separado: é uma pasta autoral, o <span class="mono">pstack</span>, dentro do marketplace oficial — com trilha de decisão auditável.</p>
+      <h3>O resultado chegou pronto, mas ninguém sabe como. Lauren Tan colocou 22 playbooks de verificação no repositório oficial do Cursor.</h3>
+      <p class="dek">Não é repositório pessoal separado: é uma pasta autoral, o <span class="mono">pstack</span>, dentro do catálogo oficial — com trilha de decisão auditável.</p>
       <div class="who"><div class="mono-badge" aria-hidden="true">LT</div>
         <div><b>Lauren Tan (<span class="mono">poteto</span>)</b><span>Ex-Meta/Netflix · Cursor em 2026 · React core team (React Compiler)</span></div></div>
-      <p class="body"><span class="lbl">A notícia:</span> o README do <span class="mono">pstack</span>, em primeira pessoa, cita Meta, Netflix e Cursor. Perfis secundários de dez 2026 indicam entrada no Cursor no fim de mar 2026, publicação do pstack em 22 mai 2026 e, após a aquisição do Cursor pela SpaceXAI em ago 2026, trabalho em Grok Bot/SpaceXSI — cargo atual só por fonte secundária, tratar com cautela. A entrada é <span class="mono">/poteto-mode</span>, com 22 playbooks; o README também referencia skills que <b>não</b> vêm no pacote (ex.: <span class="mono">/deslop</span>, <span class="mono">control-cli</span>, <span class="mono">control-ui</span>).</p>
+      <p class="body"><span class="lbl">O conflito:</span> agente que entrega sem mostrar o caminho esconde erro, tentativa e custo. <span class="lbl">Como funciona:</span> o README do <span class="mono">pstack</span>, em primeira pessoa, cita Meta, Netflix e Cursor; a entrada é <span class="mono">/poteto-mode</span>, com 22 playbooks. <span class="lbl">Prova e limite:</span> cargo atual após a aquisição do Cursor só por fonte secundária — tratar com cautela. O README também referencia skills que <b>não</b> vêm no pacote (ex.: <span class="mono">/deslop</span>, <span class="mono">control-cli</span>).</p>
       <div class="tags"><span>/how</span><span>/why</span><span>/recall</span><span>/blast-radius</span><span>/architect</span><span>/arena</span><span>/swarm</span><span>/interrogate</span><span>/reflect</span><span>/correct</span><span>/teach</span><span>/benchmark-checklist</span><span>/show-me-your-work</span><span>/create-verification-skill</span><span>/technical-writing</span></div>
-      <details class="baloes"><summary>Balões explicativos</summary>
-        <div class="balao-grid">
-          <div class="balao"><b>Analogia simples</b><p><code>/show-me-your-work</code> é pedir a conta no papel: não basta o resultado, tem que mostrar como chegou nele.</p></div>
-          <div class="balao"><b>Na prática</b><p><code>/how</code>, <code>/why</code> e verificação viram ritual de análise: checar o número antes de reportar e deixar a decisão registrada.</p></div>
-          <div class="balao"><b>O essencial</b><p>Estude os princípios; o pacote completo é pesado e voltado a engenharia e PRs.</p></div>
-        </div></details>
-      <div class="foot"><a class="repo-link" href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener">Ver no GitHub ↗</a>
-      <span class="lic">cursor/plugins/pstack · MIT · repo ~23,3 mil stars (secundário, 11 dez 2026)</span></div>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p><code>/show-me-your-work</code> é pedir a conta no papel: não basta o resultado, tem que mostrar como chegou nele.</p></div>
+        <div class="balao"><b>Na prática</b><p><code>/how</code>, <code>/why</code> e verificação viram ritual de qualquer análise: checar o número antes de reportar e deixar a decisão registrada.</p></div>
+        <div class="balao"><b>O essencial</b><p>Estude os princípios; o pacote completo é pesado e voltado a engenharia.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Sem trilha de decisão, resultado bonito é só uma afirmação. Peça o caminho.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener">Fonte oficial — pstack no repositório do Cursor ↗</a><span class="lic">cursor/plugins/pstack · MIT · repo ~23,3 mil stars (secundário, 11 dez 2026)</span></div>
     </article>
-
-    <article class="post" id="brian" data-kind="pessoa" data-search="brian lovin notion github campsite notion-skills governanca biblioteca skills comunidade">
+    <article class="post" id="brian" data-kind="pessoa" data-search="brian lovin notion github campsite notion-skills governanca biblioteca skills">
       <p class="meta"><span class="cat">Pessoas</span><span>21 dez 2026</span><span>Leitura de 2 min</span></p>
-      <h3>Brian Lovin transformou o Notion numa biblioteca viva de skills</h3>
-      <p class="dek">Em vez de arquivos espalhados, uma base do Notion vira a “loja” oficial: criar, colaborar, instalar, sincronizar e auditar.</p>
+      <h3>Skills espalhadas em arquivos ninguém acha, ninguém atualiza. Brian Lovin transformou uma base do Notion na biblioteca oficial.</h3>
+      <p class="dek">Criar, colaborar, instalar, sincronizar e auditar skills a partir de páginas editáveis — sem cada pessoa guardar a sua versão.</p>
       <div class="who"><div class="mono-badge" aria-hidden="true">BL</div>
         <div><b>Brian Lovin</b><span>Notion (produtos de IA) · antes cofundou a Campsite e 4 anos nos apps móveis do GitHub</span></div></div>
-      <p class="body"><span class="lbl">A notícia:</span> o site próprio confirma o Notion hoje; fonte secundária indica Notion desde jan 2025 e GitHub 2018–2022. O que ele abriu, em 4 mai 2026, não é uma coleção de skills de negócio — é a ferramenta para usar uma base do Notion como fonte de verdade de Agent Skills. Requer macOS/Linux, Node.js 18+ e a CLI do Notion (<span class="mono">ntn</span>).</p>
-      <details class="baloes"><summary>Balões explicativos</summary>
-        <div class="balao-grid">
-          <div class="balao"><b>Analogia simples</b><p>É a biblioteca do bairro com catálogo na parede: todo mundo vê o que existe, pega emprestado e devolve melhorado.</p></div>
-          <div class="balao"><b>Na prática</b><p>Mantenha skills de análise de marketplace, revisão de anúncios, rotinas de Sheets e relatórios como páginas editáveis e compartilháveis, com governança.</p></div>
-          <div class="balao"><b>O essencial</b><p>É a peça central para compartilhar conhecimento: qualquer pessoa edita, sem precisar programar.</p></div>
-        </div></details>
-      <div class="foot"><a class="repo-link" href="https://github.com/brianlovin/notion-skills" target="_blank" rel="noopener">Ver no GitHub ↗</a>
-      <span class="lic">github.com/brianlovin/notion-skills · MIT no README · 82 stars · 8 forks · 43 releases</span></div>
+      <p class="body"><span class="lbl">O que muda:</span> o site próprio confirma o Notion hoje; fonte secundária indica Notion desde jan 2025 e GitHub 2018–2022. O que ele abriu, em 4 mai 2026, não é coleção de skills prontas — é a ferramenta para usar uma base do Notion como fonte de verdade de Agent Skills. <span class="lbl">Prova e limite:</span> requer macOS/Linux, Node.js 18+ e a CLI do Notion (<span class="mono">ntn</span>); adoção ainda pequena.</p>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p>A biblioteca do bairro com catálogo na parede: todo mundo vê o que existe, pega emprestado e devolve melhorado.</p></div>
+        <div class="balao"><b>Na prática</b><p>Skills de análise, revisão e relatório como páginas editáveis e compartilháveis, com governança de quem mudou o quê.</p></div>
+        <div class="balao"><b>O essencial</b><p>É a peça de compartilhamento: qualquer pessoa edita, sem precisar programar.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Skill sem dono e sem versão vira folclore. Biblioteca com catálogo vence pasta esquecida.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/brianlovin/notion-skills" target="_blank" rel="noopener">Fonte oficial — repositório do autor ↗</a><span class="lic">brianlovin/notion-skills · MIT no README · 82 stars · 8 forks · 43 releases</span></div>
     </article>
-
     <article class="post" id="garry" data-kind="pessoa" data-search="garry tan y combinator gstack office-hours qa review">
       <p class="meta"><span class="cat">Pessoas</span><span>21 dez 2026</span><span>Leitura de 2 min</span></p>
-      <h3>Garry Tan, da Y Combinator, abriu a caixa de ferramentas que usa todos os dias</h3>
+      <h3>Antes de construir, alguém precisa perguntar “quem paga por isso?”. Garry Tan abriu a caixa de ferramentas que usa todos os dias.</h3>
       <p class="dek">O <span class="mono">gstack</span> reúne papéis de planejamento, review, QA e entrega — com avaliações de ganho do próprio autor.</p>
       <div class="who"><div class="mono-badge" aria-hidden="true">GT</div>
         <div><b>Garry Tan</b><span>President &amp; CEO da Y Combinator</span></div></div>
-      <p class="body"><span class="lbl">A notícia:</span> criado em 11 mar 2026 para uso diário, o <span class="mono">gstack</span> traz skills/roles de planejamento, review, QA, ship, guardas contra comandos destrutivos, design, documentação, PDF, diagramas e retrospectivas. As avaliações de ganho no README são do próprio autor, com caveats extensos — não são validação independente.</p>
+      <p class="body"><span class="lbl">O que muda:</span> criado em 11 mar 2026 para uso diário, o <span class="mono">gstack</span> traz skills e papéis de planejamento, review, QA, entrega, guardas contra comandos destrutivos, design, documentação, PDF, diagramas e retrospectivas. <span class="lbl">Prova e limite:</span> as avaliações de ganho no README são do próprio autor, com ressalvas extensas — não são validação independente.</p>
       <div class="tags"><span>/office-hours</span><span>/autoplan</span><span>/review</span><span>/qa</span><span>/gstack-ship</span></div>
-      <details class="baloes"><summary>Balões explicativos</summary>
-        <div class="balao-grid">
-          <div class="balao"><b>Analogia simples</b><p><code>/office-hours</code> é a conversa de corredor com um mentor que pergunta “quem paga por isso?” antes de você construir.</p></div>
-          <div class="balao"><b>Na prática</b><p>Use <code>/office-hours</code> para questionar ideia de produto ou campanha e <code>/qa</code>/review para sites e automações.</p></div>
-          <div class="balao"><b>O essencial</b><p>Pegue ideias selecionadas; o pacote inteiro é grande e pesado para começar.</p></div>
-        </div></details>
-      <div class="foot"><a class="repo-link" href="https://github.com/garrytan/gstack" target="_blank" rel="noopener">Ver no GitHub ↗</a>
-      <span class="lic">github.com/garrytan/gstack · MIT · 145.180 stars · 21.483 forks · 42 releases</span></div>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p><code>/office-hours</code> é a conversa de corredor com um mentor que questiona a ideia antes de você investir nela.</p></div>
+        <div class="balao"><b>Na prática</b><p>Use <code>/office-hours</code> para testar ideia de produto ou projeto e <code>/qa</code>/review para revisar página e automação antes de entregar.</p></div>
+        <div class="balao"><b>O essencial</b><p>Pegue ideias selecionadas; o pacote inteiro é grande e pesado para começar.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Prova do autor é relato interessado. Sirva-se do método, confira o ganho no seu caso.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/garrytan/gstack" target="_blank" rel="noopener">Fonte oficial — repositório do autor ↗</a><span class="lic">garrytan/gstack · MIT · 145.180 stars · 21.483 forks · 42 releases</span></div>
     </article>
-
-    <article class="post" id="scott" data-kind="pessoa nicho" data-search="scott hanselman microsoft github windows sandbox mcp nicho">
+    <article class="post" id="scott" data-kind="pessoa nicho" data-search="scott hanselman microsoft github windows sandbox mcp nicho seguranca">
       <p class="meta"><span class="cat">Pessoas · Nicho</span><span>21 dez 2026</span><span>Leitura de 2 min</span></p>
-      <h3>Scott Hanselman quer que você teste o arquivo suspeito numa máquina descartável</h3>
-      <p class="dek">Um MCP que automatiza o Windows Sandbox: ambiente limpo para testar apps e “detonar” arquivos não confiáveis.</p>
+      <h3>Arquivo suspeito se testa em máquina descartável, não na sua. Scott Hanselman automatizou isso.</h3>
+      <p class="dek">Um MCP que comanda o Windows Sandbox: ambiente limpo para testar aplicativo e “detonar” arquivo não confiável.</p>
       <div class="who"><div class="mono-badge" aria-hidden="true">SH</div>
         <div><b>Scott Hanselman</b><span>VP / Member of Technical Staff, Microsoft CoreAI e GitHub desde jan 2026</span></div></div>
-      <p class="body"><span class="lbl">A notícia:</span> site e resume próprios confirmam o vínculo; antes, VP Developer Community na Microsoft (set 2007–jan 2026). Em 6 nov 2026 ele abriu o <span class="mono">sandbox-mcp</span>, MCP/CLI que automatiza máquinas Windows descartáveis, com pasta <span class="mono">skills/</span> no repo. Os nomes individuais das skills vieram de diretório secundário e não foram confirmados um a um.</p>
-      <details class="baloes"><summary>Balões explicativos</summary>
-        <div class="balao-grid">
-          <div class="balao"><b>Analogia simples</b><p>É abrir a encomenda estranha numa sala vazia, não na sua mesa de trabalho.</p></div>
-          <div class="balao"><b>Na prática</b><p>O princípio serve para todo mundo: testar script e arquivo suspeito em ambiente descartável antes de rodar na máquina real.</p></div>
-          <div class="balao"><b>O essencial</b><p>Nicho Windows; utilidade baixa para e-commerce, alta como regra de segurança.</p></div>
-        </div></details>
-      <div class="foot"><a class="repo-link" href="https://github.com/shanselman/sandbox-mcp" target="_blank" rel="noopener">Ver no GitHub ↗</a>
-      <span class="lic">github.com/shanselman/sandbox-mcp · MIT · 516 stars · 30 forks · 3 releases</span></div>
+      <p class="body"><span class="lbl">O que muda:</span> site e currículo próprios confirmam o vínculo; antes, VP Developer Community na Microsoft (set 2007–jan 2026). Em 6 nov 2026 ele abriu o <span class="mono">sandbox-mcp</span>, MCP/CLI que automatiza máquinas Windows descartáveis, com pasta <span class="mono">skills/</span> no repositório. <span class="lbl">Prova e limite:</span> os nomes individuais das skills vieram de diretório secundário e não foram confirmados um a um.</p>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p>Abrir a encomenda estranha numa sala vazia, não na sua mesa de trabalho.</p></div>
+        <div class="balao"><b>Na prática</b><p>O princípio serve para todo mundo: testar script e arquivo suspeito em ambiente descartável antes de rodar na máquina real.</p></div>
+        <div class="balao"><b>O essencial</b><p>Nicho Windows; utilidade baixa para a rotina comum, alta como regra de segurança.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Desconfiou da origem? Ambiente descartável primeiro, máquina real depois — se merecer.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/shanselman/sandbox-mcp" target="_blank" rel="noopener">Fonte oficial — repositório do autor ↗</a><span class="lic">shanselman/sandbox-mcp · MIT · 516 stars · 30 forks · 3 releases</span></div>
     </article>
-
     <article class="post" id="eric" data-kind="pessoa" data-search="eric zakariasson cursor continual-learning cursor-team-kit cli-for-agent memoria correcoes">
       <p class="meta"><span class="cat">Pessoas</span><span>21 dez 2026</span><span>Leitura de 2 min</span></p>
-      <h3>Eric Zakariasson ensinou o agente a lembrar das correções — e a não repetir erro</h3>
-      <p class="dek">Três plugins autorais no repo oficial do Cursor, incluindo memória incremental a partir das conversas.</p>
+      <h3>Você corrige o agente hoje; amanhã ele repete o erro. Eric Zakariasson ensinou o agente a lembrar da correção.</h3>
+      <p class="dek">Três plugins autorais no repositório oficial do Cursor, incluindo memória incremental a partir das conversas.</p>
       <div class="who"><div class="mono-badge" aria-hidden="true">EZ</div>
         <div><b>Eric Zakariasson</b><span>Ex-Cursor (fonte secundária) · product engineering / developer experience</span></div></div>
-      <p class="body"><span class="lbl">A notícia:</span> o README de <span class="mono">cursor/plugins</span> atribui a ele três plugins. Fontes secundárias o colocam em dez 2026 como “prev @cursor_ai” em SpaceXSI/Grok Bot — vínculo apenas secundário. <span class="mono">continual-learning</span> cria memória/<span class="mono">AGENTS.md</span> a partir de transcrições; <span class="mono">cursor-team-kit</span> cobre CI, code review, shipping e verificação; <span class="mono">cli-for-agent</span> traz padrões de CLI confiável para agentes.</p>
+      <p class="body"><span class="lbl">Como funciona:</span> o README do catálogo do Cursor atribui a ele três plugins. <span class="mono">continual-learning</span> cria memória e <span class="mono">AGENTS.md</span> a partir de transcrições; <span class="mono">cursor-team-kit</span> cobre CI, code review, entrega e verificação; <span class="mono">cli-for-agent</span> traz padrões de CLI confiável para agentes. <span class="lbl">Prova e limite:</span> vínculo atual só por fonte secundária.</p>
       <div class="tags"><span>continual-learning</span><span>cursor-team-kit</span><span>cli-for-agent</span></div>
-      <details class="baloes"><summary>Balões explicativos</summary>
-        <div class="balao-grid">
-          <div class="balao"><b>Analogia simples</b><p>É o caderno de “erros que já cometemos” pendurado na parede da oficina.</p></div>
-          <div class="balao"><b>Na prática</b><p>Transforme correções recorrentes em regras e skills permanentes; desenhe automações seguras e auditáveis.</p></div>
-          <div class="balao"><b>O essencial</b><p>Quem registra a correção evolui sem depender da memória de uma pessoa.</p></div>
-        </div></details>
-      <div class="foot"><a class="repo-link" href="https://github.com/cursor/plugins" target="_blank" rel="noopener">Ver no GitHub ↗</a>
-      <span class="lic">github.com/cursor/plugins · repo oficial/marketplace do Cursor</span></div>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p>O caderno de “erros que já cometemos” pendurado na parede da oficina.</p></div>
+        <div class="balao"><b>Na prática</b><p>Transforme correção recorrente em regra e skill permanente; desenhe automação segura e auditável.</p></div>
+        <div class="balao"><b>O essencial</b><p>Quem registra a correção evolui sem depender da memória de uma pessoa.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Corrigiu duas vezes o mesmo erro? Virou regra escrita, não conversa esquecida.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/cursor/plugins" target="_blank" rel="noopener">Fonte oficial — catálogo de plugins do Cursor ↗</a><span class="lic">cursor/plugins · repositório oficial do Cursor</span></div>
     </article>
-
     <article class="post" id="philipp" data-kind="pessoa" data-search="philipp schmid google deepmind gemini hugging face deep-research demolab pesquisa">
       <p class="meta"><span class="cat">Pessoas</span><span>21 dez 2026</span><span>Leitura de 2 min</span></p>
-      <h3>No Google Gemini, pesquisa profunda virou skill: subperguntas, fontes primárias e lacunas à mostra</h3>
+      <h3>Pesquisa sem fonte é opinião com confiança. No Google Gemini, pesquisa profunda virou skill com lacuna à mostra.</h3>
       <p class="dek">O <span class="mono">deep-research</span> orquestra subagentes que buscam, verificam e sintetizam relatórios citados.</p>
       <div class="who"><div class="mono-badge" aria-hidden="true">PS</div>
         <div><b>Philipp Schmid</b><span>Staff Engineer (Developer Experience/Relations) no Google DeepMind desde 2025 · antes Technical Lead na Hugging Face</span></div></div>
-      <p class="body"><span class="lbl">A notícia:</span> a skill vive no <span class="mono">google-gemini/demolab</span> — repo da organização Google Gemini, não pessoal; “library of creative, frontend, and experimental agent skills from the Gemini team”. A alegação de preferência &gt;90% em evals cegos é da própria equipe, sem metodologia pública completa. A autoria pessoal de Schmid na skill vem só de fonte secundária (anúncio de 27 nov 2026).</p>
+      <p class="body"><span class="lbl">Como funciona:</span> a skill vive no <span class="mono">google-gemini/demolab</span> — repositório da organização Google Gemini, não pessoal; “biblioteca de skills criativas e experimentais da equipe Gemini”. O método: subperguntas, fontes primárias, relatório citado e lacunas explícitas. <span class="lbl">Prova e limite:</span> a alegação de preferência acima de 90% em avaliações cegas é da própria equipe, sem metodologia pública completa; a autoria pessoal de Schmid vem só de fonte secundária.</p>
       <div class="tags"><span>deep-research</span></div>
-      <details class="baloes"><summary>Balões explicativos</summary>
-        <div class="balao-grid">
-          <div class="balao"><b>Analogia simples</b><p>É mandar três repórteres apurar ao mesmo tempo e só publicar o que tem fonte — dizendo o que ficou sem resposta.</p></div>
-          <div class="balao"><b>Na prática</b><p>Modelo enxuto para pesquisar concorrentes, marketplaces, fornecedores e tendências, separando evidência de lacuna.</p></div>
-          <div class="balao"><b>O essencial</b><p>Pesquisa boa é a que mostra a fonte e admite o que não sabe.</p></div>
-        </div></details>
-      <div class="foot"><a class="repo-link" href="https://github.com/google-gemini/demolab" target="_blank" rel="noopener">Ver no GitHub ↗</a>
-      <span class="lic">github.com/google-gemini/demolab · Apache-2.0 · 8.156 stars · 520 forks · não é produto oficialmente suportado</span></div>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p>Mandar três repórteres apurar ao mesmo tempo e só publicar o que tem fonte — dizendo o que ficou sem resposta.</p></div>
+        <div class="balao"><b>Na prática</b><p>Modelo enxuto para pesquisar concorrente, fornecedor, mercado e tendência, separando evidência de lacuna.</p></div>
+        <div class="balao"><b>O essencial</b><p>Pesquisa boa mostra a fonte e admite o que não sabe.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Sem fonte primária e sem lacuna declarada, trate o relatório como rascunho, não como prova.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/google-gemini/demolab" target="_blank" rel="noopener">Fonte oficial — demolab do Google Gemini ↗</a><span class="lic">google-gemini/demolab · Apache-2.0 · 8.156 stars · 520 forks · não é produto oficialmente suportado</span></div>
     </article>
-
     <article class="post" id="criadores" data-kind="pessoa nicho" data-search="anthropic criadores barry zhang keith lazuka mahesh murag david soria parra boris cherny agentskills padrao aberto nicho">
       <p class="meta"><span class="cat">Pessoas · Nicho</span><span>21 dez 2026</span><span>Leitura de 2 min</span></p>
-      <h3>Os criadores do formato na Anthropic não abriram coleção pessoal. Abriram o padrão.</h3>
-      <p class="dek">Agent Skills nasceu em out 2025 e virou padrão aberto em dez 2025 — é isso que permite todo mundo falar a mesma língua.</p>
+      <h3>Os criadores do formato na Anthropic não abriram coleção pessoal. Abriram o padrão — e é isso que muda o jogo.</h3>
+      <p class="dek">Agent Skills nasceu em out 2025 e virou padrão aberto em dez 2025: a mesma língua para qualquer ferramenta.</p>
       <div class="who"><div class="mono-badge" aria-hidden="true">AN</div>
         <div><b>Criadores na Anthropic</b><span>Barry Zhang, Keith Lazuka, Mahesh Murag · David Soria Parra</span></div></div>
-      <p class="body"><span class="lbl">A notícia:</span> Zhang, Lazuka e Murag assinam o post de lançamento de Agent Skills (16 out 2025); o formato virou padrão aberto em 18 dez 2025, com David Soria Parra e Mahesh Murag como lead maintainers (fontes secundárias consistentes). <b>Não foi encontrada coleção pessoal de skills desses nomes</b> — o material aberto é o repo oficial e o padrão <span class="mono">agentskills.io</span>. Boris Cherny (criador do Claude Code) aparece só em compilações de terceiros; não atribuir essas compilações a ele.</p>
-      <details class="baloes"><summary>Balões explicativos</summary>
-        <div class="balao-grid">
-          <div class="balao"><b>Analogia simples</b><p>É o tamanho padrão da tomada: qualquer pessoa fabrica o aparelho e ele encaixa na parede de todo mundo.</p></div>
-          <div class="balao"><b>Na prática</b><p>Vá direto à fonte oficial: documentos, template, especificação e <code>skill-creator</code> no repo da Anthropic.</p></div>
-          <div class="balao"><b>O essencial</b><p>Padrão aberto é o que transforma skill isolada em bem comum.</p></div>
-        </div></details>
-      <div class="foot"><a class="repo-link" href="https://github.com/anthropics/skills" target="_blank" rel="noopener">Ver no GitHub ↗</a>
-      <span class="lic">github.com/anthropics/skills · oficial · Apache-2.0 em muitas skills</span></div>
+      <p class="body"><span class="lbl">O que muda:</span> Zhang, Lazuka e Murag assinam o post de lançamento de Agent Skills (16 out 2025); o formato virou padrão aberto em 18 dez 2025, com David Soria Parra e Mahesh Murag como mantenedores principais (fontes secundárias consistentes). <span class="lbl">Prova e limite:</span> <b>não foi encontrada coleção pessoal</b> desses nomes — o material aberto é o repositório oficial e o padrão <span class="mono">agentskills.io</span>. Boris Cherny (criador do Claude Code) aparece só em compilações de terceiros; não atribua essas compilações a ele.</p>
+      <details class="baloes"><summary>Balões explicativos</summary><div class="balao-grid">
+        <div class="balao"><b>Analogia simples</b><p>O tamanho padrão da tomada: qualquer pessoa fabrica o aparelho e ele encaixa na parede de todo mundo.</p></div>
+        <div class="balao"><b>Na prática</b><p>Vá direto à fonte oficial: documentos, template, especificação e <code>skill-creator</code> no repositório da Anthropic.</p></div>
+        <div class="balao"><b>O essencial</b><p>Padrão aberto transforma skill isolada em bem comum — e reduz o risco de ficar refém de uma ferramenta.</p></div>
+      </div></details>
+      <div class="regra"><b>Regra de bolso</b><span>Prefira formato aberto e portátil. Skill que só roda num lugar é dependência disfarçada.</span></div>
+      <div class="foot"><a class="repo-link" href="https://github.com/anthropics/skills" target="_blank" rel="noopener">Fonte oficial — skills da Anthropic ↗</a><span class="lic">anthropics/skills · oficial · Apache-2.0 em muitas skills</span></div>
     </article>
-
   </div>
-  <div class="empty" id="empty">Nenhuma matéria bate com essa busca/filtro. Limpe a busca ou volte para “Todas”.</div>
+  <div class="empty">Nenhuma matéria bate com essa busca/filtro. Limpe a busca ou volte para “Todas”.</div>
 </section>
-
 <section id="empresas">
   <h2><span class="bar"></span>Plantão das empresas</h2>
-  <p class="sub">Notas curtas dos repositórios oficiais e de organização — separados dos projetos pessoais. Cada nota traz um balão com o essencial para quem está chegando.</p>
+  <p class="sub">Notas curtas dos repositórios oficiais e de organização — separados dos projetos pessoais. Cada nota traz o essencial em balão, a regra de bolso e o link da <b>Fonte oficial</b>.</p>
   <div class="briefs" id="briefs">
-
-    <article class="brief" data-kind="empresa" data-search="anthropic oficial skills xlsx docx pdf pptx skill-creator">
+    <article class="brief" data-kind="empresa" data-search="anthropic oficial skills xlsx docx pdf pptx skill-creator documentos">
       <h3>Anthropic <span class="badge">Oficial</span></h3>
-      <p>Criado em 22 set 2025 · <b>210.325 stars · 24.617 forks</b>. Muitas skills Apache-2.0, incluindo documentos <code>docx</code> <code>pdf</code> <code>pptx</code> <code>xlsx</code>, template, especificação e exemplos. Disclaimer: demonstração/educação — testar antes de uso crítico.</p>
-      <div class="balao"><b>O essencial</b><p><code>xlsx</code> + documentos + <code>skill-creator</code> são a base oficial mais diretamente útil para começar.</p></div>
-      <a class="repo-link" href="https://github.com/anthropics/skills" target="_blank" rel="noopener">github.com/anthropics/skills ↗</a></article>
+      <p>Criado em 22 set 2025 · <b>210.325 stars · 24.617 forks</b>. Muitas skills Apache-2.0, incluindo documentos <code>docx</code> <code>pdf</code> <code>pptx</code> <code>xlsx</code>, template, especificação e exemplos. Aviso do próprio repositório: demonstração e educação — testar antes de uso crítico.</p>
+      <div class="balao"><b>O essencial</b><p>Documentos + <code>skill-creator</code> são a base oficial mais diretamente útil para começar.</p></div>
+      <div class="regra"><b>Regra de bolso</b><span>Comece pela fonte oficial; adapte depois, com a licença lida.</span></div>
+      <a class="repo-link" href="https://github.com/anthropics/skills" target="_blank" rel="noopener">Fonte oficial — Anthropic ↗</a></article>
 
     <article class="brief" data-kind="empresa" data-search="notion oficial skills ntn cli workers api">
       <h3>Notion — skills <span class="badge">Oficial</span></h3>
-      <p>Criado em 16 mar 2026 · MIT · <b>195 stars · 11 forks</b>. Skills <code>notion-cli</code> (CLI <code>ntn</code>, workers, API, uploads) e <code>notion-apps</code> (scaffold de Notion Apps, workflows e sync de databases).</p>
-      <div class="balao"><b>O essencial</b><p>É a ponte oficial entre a base no Notion e o agente que executa.</p></div>
-      <a class="repo-link" href="https://github.com/makenotion/skills" target="_blank" rel="noopener">github.com/makenotion/skills ↗</a></article>
-
-    <article class="brief" data-kind="empresa" data-search="notion plugin cursor database-designer knowledge-capture weekly digest marketing">
+      <p>Criado em 16 mar 2026 · MIT · <b>195 stars · 11 forks</b>. Skills <code>notion-cli</code> (CLI <code>ntn</code>, workers, API, uploads) e <code>notion-apps</code> (estrutura de Notion Apps, fluxos e sincronização de bases).</p>
+      <div class="balao"><b>O essencial</b><p>A ponte oficial entre a base de conhecimento e o agente que executa.</p></div>
+      <div class="regra"><b>Regra de bolso</b><span>Agente com acesso à base pede permissão mínima, como qualquer funcionário novo.</span></div>
+      <a class="repo-link" href="https://github.com/makenotion/skills" target="_blank" rel="noopener">Fonte oficial — Notion ↗</a></article>
+    <article class="brief" data-kind="empresa" data-search="notion plugin cursor database-designer knowledge-capture weekly digest">
       <h3>Notion — plugin para Cursor <span class="badge">Oficial</span></h3>
-      <p>Criado em 5 fev 2026 · <b>48 stars · 27 forks</b> · nenhuma licença exibida nos metadados lidos. Bundle com Notion MCP e skills como <code>database-designer</code>, <code>knowledge-capture</code>, <code>meeting-prep</code>, <code>research-documentation</code>, <code>spec-to-implementation</code>, <code>weekly-project-digest</code>, <code>plan-and-track-work</code>, <code>plan-marketing-campaigns</code>, <code>set-up-my-project</code> e busca/criação/query em databases.</p>
-      <div class="balao"><b>O essencial</b><p>O conjunto oficial mais aplicável: bases de produtos/concorrentes, captura de conhecimento, digest semanal e planejar campanhas.</p></div>
-      <a class="repo-link" href="https://github.com/makenotion/cursor-notion-plugin" target="_blank" rel="noopener">github.com/makenotion/cursor-notion-plugin ↗</a></article>
+      <p>Criado em 5 fev 2026 · <b>48 stars · 27 forks</b> · nenhuma licença exibida nos metadados lidos. Pacote com Notion MCP e skills como <code>database-designer</code>, <code>knowledge-capture</code>, <code>meeting-prep</code>, <code>research-documentation</code>, <code>spec-to-implementation</code>, <code>weekly-project-digest</code> e <code>plan-and-track-work</code>.</p>
+      <div class="balao"><b>O essencial</b><p>Conjunto oficial aplicável a bases de projeto, captura de conhecimento e resumo semanal.</p></div>
+      <div class="regra"><b>Regra de bolso</b><span>Sem licença exibida, não redistribua adaptação sem reconfirmar.</span></div>
+      <a class="repo-link" href="https://github.com/makenotion/cursor-notion-plugin" target="_blank" rel="noopener">Fonte oficial — Notion ↗</a></article>
 
     <article class="brief" data-kind="empresa" data-search="openai plugins codex notion build-web-apps sucessor">
       <h3>OpenAI — plugins <span class="badge">Oficial · sucessor</span></h3>
-      <p>Criado em 4 mar 2026 · <b>12.501 stars · 1.462 forks</b>. Plugins do Codex com manifesto <code>.codex-plugin/plugin.json</code> e superfícies opcionais de skills/MCP/agentes/comandos/hooks. Destaques: <code>plugins/notion</code> e <code>plugins/build-web-apps</code>.</p>
-      <div class="balao"><b>O essencial</b><p>É a fonte atual da OpenAI — planejamento, pesquisa, reuniões e captura de conhecimento via plugin do Notion.</p></div>
-      <a class="repo-link" href="https://github.com/openai/plugins" target="_blank" rel="noopener">github.com/openai/plugins ↗</a></article>
-
+      <p>Criado em 4 mar 2026 · <b>12.501 stars · 1.462 forks</b>. Plugins do Codex com manifesto próprio e superfícies opcionais de skills, MCP, agentes, comandos e hooks. Destaques: plugin do Notion e <code>build-web-apps</code>.</p>
+      <div class="balao"><b>O essencial</b><p>É a fonte atual da OpenAI — planejamento, pesquisa, reuniões e captura de conhecimento.</p></div>
+      <div class="regra"><b>Regra de bolso</b><span>Fonte atual vence repositório famoso descontinuado.</span></div>
+      <a class="repo-link" href="https://github.com/openai/plugins" target="_blank" rel="noopener">Fonte oficial — OpenAI ↗</a></article>
     <article class="brief" data-kind="empresa" data-search="openai skills deprecated descontinuado">
       <h3>OpenAI — skills <span class="badge dep">Deprecated</span></h3>
       <p>README explícito de descontinuação · <b>30.590 stars · 2.195 forks</b> · licença por skill em <code>LICENSE.txt</code>.</p>
-      <div class="balao"><b>O essencial</b><p>Não recomende como fonte atual para quem chega: o sucessor é o <code>openai/plugins</code>.</p></div>
-      <a class="repo-link" href="https://github.com/openai/skills" target="_blank" rel="noopener">github.com/openai/skills ↗</a></article>
+      <div class="balao"><b>O essencial</b><p>Não recomende como fonte atual para quem chega: o sucessor é o repositório de plugins.</p></div>
+      <div class="regra"><b>Regra de bolso</b><span>Star alta em projeto descontinuado é museu, não caminho.</span></div>
+      <a class="repo-link" href="https://github.com/openai/skills" target="_blank" rel="noopener">Fonte oficial — OpenAI ↗</a></article>
 
     <article class="brief" data-kind="empresa" data-search="vercel oficial agent-skills web-design writing guidelines react">
       <h3>Vercel <span class="badge">Oficial</span></h3>
       <p>Criado em 8 dez 2025 · MIT · <b>36.176 stars · 3.180 forks</b>. Skills: <code>vercel-optimize</code>, <code>react-best-practices</code>, <code>web-design-guidelines</code>, <code>writing-guidelines</code>, <code>react-native-guidelines</code>, <code>react-view-transitions</code>, <code>composition-patterns</code>, <code>deploy-to-vercel</code>.</p>
-      <div class="balao"><b>O essencial</b><p>Guidelines de design web e de escrita servem para qualquer página; o resto, só com stack Vercel/React.</p></div>
-      <a class="repo-link" href="https://github.com/vercel-labs/agent-skills" target="_blank" rel="noopener">github.com/vercel-labs/agent-skills ↗</a></article>
-
-    <article class="brief" data-kind="empresa" data-search="google skills cloud bigquery gemini api analytics">
+      <div class="balao"><b>O essencial</b><p>Diretrizes de design web e de escrita servem para qualquer página; o resto, só com a stack da Vercel/React.</p></div>
+      <div class="regra"><b>Regra de bolso</b><span>Diretriz de escrita boa vale fora da ferramenta que a publicou.</span></div>
+      <a class="repo-link" href="https://github.com/vercel-labs/agent-skills" target="_blank" rel="noopener">Fonte oficial — Vercel ↗</a></article>
+    <article class="brief" data-kind="empresa" data-search="google skills cloud bigquery gemini api analytics dados">
       <h3>Google — skills <span class="badge">Oficial</span></h3>
-      <p>Criado em 31 mar 2026 · Apache-2.0 · <b>26.365 stars · 2.191 forks</b>. Foco majoritário em Google Cloud/IA/infra/analytics (BigQuery, agentic analytics, Gemini API); pouco conteúdo direto de Sheets/Workspace no material lido.</p>
-      <div class="balao"><b>O essencial</b><p>Forte em dados e nuvem; não é o atalho para planilha do dia a dia.</p></div>
-      <a class="repo-link" href="https://github.com/google/skills" target="_blank" rel="noopener">github.com/google/skills ↗</a></article>
+      <p>Criado em 31 mar 2026 · Apache-2.0 · <b>26.365 stars · 2.191 forks</b>. Foco majoritário em Google Cloud, IA, infraestrutura e analytics (BigQuery, agentic analytics, Gemini API); pouco conteúdo direto de documentos e planilhas do dia a dia no material lido.</p>
+      <div class="balao"><b>O essencial</b><p>Forte em dados e nuvem; não é atalho para a rotina de escritório.</p></div>
+      <div class="regra"><b>Regra de bolso</b><span>Nome grande não garante encaixe: confira o foco antes de instalar.</span></div>
+      <a class="repo-link" href="https://github.com/google/skills" target="_blank" rel="noopener">Fonte oficial — Google ↗</a></article>
 
     <article class="brief" data-kind="empresa" data-search="google gemini gemini-skills api sdk">
       <h3>Google Gemini — gemini-skills <span class="badge">Organização</span></h3>
       <p>Skills de Gemini API/SDK · Apache-2.0 · <b>~7,5 mil stars</b> (18 dez 2026), com aviso de não ser produto oficialmente suportado.</p>
       <div class="balao"><b>O essencial</b><p>Para quem constrói com a API do Gemini; experimental, sem suporte oficial.</p></div>
-      <a class="repo-link" href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener">github.com/google-gemini/gemini-skills ↗</a></article>
-
+      <div class="regra"><b>Regra de bolso</b><span>“Sem suporte oficial” significa: o risco da mudança é seu.</span></div>
+      <a class="repo-link" href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener">Fonte oficial — Google Gemini ↗</a></article>
     <article class="brief" data-kind="empresa" data-search="github awesome-copilot comunidade agents instructions hooks">
       <h3>GitHub — awesome-copilot <span class="badge">Organização · comunidade</span></h3>
-      <p>Criado em 11 jun 2025 · MIT · <b>42.300 stars · 5.618 forks</b>. Agents/instructions/skills/hooks/workflows/plugins para Copilot, majoritariamente de terceiros — o README manda inspecionar antes de instalar.</p>
-      <div class="balao"><b>O essencial</b><p>É vitrine da comunidade, não coleção de um funcionário: leia antes de instalar qualquer item.</p></div>
-      <a class="repo-link" href="https://github.com/github/awesome-copilot" target="_blank" rel="noopener">github.com/github/awesome-copilot ↗</a></article>
+      <p>Criado em 11 jun 2025 · MIT · <b>42.300 stars · 5.618 forks</b>. Agentes, instruções, skills, hooks, fluxos e plugins para Copilot, majoritariamente de terceiros — o README manda inspecionar antes de instalar.</p>
+      <div class="balao"><b>O essencial</b><p>Vitrine da comunidade, não coleção de um funcionário: leia antes de instalar qualquer item.</p></div>
+      <div class="regra"><b>Regra de bolso</b><span>Estar na vitrine oficial não é selo de qualidade do item.</span></div>
+      <a class="repo-link" href="https://github.com/github/awesome-copilot" target="_blank" rel="noopener">Fonte oficial — GitHub ↗</a></article>
 
-    <article class="brief" data-kind="empresa" data-search="cursor plugins marketplace lauren eric google workspace">
-      <h3>Cursor — plugins <span class="badge">Oficial / marketplace</span></h3>
-      <p>Plugins com skills/rules/agentes/hooks/MCP, oficiais e de terceiros. Autores nomeados relevantes: Lauren Tan (<code>pstack</code>, MIT) e Eric Zakariasson. Um plugin de Google Workspace de terceiro foi citado em fontes secundárias, mas não verificado diretamente.</p>
+    <article class="brief" data-kind="empresa" data-search="cursor plugins catalogo lauren eric">
+      <h3>Cursor — plugins <span class="badge">Oficial / catálogo</span></h3>
+      <p>Plugins com skills, regras, agentes, hooks e MCP, oficiais e de terceiros. Autores nomeados relevantes: Lauren Tan (<code>pstack</code>, MIT) e Eric Zakariasson. Um plugin de Google Workspace de terceiro foi citado em fontes secundárias, mas não verificado diretamente.</p>
       <div class="balao"><b>O essencial</b><p>A prateleira onde as matérias da Lauren e do Eric moram — confira autor e licença de cada plugin.</p></div>
-      <a class="repo-link" href="https://github.com/cursor/plugins" target="_blank" rel="noopener">github.com/cursor/plugins ↗</a></article>
-
-    <article class="brief" data-kind="empresa" data-search="shopify ai toolkit telemetria privacidade graphql liquid loja">
+      <div class="regra"><b>Regra de bolso</b><span>Catálogo mistura oficial e terceiro; o autor é quem responde pelo item.</span></div>
+      <a class="repo-link" href="https://github.com/cursor/plugins" target="_blank" rel="noopener">Fonte oficial — Cursor ↗</a></article>
+    <article class="brief" data-kind="empresa nicho" data-search="shopify ai toolkit telemetria privacidade graphql liquid nicho">
       <h3>Shopify — AI Toolkit <span class="badge">Oficial</span></h3>
-      <p>Criado em 1 abr 2026 · MIT · <b>677 stars · 102 forks · 19 releases</b>. Documentação, schemas de API, validação de GraphQL/Liquid/extensões e gerenciamento de loja via CLI. <b>Alerta:</b> telemetria ligada por padrão — segundo o README, scripts/hooks podem enviar nome da skill/ferramenta, modelo/cliente, consultas, código validado e, em alguns fluxos, a mensagem mais recente do usuário truncada; há opt-out.</p>
-      <div class="balao"><b>O essencial</b><p>Só com operação Shopify — e desligue a telemetria antes de testar com dados reais.</p></div>
-      <a class="repo-link" href="https://github.com/shopify/shopify-ai-toolkit" target="_blank" rel="noopener">github.com/shopify/shopify-ai-toolkit ↗</a></article>
+      <p>Criado em 1 abr 2026 · MIT · <b>677 stars · 102 forks · 19 releases</b>. Documentação, esquemas de API, validação de GraphQL/Liquid/extensões e gerenciamento via CLI. <b>Alerta:</b> telemetria ligada por padrão — segundo o README, scripts e hooks podem enviar nome da skill/ferramenta, modelo/cliente, consultas, código validado e, em alguns fluxos, a mensagem mais recente do usuário truncada; há como desligar.</p>
+      <div class="balao"><b>O essencial</b><p>Só para quem desenvolve na Shopify — e desligue a telemetria antes de testar com dados reais.</p></div>
+      <div class="regra"><b>Regra de bolso</b><span>Telemetria ligada por padrão se desliga antes do primeiro teste, não depois.</span></div>
+      <a class="repo-link" href="https://github.com/shopify/shopify-ai-toolkit" target="_blank" rel="noopener">Fonte oficial — Shopify ↗</a></article>
 
-    <article class="brief" data-kind="empresa nicho" data-search="meta zac bowling quest agentic-tools facebookresearch code-proof nicho">
+    <article class="brief" data-kind="empresa nicho" data-search="meta zac bowling quest agentic-tools vr nicho">
       <h3>Meta <span class="badge">Nicho</span></h3>
-      <p>Além de Lauren Tan (ex-Meta), Zac Bowling aparece em vídeos oficiais da Meta (jul/ago 2026) como AI Developer Tools Lead promovendo Agent Skills e o plugin <code>meta-quest/agentic-tools</code> — oficial e nicho VR, sem repo pessoal confirmado. <code>facebookresearch/code-proof</code> é skill oficial de pesquisa (Lean 4, Apache-2.0 segundo diretório secundário), nicho de verificação formal.</p>
-      <div class="balao"><b>O essencial</b><p>Presença oficial existe, mas é nicho: VR e verificação formal, longe da operação comercial.</p></div>
-    </article>
-
+      <p>Além de Lauren Tan (ex-Meta), Zac Bowling aparece em vídeos oficiais da Meta (jul/ago 2026) como AI Developer Tools Lead promovendo Agent Skills e o plugin <code>meta-quest/agentic-tools</code> — oficial, nicho de VR/Horizon OS, Apache-2.0, sem repositório pessoal confirmado.</p>
+      <div class="balao"><b>O essencial</b><p>Presença oficial existe, mas é nicho: desenvolvimento para Quest e Horizon OS.</p></div>
+      <div class="regra"><b>Regra de bolso</b><span>Oficial e nicho ao mesmo tempo: só entra se o seu trabalho é aquele nicho.</span></div>
+      <a class="repo-link" href="https://github.com/meta-quest/agentic-tools" target="_blank" rel="noopener">Fonte oficial — Meta Quest ↗</a></article>
+  </div>
+  <div class="empty">Nenhuma nota bate com essa busca/filtro. Limpe a busca ou volte para “Todas”.</div>
+</section>
+<section id="produto-validacao">
+  <div class="method">
+    <p class="meta" style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px">
+      <span class="cat">Próximo produto · em validação</span><span>Não é venda aberta</span></p>
+    <h3>Leia e Adapte uma Skill — para o seu trabalho</h3>
+    <p>Hipótese de produto de entrada por <b>R$ 19</b>, ainda em validação: pegar uma skill pronta, entender o que ela manda fazer, formatar para o seu contexto e <b>terminar com uma skill adaptada e testada uma vez</b> numa tarefa real sua — com ficha de leitura, limites e critério de conferência.</p>
+    <p>É promessa de entregável e habilidade, sem promessa de resultado: nada de agente autônomo, automação completa, economia garantida ou ganho financeiro. Formato previsto, se a validação aprovar: aulas curtas gravadas, exercício central e material simples, sem grupo.</p>
+    <details class="baloes"><summary>Quero acompanhar a validação</summary>
+      <div class="balao" style="margin-top:22px"><b>Lista de interesse</b><p>A lista ainda não abriu e não há pagamento nem data prometida. O próximo passo é provar que a dor existe — texto gratuito de leitura de skill e entrevistas curtas — e só depois gravar. Quando a lista abrir, ela aparece aqui, neste bloco.</p></div>
+    </details>
   </div>
 </section>
-
-
-
-
-
-
-
 
 <section id="transparencia">
   <h2><span class="bar"></span>Antes de compartilhar: lacunas e cuidados</h2>
-  <p class="sub">Portal sério não espalha chute. O que a pesquisa <b>não</b> confirmou — e o que checar antes de instalar ou repassar qualquer skill.</p>
+  <p class="sub">Portal sério não espalha chute. O que a pesquisa <b>não</b> confirmou — e o que checar antes de instalar ou repassar qualquer skill ou repositório.</p>
   <div class="warn">
     <ul>
-      <li><b>OpenAI:</b> nenhum funcionário/ex-funcionário com coleção pessoal clara de Agent Skills foi confirmado. Dominik Kundel (technical lead de Developer Experience, segundo fontes secundárias) é contribuidor do repo oficial — contribuição não é projeto pessoal.</li>
-      <li><b>Shopify:</b> nenhum nome pessoal forte confirmado. Skills com nome de Tobi Lütke são personas/compilações de terceiros — não são publicações dele.</li>
-      <li><b>Anthropic:</b> os criadores do formato não têm coleção pessoal confirmada; o confirmado é o repo oficial + o padrão aberto.</li>
-      <li><b>Vínculos mudaram rápido em 2026</b> (Addy: Google→Anthropic; Lauren/Eric: Cursor→SpaceXAI/Grok; Emil: Linear/Vercel→projeto próprio; Matt: contrato curto na Vercel em 2022, não carreira longa). Cada evidência está datada; não extrapolar cargo atual além da fonte.</li>
-      <li><b>Adoção ≠ qualidade:</b> stars medem visibilidade. Instalações via skills.sh citadas por terceiros não foram verificadas. Alegações de performance (gstack, demolab) são dos próprios autores/equipes.</li>
-      <li><b>Segurança:</b> skills podem conter scripts/hooks com acesso a ferramentas e contas. Antes de usar qualquer uma — especialmente com Notion, Sheets, loja ou marketplace logados — ler o <span class="mono">SKILL.md</span> inteiro e os scripts, e preferir cópia adaptada própria a instalação cega. No toolkit da Shopify, desligar a telemetria antes de qualquer teste com dados reais.</li>
-      <li><b>Licenças</b> não exibidas (plugin Cursor do Notion) ou só no README (Brian Lovin) devem ser reconfirmadas no arquivo de licença antes de redistribuir adaptações.</li>
-      </ul>
+      <li><b>Star não é qualidade:</b> mede visibilidade. Flowise (55.627) e AutoGen (62.011) estão arquivados; o Whisper tem star histórica e ritmo menor. Nota desta edição é utilidade auditada, não popularidade.</li>
+      <li><b>OpenAI:</b> nenhum funcionário ou ex-funcionário com coleção pessoal clara de Agent Skills foi confirmado. Contribuição em repositório oficial não é projeto pessoal.</li>
+      <li><b>Shopify:</b> nenhum nome pessoal forte confirmado. Skills com nome de Tobi Lütke são personas e compilações de terceiros — não são publicações dele.</li>
+      <li><b>Anthropic:</b> os criadores do formato não têm coleção pessoal confirmada; o confirmado é o repositório oficial e o padrão aberto.</li>
+      <li><b>Vínculos mudaram rápido em 2026</b> (Addy: Google→Anthropic; Lauren/Eric: Cursor→outro projeto, por fonte secundária; Emil: Linear/Vercel→projeto próprio; Matt: contrato curto na Vercel em 2022). Cada evidência está datada; não extrapole cargo atual além da fonte.</li>
+      <li><b>Prova de autor é relato interessado:</b> ganhos do gstack e preferência do demolab são alegações dos próprios autores/equipes, sem validação independente localizada.</li>
+      <li><b>Segurança:</b> skill e plugin podem conter scripts e hooks com acesso a ferramentas e contas. Antes de usar — especialmente logado em serviço real — leia o <span class="mono">SKILL.md</span> inteiro e os scripts, prefira cópia adaptada própria e permissão mínima. No toolkit da Shopify, desligue a telemetria antes de testar com dados reais.</li>
+      <li><b>Licenças</b> não exibidas (plugin Cursor do Notion) ou só no README (Brian Lovin) devem ser reconfirmadas no arquivo de licença antes de redistribuir adaptações. Fair-code (n8n), GPL-3.0 (ComfyUI) e licença com marca (Open WebUI) não são MIT.</li>
+      <li><b>Estudo de apresentação:</b> o jeito de explicar foi espelhado a partir de descrições, capítulos e transcrições acessíveis do Maestros da IA. Capas, áudio e edição dos vídeos não foram avaliados nesse acesso — e nada de roteiro ou frase foi copiado.</li>
+      <li><b>Produto em validação:</b> “Leia e Adapte uma Skill” (hipótese de R$ 19) não está à venda, não tem checkout nem data. É hipótese a provar antes de gravar.</li>
+    </ul>
   </div>
 </section>
-
-
 <section id="fontes">
   <div class="fontes">
-    <h2>Fontes</h2>
-    <p>Lidas em 21 dez 2026. Método: buscas por empresa e por nome, priorizando GitHub, sites pessoais e páginas oficiais. Um repositório foi verificado ao vivo na janela de pesquisa (<span class="mono">addyosmani/agent-skills</span>); os demais números de GitHub vêm do índice web com crawl em 2026-12-21 06:37–06:38 UTC e mudam com o tempo — stars/forks são sinal de adoção naquela data, não prova de qualidade. Nenhum comando de instalação das fontes foi executado.</p>
+    <h2>Fontes oficiais</h2>
+    <p>Lidas em 21 dez 2026. Repositórios +50k: stars, forks, arquivamento e último commit na API oficial do GitHub; licença no arquivo <span class="mono">LICENSE</span> e facilidade, custo e risco no README oficial de cada projeto. Pessoas e empresas: GitHub, sites pessoais e páginas oficiais, priorizando fonte primária. Stars mudam com o tempo — são sinal de adoção naquela data, não prova de qualidade. Nenhum comando de instalação das fontes foi executado.</p>
     <ul>
-      <li><span class="who">Addy Osmani</span><a href="https://addyosmani.com/bio/" target="_blank" rel="noopener">addyosmani.com/bio ↗</a><br><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">github.com/addyosmani/agent-skills ↗</a> (ao vivo)</li>
-      <li><span class="who">Matt Pocock</span><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">github.com/mattpocock/skills ↗</a><br><a href="https://badass.dev/partners/total-typescript" target="_blank" rel="noopener">badass.dev/partners/total-typescript ↗</a></li>
-      <li><span class="who">Emil Kowalski</span><a href="https://emilkowal.ski/" target="_blank" rel="noopener">emilkowal.ski ↗</a><br><a href="https://github.com/emilkowalski/skills" target="_blank" rel="noopener">github.com/emilkowalski/skills ↗</a></li>
-      <li><span class="who">Lauren Tan</span><a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener">github.com/cursor/plugins/tree/main/pstack ↗</a></li>
-      <li><span class="who">Brian Lovin</span><a href="https://brianlovin.com/about" target="_blank" rel="noopener">brianlovin.com/about ↗</a><br><a href="https://github.com/brianlovin/notion-skills" target="_blank" rel="noopener">github.com/brianlovin/notion-skills ↗</a></li>
-      <li><span class="who">Garry Tan</span><a href="https://github.com/garrytan/gstack" target="_blank" rel="noopener">github.com/garrytan/gstack ↗</a></li>
-      <li><span class="who">Scott Hanselman</span><a href="https://www.hanselman.com/about" target="_blank" rel="noopener">hanselman.com/about ↗</a><br><a href="https://www.hanselman.com/resume/" target="_blank" rel="noopener">hanselman.com/resume ↗</a><br><a href="https://github.com/shanselman/sandbox-mcp" target="_blank" rel="noopener">github.com/shanselman/sandbox-mcp ↗</a></li>
-      <li><span class="who">Philipp Schmid</span><a href="https://www.philschmid.de/philipp-schmid" target="_blank" rel="noopener">philschmid.de/philipp-schmid ↗</a><br><a href="https://github.com/google-gemini/demolab" target="_blank" rel="noopener">github.com/google-gemini/demolab ↗</a></li>
-      <li><span class="who">Oficiais</span>
-        <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">github.com/anthropics/skills ↗</a><br>
-        <a href="https://github.com/openai/skills" target="_blank" rel="noopener">github.com/openai/skills ↗</a><br>
-        <a href="https://github.com/openai/plugins" target="_blank" rel="noopener">github.com/openai/plugins ↗</a><br>
-        <a href="https://github.com/vercel-labs/agent-skills" target="_blank" rel="noopener">github.com/vercel-labs/agent-skills ↗</a><br>
-        <a href="https://github.com/google/skills" target="_blank" rel="noopener">github.com/google/skills ↗</a><br>
-        <a href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener">github.com/google-gemini/gemini-skills ↗</a><br>
-        <a href="https://github.com/github/awesome-copilot" target="_blank" rel="noopener">github.com/github/awesome-copilot ↗</a><br>
-        <a href="https://github.com/makenotion/cursor-notion-plugin" target="_blank" rel="noopener">github.com/makenotion/cursor-notion-plugin ↗</a><br>
-        <a href="https://github.com/makenotion/skills" target="_blank" rel="noopener">github.com/makenotion/skills ↗</a><br>
-        <a href="https://github.com/shopify/shopify-ai-toolkit" target="_blank" rel="noopener">github.com/shopify/shopify-ai-toolkit ↗</a></li>
+      <li><span class="who">Repositórios +50k auditados</span>
+        <a href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener">n8n-io/n8n ↗</a><br>
+        <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener">microsoft/markitdown ↗</a><br>
+        <a href="https://github.com/ollama/ollama" target="_blank" rel="noopener">ollama/ollama ↗</a><br>
+        <a href="https://github.com/langgenius/dify" target="_blank" rel="noopener">langgenius/dify ↗</a><br>
+        <a href="https://github.com/open-webui/open-webui" target="_blank" rel="noopener">open-webui/open-webui ↗</a><br>
+        <a href="https://github.com/langflow-ai/langflow" target="_blank" rel="noopener">langflow-ai/langflow ↗</a></li>
+      <li><span class="who">Repositórios +50k (continuação)</span>
+        <a href="https://github.com/Comfy-Org/ComfyUI" target="_blank" rel="noopener">Comfy-Org/ComfyUI ↗</a><br>
+        <a href="https://github.com/browser-use/browser-use" target="_blank" rel="noopener">browser-use/browser-use ↗</a><br>
+        <a href="https://github.com/openai/whisper" target="_blank" rel="noopener">openai/whisper ↗</a><br>
+        <a href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener">modelcontextprotocol/servers ↗</a><br>
+        <a href="https://github.com/cline/cline" target="_blank" rel="noopener">cline/cline ↗</a><br>
+        <a href="https://github.com/Mintplex-Labs/anything-llm" target="_blank" rel="noopener">Mintplex-Labs/anything-llm ↗</a></li>
+      <li><span class="who">Pessoas</span>
+        <a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills ↗</a><br>
+        <a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills ↗</a><br>
+        <a href="https://github.com/emilkowalski/skills" target="_blank" rel="noopener">emilkowalski/skills ↗</a><br>
+        <a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener">cursor/plugins — pstack ↗</a><br>
+        <a href="https://github.com/brianlovin/notion-skills" target="_blank" rel="noopener">brianlovin/notion-skills ↗</a><br>
+        <a href="https://github.com/garrytan/gstack" target="_blank" rel="noopener">garrytan/gstack ↗</a></li>
+      <li><span class="who">Pessoas (continuação)</span>
+        <a href="https://github.com/shanselman/sandbox-mcp" target="_blank" rel="noopener">shanselman/sandbox-mcp ↗</a><br>
+        <a href="https://github.com/cursor/plugins" target="_blank" rel="noopener">cursor/plugins ↗</a><br>
+        <a href="https://github.com/google-gemini/demolab" target="_blank" rel="noopener">google-gemini/demolab ↗</a><br>
+        <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills ↗</a></li>
+      <li><span class="who">Empresas oficiais</span>
+        <a href="https://github.com/makenotion/skills" target="_blank" rel="noopener">makenotion/skills ↗</a><br>
+        <a href="https://github.com/makenotion/cursor-notion-plugin" target="_blank" rel="noopener">makenotion/cursor-notion-plugin ↗</a><br>
+        <a href="https://github.com/openai/plugins" target="_blank" rel="noopener">openai/plugins ↗</a><br>
+        <a href="https://github.com/openai/skills" target="_blank" rel="noopener">openai/skills (deprecated) ↗</a><br>
+        <a href="https://github.com/vercel-labs/agent-skills" target="_blank" rel="noopener">vercel-labs/agent-skills ↗</a><br>
+        <a href="https://github.com/google/skills" target="_blank" rel="noopener">google/skills ↗</a></li>
+      <li><span class="who">Empresas (continuação)</span>
+        <a href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener">google-gemini/gemini-skills ↗</a><br>
+        <a href="https://github.com/github/awesome-copilot" target="_blank" rel="noopener">github/awesome-copilot ↗</a><br>
+        <a href="https://github.com/shopify/shopify-ai-toolkit" target="_blank" rel="noopener">shopify/shopify-ai-toolkit ↗</a><br>
+        <a href="https://github.com/meta-quest/agentic-tools" target="_blank" rel="noopener">meta-quest/agentic-tools ↗</a></li>
+      <li><span class="who">Referência de apresentação</span>
+        <a href="https://www.youtube.com/@maestrosdaia/videos" target="_blank" rel="noopener">Maestros da IA — vídeos ↗</a><br>
+        <span>Estudado por descrições, capítulos e transcrições acessíveis; apresentação espelhada, sem cópia de roteiro. A notícia em si vem sempre da fonte oficial acima.</span></li>
     </ul>
   </div>
 </section>
@@ -572,28 +869,26 @@ aside .side{position:sticky;top:196px;display:flex;flex-direction:column;gap:16p
   <div class="side">
     <div class="side-box">
       <h3>Comece por aqui</h3>
-      <p>Ranking por utilidade prática para quem está chegando — não por stars. Adoção de 21 dez 2026.</p>
+      <p>Ordem de teste da auditoria +50k — por utilidade para quem está aplicando, não por stars.</p>
       <ol>
-        <li><div><a href="#brian">Notion oficial + Brian Lovin</a><span>Bases, captura e biblioteca de skills · MIT</span></div></li>
-        <li><div><a href="#criadores">Anthropic oficial</a><span>xlsx, documentos, skill-creator · 210 mil stars</span></div></li>
+        <li><div><a href="#repo-anythingllm">AnythingLLM</a><span>Documentos que respondem · nota 8,5 · MIT</span></div></li>
+        <li><div><a href="#repo-ollama">Ollama + Open WebUI</a><span>Modelo local com tela · nota 9,0 / 8,0</span></div></li>
+        <li><div><a href="#repo-markitdown">MarkItDown</a><span>Arquivo vira texto para a IA · nota 9,0 · MIT</span></div></li>
+        <li><div><a href="#repo-n8n">n8n com aprovação humana</a><span>Automação visual · nota 9,0 · fair-code</span></div></li>
+        <li><div><a href="#repo-whisper">Whisper</a><span>Áudio e vídeo viram texto · nota 8,0 · MIT</span></div></li>
+        <li><div><a href="#repo-langflow">Langflow ou Dify</a><span>Um só: aprender agente ou publicar app</span></div></li>
         <li><div><a href="#matt">Matt Pocock</a><span>grill-me, research, triage · 354 mil stars</span></div></li>
-        <li><div><a href="#addy">Addy Osmani</a><span>interview-me, spec, testes · ~126 mil stars</span></div></li>
-        <li><div><a href="#philipp">Philipp Schmid / Gemini</a><span>deep-research com fontes e lacunas</span></div></li>
-        <li><div><a href="#empresas">Vercel oficial</a><span>Guidelines de design e escrita · 36 mil stars</span></div></li>
-        <li><div><a href="#emil">Emil Kowalski</a><span>Revisão visual e mobile · 67 mil stars</span></div></li>
-        <li><div><a href="#empresas">Shopify AI Toolkit</a><span>Só com loja Shopify · telemetria por padrão</span></div></li>
-        <li><div><a href="#lauren">Lauren Tan / Eric Zakariasson</a><span>Verificação e memória de correções</span></div></li>
-        <li><div><a href="#garry">Garry Tan</a><span>office-hours, qa, review · 145 mil stars</span></div></li>
+        <li><div><a href="#addy">Addy Osmani</a><span>Entrevista, especificação, planejamento</span></div></li>
       </ol>
     </div>
     <div class="side-box side-dark">
-      <h3>Plantão das empresas</h3>
-      <p>Notas curtas dos repositórios oficiais de Anthropic, Notion, OpenAI, Vercel, Google, GitHub, Cursor e Shopify.</p>
-      <a class="btn" href="#empresas">Ver o plantão</a>
+      <h3>Em validação</h3>
+      <p><b>Leia e Adapte uma Skill — para o seu trabalho.</b> Hipótese de R$ 19, sem venda aberta: terminar com uma skill adaptada e testada uma vez.</p>
+      <a class="btn" href="#produto-validacao">Acompanhar a validação</a>
     </div>
     <div class="side-box">
       <h3>Regra da casa</h3>
-      <p>Notícia sem fonte não entra. Skill sem ler o <span class="mono">SKILL.md</span> não instala.</p>
+      <p>Notícia sem fonte oficial não entra. Skill sem ler o <span class="mono">SKILL.md</span> não instala. Star sem manutenção não convence.</p>
       <a class="repo-link" href="#transparencia">Ver lacunas e cuidados</a>
     </div>
   </div>
@@ -604,8 +899,8 @@ aside .side{position:sticky;top:196px;display:flex;flex-direction:column;gap:16p
 (function(){
   var q=document.getElementById('q');
   var chips=Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
-  var items=Array.prototype.slice.call(document.querySelectorAll('#feed .post, #briefs .brief'));
-  var empty=document.getElementById('empty');
+  var items=Array.prototype.slice.call(document.querySelectorAll('#repos .post, #feed .post, #briefs .brief'));
+  var empties=Array.prototype.slice.call(document.querySelectorAll('.empty'));
   var filter='todos';
   function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
   function apply(){
@@ -618,7 +913,7 @@ aside .side{position:sticky;top:196px;display:flex;flex-direction:column;gap:16p
       item.hidden=!show;
       if(show)visible++;
     });
-    empty.classList.toggle('show',visible===0);
+    empties.forEach(function(e){e.classList.toggle('show',visible===0);});
   }
   q.addEventListener('input',apply);
   chips.forEach(function(chip){
@@ -626,7 +921,8 @@ aside .side{position:sticky;top:196px;display:flex;flex-direction:column;gap:16p
       filter=chip.getAttribute('data-filter');
       chips.forEach(function(c){c.setAttribute('aria-pressed',c===chip?'true':'false');});
       apply();
-      document.getElementById(filter==='empresa'?'empresas':'noticias').scrollIntoView({behavior:'smooth',block:'start'});
+      var target=filter==='empresa'?'empresas':(filter==='repo'?'repositorios':'noticias');
+      document.getElementById(target).scrollIntoView({behavior:'smooth',block:'start'});
     });
   });
 
