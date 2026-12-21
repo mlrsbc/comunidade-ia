@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Comunidade IA aplicada — nomes e skills abertas de grandes marcas</title>
+<meta name="description" content="Blog da comunidade: notícias sobre quem trabalha em grandes marcas de IA e abriu skills, com analogia simples, contexto aplicado e o essencial de cada matéria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f4f1;--surface:#fff;--surface2:#ecece8;--ink:#111;--muted:#5c5c57;--line:#dcdcd4;
+  --yellow:#f5c400;--yellow-ink:#111;--black:#111;--on-black:#fff;--tag:#111;--tag-ink:#fff;
+  --balloon:#fff8db;--balloon-line:#e3c200;--warn-bg:#fff6d6;--warn-line:#e3c200;
+  --radius:16px;--shadow:0 1px 2px rgba(17,17,17,.06),0 14px 34px -20px rgba(17,17,17,.28);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e0e0e;--surface:#171717;--surface2:#202020;--ink:#f2f2ee;--muted:#aaa9a2;--line:#2c2c2c;
+  --black:#000;--tag:#f5c400;--tag-ink:#111;--balloon:#262106;--balloon-line:#8a7300;
+  --warn-bg:#2a2408;--warn-line:#8a7300;--shadow:0 1px 2px rgba(0,0,0,.5),0 14px 34px -20px rgba(0,0,0,.85)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}code,.mono{overflow-wrap:anywhere}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+#progress{position:fixed;top:0;left:0;height:4px;background:var(--yellow);width:0;z-index:60}
+
+/* ---------- Capa do blog ---------- */
+.cover{background:var(--black);color:var(--on-black);padding:40px 0 34px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;border:46px solid var(--yellow)}
+@media(max-width:640px){.cover::after{width:160px;height:160px;border-width:28px;right:-112px;top:-112px;opacity:.85}}
+.cover .wrap{position:relative;z-index:1}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--yellow);margin:0 0 14px}
+.cover h1{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(2.1rem,6vw,4rem);line-height:1.05;letter-spacing:-.01em;max-width:17ch}
+.cover h1 .dot{color:var(--yellow)}
+.cover .lead{max-width:64ch;color:#d9d9d3;font-size:1.06rem;margin:18px 0 0}
+.cover .byline{margin:18px 0 0;font-size:.9rem;color:#b9b9b2}
+.cover .byline b{color:var(--on-black)}
+.cover-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:999px;
+  font:inherit;font-weight:700;font-size:.96rem;text-decoration:none;cursor:pointer;border:2px solid var(--yellow);
+  background:var(--yellow);color:var(--yellow-ink);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--on-black);border-color:#555}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.light{background:var(--surface);border-color:var(--ink);color:var(--ink)}
+.cover-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.cover-stats div{border:1px solid #333;border-radius:12px;padding:10px 14px;background:#181818}
+.cover-stats b{display:block;font-size:1.3rem;line-height:1.1}
+.cover-stats span{font-size:.76rem;color:#b9b9b2;text-transform:uppercase;letter-spacing:.06em}
+
+/* ---------- Barra de leitura ---------- */
+.toolbar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.toolbar .wrap{display:flex;flex-direction:column;gap:10px}
+.search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:0 16px}
+.search svg{flex:none;color:var(--muted)}
+.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1rem;min-height:44px;outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;
+  padding:8px 16px;font:inherit;font-weight:600;font-size:.9rem;min-height:40px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--yellow-ink)}
+.navlinks{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.92rem;font-weight:600}
+.navlinks a{display:inline-flex;align-items:center;min-height:36px;text-decoration:none;border-bottom:3px solid transparent}
+.navlinks a:hover{border-bottom-color:var(--yellow)}
+
+/* ---------- Layout blog ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;padding:36px 0 8px}
+@media(min-width:980px){.layout{grid-template-columns:minmax(0,1fr) 320px}}
+section{padding:26px 0 6px}
+h2{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(1.7rem,4.4vw,2.4rem);line-height:1.12;margin:0 0 8px}
+h2 .bar{display:inline-block;width:.5em;height:.5em;background:var(--yellow);margin-right:.35em}
+.sub{color:var(--muted);max-width:70ch;margin:0 0 22px}
+aside .side{position:sticky;top:196px;display:flex;flex-direction:column;gap:16px}
+.side-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.side-box h3{margin:0 0 12px;font-size:1.02rem}
+.side-box p{margin:0 0 12px;color:var(--muted);font-size:.93rem}
+.side-box ol{margin:0;padding:0;list-style:none;counter-reset:rk;display:flex;flex-direction:column}
+.side-box ol li{counter-increment:rk;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.side-box ol li:last-child{border-bottom:0}
+.side-box ol li::before{content:counter(rk);font-weight:900;font-size:1.15rem;line-height:1.2}
+.side-box ol a{text-decoration:none;font-weight:700}
+.side-box ol a:hover{border-bottom:3px solid var(--yellow)}
+.side-box ol span{display:block;color:var(--muted);font-size:.84rem;font-weight:400}
+.side-box .btn{width:100%}
+.side-dark{background:var(--black);color:var(--on-black);border-color:#333}
+.side-dark p{color:#c9c9c2}
+
+/* ---------- Matéria / notícia ---------- */
+.feed{display:flex;flex-direction:column;gap:22px}
+.post{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);min-width:0}
+.post[hidden]{display:none}
+@media(max-width:640px){.post{padding:20px}}
+.post .meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-family:"IBM Plex Mono",monospace;
+  font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:12px}
+.cat{background:var(--yellow);color:var(--yellow-ink);font-weight:600;border-radius:999px;padding:3px 11px}
+.post h3{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(1.45rem,3.6vw,1.95rem);line-height:1.16;margin:0 0 10px}
+.post h3 a{text-decoration:none}
+.post .dek{font-size:1.04rem;color:var(--muted);margin:0 0 16px;max-width:66ch}
+.who{display:flex;gap:14px;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:16px}
+.mono-badge{flex:none;width:50px;height:50px;border-radius:14px;background:var(--black);color:var(--on-black);
+  display:grid;place-items:center;font-weight:900;font-size:1.02rem;position:relative}
+.mono-badge::after{content:"";position:absolute;right:7px;bottom:7px;width:8px;height:8px;border-radius:50%;background:var(--yellow)}
+.who b{display:block;font-size:1rem}
+.who span{color:var(--muted);font-size:.9rem}
+.post p.body{font-family:"Newsreader",Georgia,serif;font-size:1.09rem;line-height:1.62;margin:0 0 14px;max-width:68ch}
+.post p.body .lbl{font-family:"Archivo",sans-serif;font-weight:700;font-size:.94em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}
+.tags span{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--tag);color:var(--tag-ink);border-radius:7px;padding:3px 9px}
+.post .foot{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.repo-link{display:inline-flex;align-items:center;gap:7px;font-weight:700;text-decoration:none;min-height:40px;
+  border-bottom:3px solid var(--yellow);word-break:break-all}
+.repo-link:hover{background:var(--yellow);color:var(--yellow-ink)}
+.lic{font-family:"IBM Plex Mono",monospace;font-size:.79rem;color:var(--muted)}
+
+/* ---------- Balões explicativos ---------- */
+.baloes{margin:18px 0 4px}
+.baloes>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:9px;min-height:48px;
+  background:var(--yellow);color:var(--yellow-ink);font-weight:800;font-size:.96rem;border-radius:999px;padding:10px 20px}
+.baloes>summary::-webkit-details-marker{display:none}
+.baloes>summary::after{content:"＋";font-weight:900}
+.baloes[open]>summary::after{content:"－"}
+.baloes>summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.balao-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:24px}
+@media(min-width:760px){.balao-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.balao{position:relative;background:var(--balloon);border:1.5px solid var(--balloon-line);border-radius:18px;padding:16px 18px;font-size:.95rem}
+.balao::before{content:"";position:absolute;top:-11px;left:26px;width:18px;height:18px;background:var(--balloon);
+  border-left:1.5px solid var(--balloon-line);border-top:1.5px solid var(--balloon-line);transform:rotate(45deg)}
+.balao b{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+.balao p{margin:0}
+.balao code{font-family:"IBM Plex Mono",monospace;font-size:.85em;background:var(--surface2);padding:1px 6px;border-radius:6px}
+.empty{display:none;background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);padding:28px;text-align:center;color:var(--muted)}
+.empty.show{display:block}
+
+/* ---------- Manchete ---------- */
+.manchete{background:var(--black);color:var(--on-black);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.manchete .meta{color:#b9b9b2}
+.manchete h3{color:var(--on-black);font-size:clamp(1.7rem,4.6vw,2.5rem)}
+.manchete .dek{color:#d9d9d3}
+.manchete .frentes{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:20px}
+@media(min-width:760px){.manchete .frentes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.frente{border:1px solid #383838;border-radius:14px;padding:18px;background:#181818}
+.frente .num{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.78rem;background:var(--yellow);color:var(--yellow-ink);
+  display:inline-block;border-radius:8px;padding:2px 10px;margin-bottom:10px}
+.frente h4{margin:0 0 8px;font-size:1.05rem}
+.frente p{margin:0;color:#c9c9c2;font-size:.94rem}
+.frente code{font-family:"IBM Plex Mono",monospace;font-size:.85em;color:var(--yellow)}
+
+/* ---------- Plantão das empresas ---------- */
+.briefs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:760px){.briefs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.brief{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-width:0}
+.brief[hidden]{display:none}
+.brief h3{margin:0 0 6px;font-size:1.08rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.badge{font-family:"IBM Plex Mono",monospace;font-size:.67rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;
+  border:1.5px solid var(--ink);border-radius:999px;padding:2px 9px}
+.badge.dep{background:var(--ink);color:var(--bg)}
+.brief p{margin:6px 0 0;font-size:.94rem;color:var(--muted)}
+.brief p b{color:var(--ink)}
+.brief code{font-family:"IBM Plex Mono",monospace;font-size:.84em;background:var(--surface2);padding:1px 6px;border-radius:6px;color:var(--ink)}
+.brief .balao{margin-top:20px}
+.brief .repo-link{font-size:.92rem;margin-top:10px}
+
+/* ---------- Comunidade / GitHub ---------- */
+.ciclo{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;counter-reset:passo}
+@media(min-width:760px){.ciclo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1080px){.ciclo{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.passo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.passo .n{counter-increment:passo;width:42px;height:42px;border-radius:50%;background:var(--yellow);color:var(--yellow-ink);
+  display:grid;place-items:center;font-weight:900;font-size:1.1rem;margin-bottom:12px}
+.passo h3{margin:0 0 8px;font-size:1.04rem}
+.passo p{margin:0;color:var(--muted);font-size:.93rem}
+.kit{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-top:18px}
+.kit h3{margin:0 0 8px;font-size:1.12rem}
+.kit p{margin:0 0 16px;color:var(--muted);max-width:70ch}
+.kit .actions{display:flex;flex-wrap:wrap;gap:10px}
+.kit .status{margin:14px 0 0;font-weight:700;min-height:1.4em}
+.github{background:var(--black);color:var(--on-black);border-radius:var(--radius);padding:28px;margin-top:18px}
+.github h3{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 10px}
+.github p{color:#d9d9d3;max-width:70ch;margin:0 0 18px}
+.github ol{margin:0 0 20px;padding-left:22px;display:flex;flex-direction:column;gap:10px;color:#e8e8e2}
+.github ol b{color:var(--yellow)}
+.github .links{display:flex;flex-wrap:wrap;gap:10px}
+
+/* ---------- Transparência, trilha, fontes ---------- */
+.warn{background:var(--warn-bg);border:1.5px solid var(--warn-line);border-radius:var(--radius);padding:22px}
+.warn ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px}
+.warn li{font-size:.97rem}
+.steps{display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--yellow);color:var(--yellow-ink);
+  display:grid;place-items:center;font-weight:900;font-size:1.15rem}
+.step h3{margin:6px 0;font-size:1.08rem}
+.step p{margin:0;color:var(--muted);font-size:.96rem;max-width:72ch}
+.step code{font-family:"IBM Plex Mono",monospace;font-size:.85em;background:var(--surface2);padding:1px 6px;border-radius:6px;color:var(--ink)}
+.fontes{background:var(--black);color:var(--on-black);border-radius:var(--radius);padding:24px;margin:26px 0 48px}
+.fontes h2{color:var(--on-black)}
+.fontes p{color:#c9c9c2;font-size:.94rem;max-width:72ch}
+.fontes ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:4px}
+@media(min-width:760px){.fontes ul{grid-template-columns:1fr 1fr;column-gap:32px}}
+.fontes li{font-size:.9rem}
+.fontes a{display:inline-flex;align-items:center;min-height:36px;color:var(--on-black);text-decoration:none;border-bottom:2px solid #444;word-break:break-all}
+.fontes a:hover{border-bottom-color:var(--yellow);color:var(--yellow)}
+.fontes .who{color:#9a9a93;font-family:"IBM Plex Mono",monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;display:block;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="cover">
+  <div class="wrap">
+    <p class="kicker">Blog da comunidade · IA aplicada · 21 de dezembro de 2026</p>
+    <h1>Quem constrói IA abriu o manual. Agora a comunidade aprende junto<span class="dot">.</span></h1>
+    <p class="lead">Notícias sobre pessoas de Anthropic, OpenAI, Google DeepMind/Gemini, Meta, Microsoft/GitHub, Cursor, Vercel, Notion e Shopify que abriram Agent Skills e repositórios públicos. Cada matéria traz a notícia em si — e balões com analogia simples, contexto aplicado e o essencial, para qualquer pessoa entrar, entender e participar.</p>
+    <p class="byline">Curadoria para <b>ampliar a comunidade usando IA</b>: ler, testar num caso real, adaptar, publicar no GitHub e trazer a próxima pessoa.</p>
+    <div class="cover-cta">
+      <a class="btn" href="#noticias">Ler as notícias</a>
+      <a class="btn ghost" href="#github">Ativar no GitHub</a>
+      <a class="btn ghost" href="#comunidade">Como a comunidade cresce</a>
+    </div>
+    <div class="cover-stats">
+      <div><b>10</b><span>matérias de pessoas</span></div>
+      <div><b>12</b><span>notas das empresas</span></div>
+      <div><b>3 balões</b><span>em cada matéria</span></div>
+      <div><b>354 mil</b><span>stars no maior projeto pessoal</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="q" type="search" placeholder="Buscar nome, empresa ou skill — ex.: Notion, grill-me, Vercel…" aria-label="Buscar nome, empresa ou skill">
+    </label>
+    <div class="chips" role="group" aria-label="Filtrar matérias">
+      <button class="chip" data-filter="todos" aria-pressed="true">Todas</button>
+      <button class="chip" data-filter="pessoa" aria-pressed="false">Pessoas</button>
+      <button class="chip" data-filter="empresa" aria-pressed="false">Empresas</button>
+      <button class="chip" data-filter="nicho" aria-pressed="false">Nicho</button>
+    </div>
+    <nav class="navlinks" aria-label="Seções do blog">
+      <a href="#manchete">Manchete</a><a href="#noticias">Notícias</a><a href="#empresas">Plantão das empresas</a>
+      <a href="#comunidade">Comunidade</a><a href="#github">GitHub</a><a href="#transparencia">Transparência</a>
+      <a href="#trilha">Trilha</a><a href="#fontes">Fontes</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap layout">
+<main>
+
+<section id="manchete" style="padding-top:0">
+  <article class="manchete">
+    <p class="meta" style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px">
+      <span class="cat">Manchete</span><span>Leitura rápida · 2 min</span></p>
+    <h3 style="font-family:'Newsreader',Georgia,serif;font-weight:600;line-height:1.14;margin:0 0 10px">O maior retorno não está nos pacotes gigantes. Está em três frentes simples.</h3>
+    <p class="dek" style="margin:0;max-width:66ch">Para quem usa Notion, Google Sheets, sites e automação — e quer trazer mais gente para a comunidade — comece por aqui. Pacotes como <span class="mono">pstack</span> e <span class="mono">gstack</span> valem como leitura de princípios, não adoção integral.</p>
+    <div class="frentes">
+      <div class="frente"><span class="num">Frente 1</span><h4>Notion oficial + documentos da Anthropic</h4>
+        <p>Skills oficiais do Notion para bases, captura de conhecimento e digest semanal — e <code>xlsx</code>, <code>docx</code>, <code>pdf</code>, <code>pptx</code> e <code>skill-creator</code> da Anthropic. Utilidade direta no fluxo atual.</p></div>
+      <div class="frente"><span class="num">Frente 2</span><h4>Método de escopo e entrevista</h4>
+        <p><code>grill-me</code> e <code>grill-with-docs</code> (Matt Pocock) e <code>interview-me</code> + spec (Addy Osmani), adaptados a briefings de análise, glossário de métricas e escopo de automação.</p></div>
+      <div class="frente"><span class="num">Frente 3</span><h4>Pesquisa com fontes</h4>
+        <p>O padrão enxuto do <code>deep-research</code> do Google Gemini: subperguntas, fontes primárias, relatório citado e lacunas explícitas — para concorrentes, fornecedores e tendências.</p></div>
+    </div>
+  </article>
+</section>
+
+<section id="noticias">
+  <h2><span class="bar"></span>Notícias: quem abriu o quê</h2>
+  <p class="sub">A informação é a notícia em si: vínculo com data, o que foi aberto, licença e adoção conferidos nas fontes em 21 dez 2026. Toque em <b>“Balões explicativos”</b> em qualquer matéria para ver a analogia básica, o contexto aplicado e o essencial — sem jargão.</p>
+
+  <div class="feed" id="feed">
+
+    <article class="post" id="addy" data-kind="pessoa" data-search="addy osmani google anthropic claude code chrome gemini agent-skills interview-me spec planejamento browser performance acessibilidade adr">
+      <p class="meta"><span class="cat">Pessoas</span><span>21 dez 2026</span><span>Leitura de 3 min</span></p>
+      <h3>Addy Osmani levou o método do Google para um pacote aberto de skills — e depois foi para a Anthropic</h3>
+      <p class="dek">26 skills e 10 comandos que organizam o trabalho em fases: definir, planejar, construir, verificar, revisar e entregar.</p>
+      <div class="who"><div class="mono-badge" aria-hidden="true">AO</div>
+        <div><b>Addy Osmani</b><span>Ex-Google (14+ anos) · Anthropic em 2026, Member of Technical Staff no Claude Code</span></div></div>
+      <p class="body"><span class="lbl">A notícia:</span> a bio própria diz que em 2026 ele está na Anthropic, após liderar developer experience em Chrome/Gemini e ser Director no Google Cloud AI. Fonte secundária data o anúncio da ida em 8 set 2026 e a criação do repositório em 15 fev 2026, ainda no Google — ou seja, é projeto pessoal, não oficial de nenhuma das duas empresas. O pacote se apresenta como “production-grade engineering skills for AI coding agents” e afirma incorporar práticas de engenharia do Google.</p>
+      <div class="tags"><span>interview-me</span><span>idea-refine</span><span>spec-driven-development</span><span>planning-and-task-breakdown</span><span>context-engineering</span><span>source-driven-development</span><span>browser-testing-with-devtools</span><span>performance-optimization</span><span>accessibility-engineering</span><span>documentation-and-adrs</span><span>shipping-and-launch</span></div>
+      <details class="baloes"><summary>Balões explicativos</summary>
+        <div class="balao-grid">
+          <div class="balao"><b>Analogia simples</b><p>É a ficha técnica de uma cozinha profissional: antes de cozinhar, você define o prato, separa os ingredientes e só entrega depois de provar.</p></div>
+          <div class="balao"><b>Na prática</b><p>Adapte entrevista, spec e planejamento para briefing de campanha, automação e análise; use testes de browser, performance e acessibilidade em lojas e landing pages; registre decisões em ADRs no Notion.</p></div>
+          <div class="balao"><b>O essencial</b><p>O valor está no método de pensar antes de executar — não em skills prontas de marketplace.</p></div>
+        </div></details>
+      <div class="foot"><a class="repo-link" href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+      <span class="lic">github.com/addyosmani/agent-skills · MIT · ~126 mil stars · 13,1 mil forks (ao vivo em 21 dez 2026)</span></div>
+    </article>
+
+    <article class="post" id="matt" data-kind="pessoa" data-search="matt pocock vercel total typescript xstate stately grill-me grill-with-docs research prototype triage skills">
+      <p class="meta"><span class="cat">Pessoas</span><span>21 dez 2026</span><span>Leitura de 3 min</span></p>
+      <h3>Matt Pocock publicou as skills que usa para interrogar uma ideia antes de construir qualquer coisa</h3>
+      <p class="dek">O maior projeto pessoal da lista: skills pequenas e combináveis, direto do diretório que ele usa no dia a dia.</p>
+      <div class="who"><div class="mono-badge" aria-hidden="true">MP</div>
+        <div><b>Matt Pocock</b><span>Ex-contratado da Vercel (2022) · antes XState/Stately · hoje ensina em tempo integral</span></div></div>
+      <p class="body"><span class="lbl">A notícia, com a nuance:</span> ele não foi funcionário de longa data. Negociou contrato de 3 dias por semana por 3 meses na Vercel em 2022 (developer advocacy/educação, docs iniciais do Turbopack) enquanto testava o Total TypeScript; quando o curso decolou, saiu para ensinar. Em 3 fev 2026 abriu “Skills for Real Engineers. Straight from my .agents directory”, com filosofia declarada: skills pequenas, adaptáveis e combináveis, sem tomar todo o processo.</p>
+      <div class="tags"><span>grill-me</span><span>grill-with-docs</span><span>domain-modeling</span><span>research</span><span>prototype</span><span>triage</span><span>to-spec</span><span>to-tickets</span><span>implement</span><span>code-review</span><span>diagnosing-bugs</span><span>tdd</span></div>
+      <details class="baloes"><summary>Balões explicativos</summary>
+        <div class="balao-grid">
+          <div class="balao"><b>Analogia simples</b><p><code>grill-me</code> é o amigo chato e necessário que pergunta “mas o que exatamente você quer?” até o pedido ficar claro.</p></div>
+          <div class="balao"><b>Na prática</b><p>Transforme pedidos vagos (“analisa esse marketplace”) em escopo claro + glossário de métricas; pesquise com fontes; prototipe dashboards e páginas; organize o backlog de automações com <code>triage</code>.</p></div>
+          <div class="balao"><b>O essencial</b><p>Provavelmente o mais adaptável para a comunidade: peças pequenas que cada pessoa monta do seu jeito.</p></div>
+        </div></details>
+      <div class="foot"><a class="repo-link" href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+      <span class="lic">github.com/mattpocock/skills · MIT · 354.046 stars · 30.010 forks</span></div>
+    </article>
+
+    <article class="post" id="emil" data-kind="pessoa" data-search="emil kowalski vercel linear design motion ui mobile layout shift animate">
+      <p class="meta"><span class="cat">Pessoas</span><span>21 dez 2026</span><span>Leitura de 2 min</span></p>
+      <h3>Emil Kowalski abriu o repertório visual que construiu na Vercel e na Linear</h3>
+      <p class="dek">Skills de design, movimento e interface para quem quer que a página pareça — e se comporte — como produto de verdade.</p>
+      <div class="who"><div class="mono-badge" aria-hidden="true">EK</div>
+        <div><b>Emil Kowalski</b><span>Ex-Vercel e ex-Linear (visual de produto e marketing) · hoje “AI for UI”</span></div></div>
+      <p class="body"><span class="lbl">A notícia:</span> em 16 mar 2026 ele publicou skills “based on my years of experience working at companies like Vercel and Linear”, com foco em design, motion e UI — incluindo revisão de animações, experiência mobile e correção de layout shift.</p>
+      <div class="tags"><span>emil-design-eng</span><span>animate</span><span>review-animations</span><span>improve-animations</span><span>apple-design</span><span>mobile-native</span><span>break-ui</span><span>fix-layout-shift</span><span>prototype</span><span>learn-taste</span><span>pick-ui-library</span><span>ui-research</span></div>
+      <details class="baloes"><summary>Balões explicativos</summary>
+        <div class="balao-grid">
+          <div class="balao"><b>Analogia simples</b><p>É o olhar do vitrinista experiente: ele percebe o botão torto e a página que “pula” antes do cliente perceber.</p></div>
+          <div class="balao"><b>Na prática</b><p>Revise lojas e sites, experiência mobile, layout shift e casos extremos de dados em tabelas e cards de produto.</p></div>
+          <div class="balao"><b>O essencial</b><p>Ótimo para vitrine e página; pouco útil para planilha e operação de marketplace.</p></div>
+        </div></details>
+      <div class="foot"><a class="repo-link" href="https://github.com/emilkowalski/skills" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+      <span class="lic">github.com/emilkowalski/skills · MIT · 67.051 stars · 4.082 forks</span></div>
+    </article>
+
+    <article class="post" id="lauren" data-kind="pessoa" data-search="lauren tan poteto meta netflix cursor react pstack verificacao playbooks">
+      <p class="meta"><span class="cat">Pessoas</span><span>21 dez 2026</span><span>Leitura de 3 min</span></p>
+      <h3>Lauren Tan colocou 22 playbooks de verificação dentro do repositório oficial do Cursor</h3>
+      <p class="dek">Não é um repo pessoal separado: é uma pasta autoral, o <span class="mono">pstack</span>, dentro do marketplace oficial — com trilha de decisão auditável.</p>
+      <div class="who"><div class="mono-badge" aria-hidden="true">LT</div>
+        <div><b>Lauren Tan (<span class="mono">poteto</span>)</b><span>Ex-Meta/Netflix · Cursor em 2026 · React core team (React Compiler)</span></div></div>
+      <p class="body"><span class="lbl">A notícia:</span> o README do <span class="mono">pstack</span>, em primeira pessoa, cita Meta, Netflix e Cursor. Perfis secundários de dez 2026 indicam entrada no Cursor no fim de mar 2026, publicação do pstack em 22 mai 2026 e, após a aquisição do Cursor pela SpaceXAI em ago 2026, trabalho em Grok Bot/SpaceXSI — cargo atual só por fonte secundária, tratar com cautela. A entrada é <span class="mono">/poteto-mode</span>, com 22 playbooks; o README também referencia skills que <b>não</b> vêm no pacote (ex.: <span class="mono">/deslop</span>, <span class="mono">control-cli</span>, <span class="mono">control-ui</span>).</p>
+      <div class="tags"><span>/how</span><span>/why</span><span>/recall</span><span>/blast-radius</span><span>/architect</span><span>/arena</span><span>/swarm</span><span>/interrogate</span><span>/reflect</span><span>/correct</span><span>/teach</span><span>/benchmark-checklist</span><span>/show-me-your-work</span><span>/create-verification-skill</span><span>/technical-writing</span></div>
+      <details class="baloes"><summary>Balões explicativos</summary>
+        <div class="balao-grid">
+          <div class="balao"><b>Analogia simples</b><p><code>/show-me-your-work</code> é pedir a conta no papel: não basta o resultado, tem que mostrar como chegou nele.</p></div>
+          <div class="balao"><b>Na prática</b><p><code>/how</code>, <code>/why</code> e verificação viram ritual de análise: checar o número antes de reportar e deixar a decisão registrada.</p></div>
+          <div class="balao"><b>O essencial</b><p>Estude os princípios; o pacote completo é pesado e voltado a engenharia e PRs.</p></div>
+        </div></details>
+      <div class="foot"><a class="repo-link" href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+      <span class="lic">cursor/plugins/pstack · MIT · repo ~23,3 mil stars (secundário, 11 dez 2026)</span></div>
+    </article>
+
+    <article class="post" id="brian" data-kind="pessoa" data-search="brian lovin notion github campsite notion-skills governanca biblioteca skills comunidade">
+      <p class="meta"><span class="cat">Pessoas</span><span>21 dez 2026</span><span>Leitura de 2 min</span></p>
+      <h3>Brian Lovin transformou o Notion numa biblioteca viva de skills da comunidade</h3>
+      <p class="dek">Em vez de arquivos espalhados, uma base do Notion vira a “loja” oficial: criar, colaborar, instalar, sincronizar e auditar.</p>
+      <div class="who"><div class="mono-badge" aria-hidden="true">BL</div>
+        <div><b>Brian Lovin</b><span>Notion (produtos de IA) · antes cofundou a Campsite e 4 anos nos apps móveis do GitHub</span></div></div>
+      <p class="body"><span class="lbl">A notícia:</span> o site próprio confirma o Notion hoje; fonte secundária indica Notion desde jan 2025 e GitHub 2018–2022. O que ele abriu, em 4 mai 2026, não é uma coleção de skills de negócio — é a ferramenta para usar uma base do Notion como fonte de verdade de Agent Skills. Requer macOS/Linux, Node.js 18+ e a CLI do Notion (<span class="mono">ntn</span>).</p>
+      <details class="baloes"><summary>Balões explicativos</summary>
+        <div class="balao-grid">
+          <div class="balao"><b>Analogia simples</b><p>É a biblioteca do bairro com catálogo na parede: todo mundo vê o que existe, pega emprestado e devolve melhorado.</p></div>
+          <div class="balao"><b>Na prática</b><p>Mantenha skills de análise de marketplace, revisão de anúncios, rotinas de Sheets e relatórios como páginas editáveis e compartilháveis, com governança.</p></div>
+          <div class="balao"><b>O essencial</b><p>Para ampliar comunidade, é a peça central: conhecimento que qualquer pessoa edita, sem precisar programar.</p></div>
+        </div></details>
+      <div class="foot"><a class="repo-link" href="https://github.com/brianlovin/notion-skills" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+      <span class="lic">github.com/brianlovin/notion-skills · MIT no README · 82 stars · 8 forks · 43 releases</span></div>
+    </article>
+
+    <article class="post" id="garry" data-kind="pessoa" data-search="garry tan y combinator gstack office-hours qa review">
+      <p class="meta"><span class="cat">Pessoas</span><span>21 dez 2026</span><span>Leitura de 2 min</span></p>
+      <h3>Garry Tan, da Y Combinator, abriu a caixa de ferramentas que usa todos os dias</h3>
+      <p class="dek">O <span class="mono">gstack</span> reúne papéis de planejamento, review, QA e entrega — com avaliações de ganho do próprio autor.</p>
+      <div class="who"><div class="mono-badge" aria-hidden="true">GT</div>
+        <div><b>Garry Tan</b><span>President &amp; CEO da Y Combinator</span></div></div>
+      <p class="body"><span class="lbl">A notícia:</span> criado em 11 mar 2026 para uso diário, o <span class="mono">gstack</span> traz skills/roles de planejamento, review, QA, ship, guardas contra comandos destrutivos, design, documentação, PDF, diagramas e retrospectivas. As avaliações de ganho no README são do próprio autor, com caveats extensos — não são validação independente.</p>
+      <div class="tags"><span>/office-hours</span><span>/autoplan</span><span>/review</span><span>/qa</span><span>/gstack-ship</span></div>
+      <details class="baloes"><summary>Balões explicativos</summary>
+        <div class="balao-grid">
+          <div class="balao"><b>Analogia simples</b><p><code>/office-hours</code> é a conversa de corredor com um mentor que pergunta “quem paga por isso?” antes de você construir.</p></div>
+          <div class="balao"><b>Na prática</b><p>Use <code>/office-hours</code> para questionar ideia de produto ou campanha e <code>/qa</code>/review para sites e automações.</p></div>
+          <div class="balao"><b>O essencial</b><p>Pegue ideias selecionadas; o pacote inteiro é grande e pesado para começar.</p></div>
+        </div></details>
+      <div class="foot"><a class="repo-link" href="https://github.com/garrytan/gstack" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+      <span class="lic">github.com/garrytan/gstack · MIT · 145.180 stars · 21.483 forks · 42 releases</span></div>
+    </article>
+
+    <article class="post" id="scott" data-kind="pessoa nicho" data-search="scott hanselman microsoft github windows sandbox mcp nicho">
+      <p class="meta"><span class="cat">Pessoas · Nicho</span><span>21 dez 2026</span><span>Leitura de 2 min</span></p>
+      <h3>Scott Hanselman quer que você teste o arquivo suspeito numa máquina descartável</h3>
+      <p class="dek">Um MCP que automatiza o Windows Sandbox: ambiente limpo para testar apps e “detonar” arquivos não confiáveis.</p>
+      <div class="who"><div class="mono-badge" aria-hidden="true">SH</div>
+        <div><b>Scott Hanselman</b><span>VP / Member of Technical Staff, Microsoft CoreAI e GitHub desde jan 2026</span></div></div>
+      <p class="body"><span class="lbl">A notícia:</span> site e resume próprios confirmam o vínculo; antes, VP Developer Community na Microsoft (set 2007–jan 2026). Em 6 nov 2026 ele abriu o <span class="mono">sandbox-mcp</span>, MCP/CLI que automatiza máquinas Windows descartáveis, com pasta <span class="mono">skills/</span> no repo. Os nomes individuais das skills vieram de diretório secundário e não foram confirmados um a um.</p>
+      <details class="baloes"><summary>Balões explicativos</summary>
+        <div class="balao-grid">
+          <div class="balao"><b>Analogia simples</b><p>É abrir a encomenda estranha numa sala vazia, não na sua mesa de trabalho.</p></div>
+          <div class="balao"><b>Na prática</b><p>O princípio serve para a comunidade inteira: testar script e arquivo suspeito em ambiente descartável antes de rodar na máquina real.</p></div>
+          <div class="balao"><b>O essencial</b><p>Nicho Windows; utilidade baixa para e-commerce, alta como regra de segurança.</p></div>
+        </div></details>
+      <div class="foot"><a class="repo-link" href="https://github.com/shanselman/sandbox-mcp" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+      <span class="lic">github.com/shanselman/sandbox-mcp · MIT · 516 stars · 30 forks · 3 releases</span></div>
+    </article>
+
+    <article class="post" id="eric" data-kind="pessoa" data-search="eric zakariasson cursor continual-learning cursor-team-kit cli-for-agent memoria correcoes">
+      <p class="meta"><span class="cat">Pessoas</span><span>21 dez 2026</span><span>Leitura de 2 min</span></p>
+      <h3>Eric Zakariasson ensinou o agente a lembrar das correções — e a comunidade a não repetir erro</h3>
+      <p class="dek">Três plugins autorais no repo oficial do Cursor, incluindo memória incremental a partir das conversas.</p>
+      <div class="who"><div class="mono-badge" aria-hidden="true">EZ</div>
+        <div><b>Eric Zakariasson</b><span>Ex-Cursor (fonte secundária) · product engineering / developer experience</span></div></div>
+      <p class="body"><span class="lbl">A notícia:</span> o README de <span class="mono">cursor/plugins</span> atribui a ele três plugins. Fontes secundárias o colocam em dez 2026 como “prev @cursor_ai” em SpaceXSI/Grok Bot — vínculo apenas secundário. <span class="mono">continual-learning</span> cria memória/<span class="mono">AGENTS.md</span> a partir de transcrições; <span class="mono">cursor-team-kit</span> cobre CI, code review, shipping e verificação; <span class="mono">cli-for-agent</span> traz padrões de CLI confiável para agentes.</p>
+      <div class="tags"><span>continual-learning</span><span>cursor-team-kit</span><span>cli-for-agent</span></div>
+      <details class="baloes"><summary>Balões explicativos</summary>
+        <div class="balao-grid">
+          <div class="balao"><b>Analogia simples</b><p>É o caderno de “erros que já cometemos” pendurado na parede da oficina.</p></div>
+          <div class="balao"><b>Na prática</b><p>Transforme correções recorrentes da comunidade em regras e skills permanentes; desenhe automações seguras e auditáveis.</p></div>
+          <div class="balao"><b>O essencial</b><p>Comunidade que registra correção vira comunidade que evolui — sem depender da memória de uma pessoa.</p></div>
+        </div></details>
+      <div class="foot"><a class="repo-link" href="https://github.com/cursor/plugins" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+      <span class="lic">github.com/cursor/plugins · repo oficial/marketplace do Cursor</span></div>
+    </article>
+
+    <article class="post" id="philipp" data-kind="pessoa" data-search="philipp schmid google deepmind gemini hugging face deep-research demolab pesquisa">
+      <p class="meta"><span class="cat">Pessoas</span><span>21 dez 2026</span><span>Leitura de 2 min</span></p>
+      <h3>No Google Gemini, pesquisa profunda virou skill: subperguntas, fontes primárias e lacunas à mostra</h3>
+      <p class="dek">O <span class="mono">deep-research</span> orquestra subagentes que buscam, verificam e sintetizam relatórios citados.</p>
+      <div class="who"><div class="mono-badge" aria-hidden="true">PS</div>
+        <div><b>Philipp Schmid</b><span>Staff Engineer (Developer Experience/Relations) no Google DeepMind desde 2025 · antes Technical Lead na Hugging Face</span></div></div>
+      <p class="body"><span class="lbl">A notícia:</span> a skill vive no <span class="mono">google-gemini/demolab</span> — repo da organização Google Gemini, não pessoal; “library of creative, frontend, and experimental agent skills from the Gemini team”. A alegação de preferência &gt;90% em evals cegos é da própria equipe, sem metodologia pública completa. A autoria pessoal de Schmid na skill vem só de fonte secundária (anúncio de 27 nov 2026).</p>
+      <div class="tags"><span>deep-research</span></div>
+      <details class="baloes"><summary>Balões explicativos</summary>
+        <div class="balao-grid">
+          <div class="balao"><b>Analogia simples</b><p>É mandar três repórteres apurar ao mesmo tempo e só publicar o que tem fonte — dizendo o que ficou sem resposta.</p></div>
+          <div class="balao"><b>Na prática</b><p>Modelo enxuto para pesquisar concorrentes, marketplaces, fornecedores e tendências, separando evidência de lacuna.</p></div>
+          <div class="balao"><b>O essencial</b><p>Pesquisa boa para a comunidade é a que mostra a fonte e admite o que não sabe.</p></div>
+        </div></details>
+      <div class="foot"><a class="repo-link" href="https://github.com/google-gemini/demolab" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+      <span class="lic">github.com/google-gemini/demolab · Apache-2.0 · 8.156 stars · 520 forks · não é produto oficialmente suportado</span></div>
+    </article>
+
+    <article class="post" id="criadores" data-kind="pessoa nicho" data-search="anthropic criadores barry zhang keith lazuka mahesh murag david soria parra boris cherny agentskills padrao aberto nicho">
+      <p class="meta"><span class="cat">Pessoas · Nicho</span><span>21 dez 2026</span><span>Leitura de 2 min</span></p>
+      <h3>Os criadores do formato na Anthropic não abriram coleção pessoal. Abriram o padrão.</h3>
+      <p class="dek">Agent Skills nasceu em out 2025 e virou padrão aberto em dez 2025 — é isso que permite a comunidade inteira falar a mesma língua.</p>
+      <div class="who"><div class="mono-badge" aria-hidden="true">AN</div>
+        <div><b>Criadores na Anthropic</b><span>Barry Zhang, Keith Lazuka, Mahesh Murag · David Soria Parra</span></div></div>
+      <p class="body"><span class="lbl">A notícia:</span> Zhang, Lazuka e Murag assinam o post de lançamento de Agent Skills (16 out 2025); o formato virou padrão aberto em 18 dez 2025, com David Soria Parra e Mahesh Murag como lead maintainers (fontes secundárias consistentes). <b>Não foi encontrada coleção pessoal de skills desses nomes</b> — o material aberto é o repo oficial e o padrão <span class="mono">agentskills.io</span>. Boris Cherny (criador do Claude Code) aparece só em compilações de terceiros; não atribuir essas compilações a ele.</p>
+      <details class="baloes"><summary>Balões explicativos</summary>
+        <div class="balao-grid">
+          <div class="balao"><b>Analogia simples</b><p>É o tamanho padrão da tomada: qualquer pessoa fabrica o aparelho e ele encaixa na parede de todo mundo.</p></div>
+          <div class="balao"><b>Na prática</b><p>Vá direto à fonte oficial: documentos, template, especificação e <code>skill-creator</code> no repo da Anthropic.</p></div>
+          <div class="balao"><b>O essencial</b><p>Padrão aberto é o que transforma skill isolada em bem comum da comunidade.</p></div>
+        </div></details>
+      <div class="foot"><a class="repo-link" href="https://github.com/anthropics/skills" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+      <span class="lic">github.com/anthropics/skills · oficial · Apache-2.0 em muitas skills</span></div>
+    </article>
+
+  </div>
+  <div class="empty" id="empty">Nenhuma matéria bate com essa busca/filtro. Limpe a busca ou volte para “Todas”.</div>
+</section>
+
+<section id="empresas">
+  <h2><span class="bar"></span>Plantão das empresas</h2>
+  <p class="sub">Notas curtas dos repositórios oficiais e de organização — separados dos projetos pessoais. Cada nota traz um balão com o essencial para quem está chegando.</p>
+  <div class="briefs" id="briefs">
+
+    <article class="brief" data-kind="empresa" data-search="anthropic oficial skills xlsx docx pdf pptx skill-creator">
+      <h3>Anthropic <span class="badge">Oficial</span></h3>
+      <p>Criado em 22 set 2025 · <b>210.325 stars · 24.617 forks</b>. Muitas skills Apache-2.0, incluindo documentos <code>docx</code> <code>pdf</code> <code>pptx</code> <code>xlsx</code>, template, especificação e exemplos. Disclaimer: demonstração/educação — testar antes de uso crítico.</p>
+      <div class="balao"><b>O essencial</b><p><code>xlsx</code> + documentos + <code>skill-creator</code> são a base oficial mais diretamente útil para começar.</p></div>
+      <a class="repo-link" href="https://github.com/anthropics/skills" target="_blank" rel="noopener">github.com/anthropics/skills ↗</a></article>
+
+    <article class="brief" data-kind="empresa" data-search="notion oficial skills ntn cli workers api">
+      <h3>Notion — skills <span class="badge">Oficial</span></h3>
+      <p>Criado em 16 mar 2026 · MIT · <b>195 stars · 11 forks</b>. Skills <code>notion-cli</code> (CLI <code>ntn</code>, workers, API, uploads) e <code>notion-apps</code> (scaffold de Notion Apps, workflows e sync de databases).</p>
+      <div class="balao"><b>O essencial</b><p>É a ponte oficial entre a base da comunidade no Notion e o agente que executa.</p></div>
+      <a class="repo-link" href="https://github.com/makenotion/skills" target="_blank" rel="noopener">github.com/makenotion/skills ↗</a></article>
+
+    <article class="brief" data-kind="empresa" data-search="notion plugin cursor database-designer knowledge-capture weekly digest marketing">
+      <h3>Notion — plugin para Cursor <span class="badge">Oficial</span></h3>
+      <p>Criado em 5 fev 2026 · <b>48 stars · 27 forks</b> · nenhuma licença exibida nos metadados lidos. Bundle com Notion MCP e skills como <code>database-designer</code>, <code>knowledge-capture</code>, <code>meeting-prep</code>, <code>research-documentation</code>, <code>spec-to-implementation</code>, <code>weekly-project-digest</code>, <code>plan-and-track-work</code>, <code>plan-marketing-campaigns</code>, <code>set-up-my-project</code> e busca/criação/query em databases.</p>
+      <div class="balao"><b>O essencial</b><p>O conjunto oficial mais aplicável: bases de produtos/concorrentes, captura de conhecimento, digest semanal e planejar campanhas.</p></div>
+      <a class="repo-link" href="https://github.com/makenotion/cursor-notion-plugin" target="_blank" rel="noopener">github.com/makenotion/cursor-notion-plugin ↗</a></article>
+
+    <article class="brief" data-kind="empresa" data-search="openai plugins codex notion build-web-apps sucessor">
+      <h3>OpenAI — plugins <span class="badge">Oficial · sucessor</span></h3>
+      <p>Criado em 4 mar 2026 · <b>12.501 stars · 1.462 forks</b>. Plugins do Codex com manifesto <code>.codex-plugin/plugin.json</code> e superfícies opcionais de skills/MCP/agentes/comandos/hooks. Destaques: <code>plugins/notion</code> e <code>plugins/build-web-apps</code>.</p>
+      <div class="balao"><b>O essencial</b><p>É a fonte atual da OpenAI — planejamento, pesquisa, reuniões e captura de conhecimento via plugin do Notion.</p></div>
+      <a class="repo-link" href="https://github.com/openai/plugins" target="_blank" rel="noopener">github.com/openai/plugins ↗</a></article>
+
+    <article class="brief" data-kind="empresa" data-search="openai skills deprecated descontinuado">
+      <h3>OpenAI — skills <span class="badge dep">Deprecated</span></h3>
+      <p>README explícito de descontinuação · <b>30.590 stars · 2.195 forks</b> · licença por skill em <code>LICENSE.txt</code>.</p>
+      <div class="balao"><b>O essencial</b><p>Não recomende como fonte atual para quem chega: o sucessor é o <code>openai/plugins</code>.</p></div>
+      <a class="repo-link" href="https://github.com/openai/skills" target="_blank" rel="noopener">github.com/openai/skills ↗</a></article>
+
+    <article class="brief" data-kind="empresa" data-search="vercel oficial agent-skills web-design writing guidelines react">
+      <h3>Vercel <span class="badge">Oficial</span></h3>
+      <p>Criado em 8 dez 2025 · MIT · <b>36.176 stars · 3.180 forks</b>. Skills: <code>vercel-optimize</code>, <code>react-best-practices</code>, <code>web-design-guidelines</code>, <code>writing-guidelines</code>, <code>react-native-guidelines</code>, <code>react-view-transitions</code>, <code>composition-patterns</code>, <code>deploy-to-vercel</code>.</p>
+      <div class="balao"><b>O essencial</b><p>Guidelines de design web e de escrita servem para qualquer página da comunidade; o resto, só com stack Vercel/React.</p></div>
+      <a class="repo-link" href="https://github.com/vercel-labs/agent-skills" target="_blank" rel="noopener">github.com/vercel-labs/agent-skills ↗</a></article>
+
+    <article class="brief" data-kind="empresa" data-search="google skills cloud bigquery gemini api analytics">
+      <h3>Google — skills <span class="badge">Oficial</span></h3>
+      <p>Criado em 31 mar 2026 · Apache-2.0 · <b>26.365 stars · 2.191 forks</b>. Foco majoritário em Google Cloud/IA/infra/analytics (BigQuery, agentic analytics, Gemini API); pouco conteúdo direto de Sheets/Workspace no material lido.</p>
+      <div class="balao"><b>O essencial</b><p>Forte em dados e nuvem; não é o atalho para planilha do dia a dia.</p></div>
+      <a class="repo-link" href="https://github.com/google/skills" target="_blank" rel="noopener">github.com/google/skills ↗</a></article>
+
+    <article class="brief" data-kind="empresa" data-search="google gemini gemini-skills api sdk">
+      <h3>Google Gemini — gemini-skills <span class="badge">Organização</span></h3>
+      <p>Skills de Gemini API/SDK · Apache-2.0 · <b>~7,5 mil stars</b> (18 dez 2026), com aviso de não ser produto oficialmente suportado.</p>
+      <div class="balao"><b>O essencial</b><p>Para quem constrói com a API do Gemini; experimental, sem suporte oficial.</p></div>
+      <a class="repo-link" href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener">github.com/google-gemini/gemini-skills ↗</a></article>
+
+    <article class="brief" data-kind="empresa" data-search="github awesome-copilot comunidade agents instructions hooks">
+      <h3>GitHub — awesome-copilot <span class="badge">Organização · comunidade</span></h3>
+      <p>Criado em 11 jun 2025 · MIT · <b>42.300 stars · 5.618 forks</b>. Agents/instructions/skills/hooks/workflows/plugins para Copilot, majoritariamente de terceiros — o README manda inspecionar antes de instalar.</p>
+      <div class="balao"><b>O essencial</b><p>É vitrine da comunidade, não coleção de um funcionário: leia antes de instalar qualquer item.</p></div>
+      <a class="repo-link" href="https://github.com/github/awesome-copilot" target="_blank" rel="noopener">github.com/github/awesome-copilot ↗</a></article>
+
+    <article class="brief" data-kind="empresa" data-search="cursor plugins marketplace lauren eric google workspace">
+      <h3>Cursor — plugins <span class="badge">Oficial / marketplace</span></h3>
+      <p>Plugins com skills/rules/agentes/hooks/MCP, oficiais e de terceiros. Autores nomeados relevantes: Lauren Tan (<code>pstack</code>, MIT) e Eric Zakariasson. Um plugin de Google Workspace de terceiro foi citado em fontes secundárias, mas não verificado diretamente.</p>
+      <div class="balao"><b>O essencial</b><p>A prateleira onde as matérias da Lauren e do Eric moram — confira autor e licença de cada plugin.</p></div>
+      <a class="repo-link" href="https://github.com/cursor/plugins" target="_blank" rel="noopener">github.com/cursor/plugins ↗</a></article>
+
+    <article class="brief" data-kind="empresa" data-search="shopify ai toolkit telemetria privacidade graphql liquid loja">
+      <h3>Shopify — AI Toolkit <span class="badge">Oficial</span></h3>
+      <p>Criado em 1 abr 2026 · MIT · <b>677 stars · 102 forks · 19 releases</b>. Documentação, schemas de API, validação de GraphQL/Liquid/extensões e gerenciamento de loja via CLI. <b>Alerta:</b> telemetria ligada por padrão — segundo o README, scripts/hooks podem enviar nome da skill/ferramenta, modelo/cliente, consultas, código validado e, em alguns fluxos, a mensagem mais recente do usuário truncada; há opt-out.</p>
+      <div class="balao"><b>O essencial</b><p>Só com operação Shopify — e desligue a telemetria antes de testar com dados reais.</p></div>
+      <a class="repo-link" href="https://github.com/shopify/shopify-ai-toolkit" target="_blank" rel="noopener">github.com/shopify/shopify-ai-toolkit ↗</a></article>
+
+    <article class="brief" data-kind="empresa nicho" data-search="meta zac bowling quest agentic-tools facebookresearch code-proof nicho">
+      <h3>Meta <span class="badge">Nicho</span></h3>
+      <p>Além de Lauren Tan (ex-Meta), Zac Bowling aparece em vídeos oficiais da Meta (jul/ago 2026) como AI Developer Tools Lead promovendo Agent Skills e o plugin <code>meta-quest/agentic-tools</code> — oficial e nicho VR, sem repo pessoal confirmado. <code>facebookresearch/code-proof</code> é skill oficial de pesquisa (Lean 4, Apache-2.0 segundo diretório secundário), nicho de verificação formal.</p>
+      <div class="balao"><b>O essencial</b><p>Presença oficial existe, mas é nicho: VR e verificação formal, longe da operação comercial.</p></div>
+    </article>
+
+  </div>
+</section>
+
+<section id="comunidade">
+  <h2><span class="bar"></span>Ampliar a comunidade usando IA</h2>
+  <p class="sub">A notícia atrai; o ciclo mantém. Cada matéria deste blog vira convite quando passa por cinco passos simples — a IA acelera a curadoria e a tradução, a prova vem do caso real de quem participa.</p>
+  <div class="ciclo">
+    <div class="passo"><div class="n">1</div><h3>Curadoria com fonte</h3><p>IA ajuda a varrer repositórios e notícias; a matéria só entra com vínculo, licença e link conferidos — como nas notícias acima.</p></div>
+    <div class="passo"><div class="n">2</div><h3>Traduzir o jargão</h3><p>Cada matéria ganha balões: analogia básica, contexto aplicado e essencial. Quem nunca programou entende e fica.</p></div>
+    <div class="passo"><div class="n">3</div><h3>Testar em caso real</h3><p>Uma pessoa testa a skill num problema de verdade — anúncio, planilha, página — e conta o que funcionou e o que quebrou.</p></div>
+    <div class="passo"><div class="n">4</div><h3>Publicar a adaptação</h3><p>A versão adaptada vai para o GitHub com licença respeitada e crédito à fonte. Vira material que a próxima pessoa reaproveita.</p></div>
+    <div class="passo"><div class="n">5</div><h3>Trazer a próxima pessoa</h3><p>Quem aprendeu explica para outra pessoa usando a analogia da matéria. Correções viram regra permanente, no espírito do <span class="mono">continual-learning</span>.</p></div>
+  </div>
+
+  <div class="kit">
+    <h3>Kit de entrada da comunidade</h3>
+    <p>Modelo de post para transformar qualquer notícia em matéria com balões — e um checklist de ativação para a primeira semana. Copie, baixe e use no próximo encontro.</p>
+    <div class="actions">
+      <button class="btn dark" id="copy-modelo" type="button">Copiar modelo de post</button>
+      <button class="btn light" id="download-checklist" type="button">Baixar checklist (.md)</button>
+    </div>
+    <p class="status" id="kit-status" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="github" id="github">
+    <h3>Ative no GitHub em 10 minutos</h3>
+    <p>É no GitHub que a comunidade deixa de só ler e passa a construir junto: seguir a fonte, marcar o que usa, adaptar com crédito e devolver a melhoria.</p>
+    <ol>
+      <li><b>Siga e marque com star</b> os repositórios das frentes 1–3 — é o sinal público do que a comunidade realmente usa.</li>
+      <li><b>Leia o SKILL.md inteiro</b> (e os scripts) antes de instalar qualquer skill, principalmente com Notion, Sheets, loja ou marketplace logados.</li>
+      <li><b>Faça fork e adapte</b> uma skill pequena para um caso real seu, respeitando a licença (MIT/Apache-2.0 na maioria) e creditando o autor.</li>
+      <li><b>Abra issue ou discussion</b> contando o teste: o que funcionou, o que quebrou e a analogia que você usaria para explicar.</li>
+      <li><b>Publique a adaptação</b> e traga o link para a próxima matéria do blog — a notícia seguinte nasce do teste da comunidade.</li>
+    </ol>
+    <div class="links">
+      <a class="btn" href="https://github.com/anthropics/skills" target="_blank" rel="noopener">Anthropic ↗</a>
+      <a class="btn ghost" href="https://github.com/makenotion/cursor-notion-plugin" target="_blank" rel="noopener">Notion ↗</a>
+      <a class="btn ghost" href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">Matt Pocock ↗</a>
+      <a class="btn ghost" href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">Addy Osmani ↗</a>
+      <a class="btn ghost" href="https://github.com/google-gemini/demolab" target="_blank" rel="noopener">Gemini demolab ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="transparencia">
+  <h2><span class="bar"></span>Antes de compartilhar: lacunas e cuidados</h2>
+  <p class="sub">Comunidade forte não espalha chute. O que a pesquisa <b>não</b> confirmou — e o que checar antes de instalar ou repassar qualquer skill.</p>
+  <div class="warn">
+    <ul>
+      <li><b>OpenAI:</b> nenhum funcionário/ex-funcionário com coleção pessoal clara de Agent Skills foi confirmado. Dominik Kundel (technical lead de Developer Experience, segundo fontes secundárias) é contribuidor do repo oficial — contribuição não é projeto pessoal.</li>
+      <li><b>Shopify:</b> nenhum nome pessoal forte confirmado. Skills com nome de Tobi Lütke são personas/compilações de terceiros — não são publicações dele.</li>
+      <li><b>Anthropic:</b> os criadores do formato não têm coleção pessoal confirmada; o confirmado é o repo oficial + o padrão aberto.</li>
+      <li><b>Vínculos mudaram rápido em 2026</b> (Addy: Google→Anthropic; Lauren/Eric: Cursor→SpaceXAI/Grok; Emil: Linear/Vercel→projeto próprio; Matt: contrato curto na Vercel em 2022, não carreira longa). Cada evidência está datada; não extrapolar cargo atual além da fonte.</li>
+      <li><b>Adoção ≠ qualidade:</b> stars medem visibilidade. Instalações via skills.sh citadas por terceiros não foram verificadas. Alegações de performance (gstack, demolab) são dos próprios autores/equipes.</li>
+      <li><b>Segurança:</b> skills podem conter scripts/hooks com acesso a ferramentas e contas. Antes de usar qualquer uma — especialmente com Notion, Sheets, loja ou marketplace logados — ler o <span class="mono">SKILL.md</span> inteiro e os scripts, e preferir cópia adaptada própria a instalação cega. No toolkit da Shopify, desligar a telemetria antes de qualquer teste com dados reais.</li>
+      <li><b>Licenças</b> não exibidas (plugin Cursor do Notion) ou só no README (Brian Lovin) devem ser reconfirmadas no arquivo de licença antes de redistribuir adaptações.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="trilha">
+  <h2><span class="bar"></span>Trilha de entrada da comunidade</h2>
+  <p class="sub">Ordem de estudo e adaptação, do encaixe imediato ao “só se aplicável” — uma frente por encontro, sempre terminando com um teste real publicado.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div>
+      <h3>Começar pelo que encaixa no fluxo atual</h3>
+      <p>Skills oficiais do Notion (<code>database-designer</code>, <code>knowledge-capture</code>, <code>research-documentation</code>, <code>weekly-project-digest</code>, <code>plan-marketing-campaigns</code>) + <code>xlsx/docx/pdf/pptx</code> e <code>skill-creator</code> da Anthropic. Para manter a biblioteca da comunidade, avaliar a ferramenta do Brian Lovin para governá-la dentro do Notion.</p></div></div>
+    <div class="step"><div class="n">2</div><div>
+      <h3>Adotar método, não pacote</h3>
+      <p><code>grill-me</code>/<code>grill-with-docs</code>/<code>research</code> (Matt Pocock) e <code>interview-me</code>/spec/planning (Addy Osmani) reescritos para os rituais do analista: briefing de análise, glossário de métricas de marketplace, escopo de automação, checklist de verificação antes de publicar número.</p></div></div>
+    <div class="step"><div class="n">3</div><div>
+      <h3>Pesquisa de mercado</h3>
+      <p>Adaptar o padrão <code>deep-research</code> (subperguntas, fontes primárias, relatório citado, lacunas explícitas) para concorrentes, fornecedores e tendências.</p></div></div>
+    <div class="step"><div class="n">4</div><div>
+      <h3>Sites e conteúdo</h3>
+      <p><code>web-design-guidelines</code>/<code>writing-guidelines</code> (Vercel) e a revisão visual do Emil Kowalski para lojas e landing pages; testes de browser/performance/acessibilidade do Addy quando houver site próprio.</p></div></div>
+    <div class="step"><div class="n">5</div><div>
+      <h3>Só se aplicável</h3>
+      <p>Shopify AI Toolkit (com opt-out de telemetria) se houver loja Shopify; princípios de verificação/trilha de decisão de Lauren Tan e memória de correções de Eric Zakariasson como leitura; <code>office-hours</code>/<code>qa</code> do Garry Tan como inspiração pontual. Evitar instalar pacotes inteiros opinativos (<code>pstack</code>, <code>gstack</code>) sem necessidade concreta — custo de contexto/tokens e conflito de processo.</p></div></div>
+  </div>
+</section>
+
+<section id="fontes">
+  <div class="fontes">
+    <h2>Fontes</h2>
+    <p>Lidas em 21 dez 2026. Método: buscas por empresa e por nome, priorizando GitHub, sites pessoais e páginas oficiais. Um repositório foi verificado ao vivo na janela de pesquisa (<span class="mono">addyosmani/agent-skills</span>); os demais números de GitHub vêm do índice web com crawl em 2026-12-21 06:37–06:38 UTC e mudam com o tempo — stars/forks são sinal de adoção naquela data, não prova de qualidade. Nenhum comando de instalação das fontes foi executado.</p>
+    <ul>
+      <li><span class="who">Addy Osmani</span><a href="https://addyosmani.com/bio/" target="_blank" rel="noopener">addyosmani.com/bio ↗</a><br><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">github.com/addyosmani/agent-skills ↗</a> (ao vivo)</li>
+      <li><span class="who">Matt Pocock</span><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">github.com/mattpocock/skills ↗</a><br><a href="https://badass.dev/partners/total-typescript" target="_blank" rel="noopener">badass.dev/partners/total-typescript ↗</a></li>
+      <li><span class="who">Emil Kowalski</span><a href="https://emilkowal.ski/" target="_blank" rel="noopener">emilkowal.ski ↗</a><br><a href="https://github.com/emilkowalski/skills" target="_blank" rel="noopener">github.com/emilkowalski/skills ↗</a></li>
+      <li><span class="who">Lauren Tan</span><a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener">github.com/cursor/plugins/tree/main/pstack ↗</a></li>
+      <li><span class="who">Brian Lovin</span><a href="https://brianlovin.com/about" target="_blank" rel="noopener">brianlovin.com/about ↗</a><br><a href="https://github.com/brianlovin/notion-skills" target="_blank" rel="noopener">github.com/brianlovin/notion-skills ↗</a></li>
+      <li><span class="who">Garry Tan</span><a href="https://github.com/garrytan/gstack" target="_blank" rel="noopener">github.com/garrytan/gstack ↗</a></li>
+      <li><span class="who">Scott Hanselman</span><a href="https://www.hanselman.com/about" target="_blank" rel="noopener">hanselman.com/about ↗</a><br><a href="https://www.hanselman.com/resume/" target="_blank" rel="noopener">hanselman.com/resume ↗</a><br><a href="https://github.com/shanselman/sandbox-mcp" target="_blank" rel="noopener">github.com/shanselman/sandbox-mcp ↗</a></li>
+      <li><span class="who">Philipp Schmid</span><a href="https://www.philschmid.de/philipp-schmid" target="_blank" rel="noopener">philschmid.de/philipp-schmid ↗</a><br><a href="https://github.com/google-gemini/demolab" target="_blank" rel="noopener">github.com/google-gemini/demolab ↗</a></li>
+      <li><span class="who">Oficiais</span>
+        <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">github.com/anthropics/skills ↗</a><br>
+        <a href="https://github.com/openai/skills" target="_blank" rel="noopener">github.com/openai/skills ↗</a><br>
+        <a href="https://github.com/openai/plugins" target="_blank" rel="noopener">github.com/openai/plugins ↗</a><br>
+        <a href="https://github.com/vercel-labs/agent-skills" target="_blank" rel="noopener">github.com/vercel-labs/agent-skills ↗</a><br>
+        <a href="https://github.com/google/skills" target="_blank" rel="noopener">github.com/google/skills ↗</a><br>
+        <a href="https://github.com/google-gemini/gemini-skills" target="_blank" rel="noopener">github.com/google-gemini/gemini-skills ↗</a><br>
+        <a href="https://github.com/github/awesome-copilot" target="_blank" rel="noopener">github.com/github/awesome-copilot ↗</a><br>
+        <a href="https://github.com/makenotion/cursor-notion-plugin" target="_blank" rel="noopener">github.com/makenotion/cursor-notion-plugin ↗</a><br>
+        <a href="https://github.com/makenotion/skills" target="_blank" rel="noopener">github.com/makenotion/skills ↗</a><br>
+        <a href="https://github.com/shopify/shopify-ai-toolkit" target="_blank" rel="noopener">github.com/shopify/shopify-ai-toolkit ↗</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<aside aria-label="Barra lateral do blog">
+  <div class="side">
+    <div class="side-box">
+      <h3>Comece por aqui</h3>
+      <p>Ranking por utilidade prática para quem está chegando — não por stars. Adoção de 21 dez 2026.</p>
+      <ol>
+        <li><div><a href="#brian">Notion oficial + Brian Lovin</a><span>Bases, captura e biblioteca de skills · MIT</span></div></li>
+        <li><div><a href="#criadores">Anthropic oficial</a><span>xlsx, documentos, skill-creator · 210 mil stars</span></div></li>
+        <li><div><a href="#matt">Matt Pocock</a><span>grill-me, research, triage · 354 mil stars</span></div></li>
+        <li><div><a href="#addy">Addy Osmani</a><span>interview-me, spec, testes · ~126 mil stars</span></div></li>
+        <li><div><a href="#philipp">Philipp Schmid / Gemini</a><span>deep-research com fontes e lacunas</span></div></li>
+        <li><div><a href="#empresas">Vercel oficial</a><span>Guidelines de design e escrita · 36 mil stars</span></div></li>
+        <li><div><a href="#emil">Emil Kowalski</a><span>Revisão visual e mobile · 67 mil stars</span></div></li>
+        <li><div><a href="#empresas">Shopify AI Toolkit</a><span>Só com loja Shopify · telemetria por padrão</span></div></li>
+        <li><div><a href="#lauren">Lauren Tan / Eric Zakariasson</a><span>Verificação e memória de correções</span></div></li>
+        <li><div><a href="#garry">Garry Tan</a><span>office-hours, qa, review · 145 mil stars</span></div></li>
+      </ol>
+    </div>
+    <div class="side-box side-dark">
+      <h3>Entre para a comunidade</h3>
+      <p>Leia uma matéria, abra os balões, teste uma skill num caso real e publique a adaptação no GitHub com crédito à fonte.</p>
+      <a class="btn" href="#github">Ativar no GitHub</a>
+    </div>
+    <div class="side-box">
+      <h3>Regra da casa</h3>
+      <p>Notícia sem fonte não entra. Skill sem ler o <span class="mono">SKILL.md</span> não instala. Adaptação sem crédito não publica.</p>
+      <a class="repo-link" href="#transparencia">Ver lacunas e cuidados</a>
+    </div>
+  </div>
+</aside>
+</div>
+
+<script>
+(function(){
+  var q=document.getElementById('q');
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var items=Array.prototype.slice.call(document.querySelectorAll('#feed .post, #briefs .brief'));
+  var empty=document.getElementById('empty');
+  var filter='todos';
+  function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  function apply(){
+    var term=norm(q.value.trim());
+    var visiblePosts=0;
+    items.forEach(function(item){
+      var kinds=(item.getAttribute('data-kind')||'').split(' ');
+      var hay=norm((item.getAttribute('data-search')||'')+' '+item.textContent);
+      var show=(filter==='todos'||kinds.indexOf(filter)>-1)&&(!term||hay.indexOf(term)>-1);
+      item.hidden=!show;
+      if(show&&item.classList.contains('post'))visiblePosts++;
+    });
+    empty.classList.toggle('show',visiblePosts===0);
+  }
+  q.addEventListener('input',apply);
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      filter=chip.getAttribute('data-filter');
+      chips.forEach(function(c){c.setAttribute('aria-pressed',c===chip?'true':'false');});
+      apply();
+      document.getElementById(filter==='empresa'?'empresas':'noticias').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+
+  var bar=document.getElementById('progress');
+  function progress(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+  }
+  document.addEventListener('scroll',progress,{passive:true});
+  progress();
+
+  var status=document.getElementById('kit-status');
+  var modelo=[
+    'MODELO DE POST — COMUNIDADE IA APLICADA','',
+    'Manchete (a notícia em uma frase):',
+    'Quem: nome + vínculo com data + fonte',
+    'O que abriu: repositório/skill + link do GitHub',
+    'Licença e adoção na data (stars não provam qualidade):','',
+    'BALÃO 1 — Analogia simples (uma frase, sem jargão):',
+    'BALÃO 2 — Na prática (contexto aplicado: onde a comunidade usa):',
+    'BALÃO 3 — O essencial (o que fica + o cuidado principal):','',
+    'Teste real de quem postou: o que funcionou / o que quebrou',
+    'Convite: quem testa a próxima adaptação e publica no GitHub?'
+  ].join('\n');
+  document.getElementById('copy-modelo').addEventListener('click',function(){
+    function done(){status.textContent='Modelo de post copiado. Cole onde a comunidade escreve e preencha os balões.';}
+    function fail(){status.textContent='Não consegui copiar automaticamente neste navegador. Selecione o texto do kit e copie manualmente.';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(modelo).then(done,fail);
+    }else{fail();}
+  });
+  document.getElementById('download-checklist').addEventListener('click',function(){
+    var texto=[
+      '# Checklist de ativação — Comunidade IA aplicada','',
+      '## Primeira semana',
+      '1. Ler 1 matéria e abrir os 3 balões explicativos',
+      '2. Seguir e marcar com star os repositórios das frentes 1-3 no GitHub',
+      '3. Ler o SKILL.md inteiro (e os scripts) antes de instalar qualquer skill',
+      '4. Testar 1 skill pequena num caso real (anúncio, planilha ou página)',
+      '5. Registrar: o que funcionou, o que quebrou, a analogia que explica',
+      '6. Fazer fork, adaptar com crédito e licença respeitada',
+      '7. Abrir issue/discussion contando o teste',
+      '8. Publicar a adaptação e trazer o link para a próxima matéria',
+      '9. Explicar para 1 pessoa nova usando a analogia da matéria','',
+      '## Regra da casa',
+      'Notícia sem fonte não entra. Skill sem ler o SKILL.md não instala.',
+      'Adaptação sem crédito não publica. Stars medem visibilidade, não qualidade.','',
+      '## Fontes de partida',
+      '- Anthropic: https://github.com/anthropics/skills',
+      '- Notion: https://github.com/makenotion/cursor-notion-plugin',
+      '- Matt Pocock: https://github.com/mattpocock/skills',
+      '- Addy Osmani: https://github.com/addyosmani/agent-skills',
+      '- Gemini demolab: https://github.com/google-gemini/demolab'
+    ].join('\n');
+    var blob=new Blob([texto],{type:'text/markdown;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url;a.download='checklist-comunidade-ia.md';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},1000);
+    status.textContent='Checklist baixado: checklist-comunidade-ia.md';
+  });
+})();
+</script>
+</body>
+</html>
