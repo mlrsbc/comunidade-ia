@@ -1,0 +1,5 @@
+name: comunidade_ia_forum_moderacao
+title: Comunidade de IA — Fórum, moderação e resposta de especialista
+description: Operar o fórum da comunidade de IA: triar tópicos, responder como especialista honesto, moderar com regra clara e registro e escalar só o que precisa de decisão.
+category: Community
+include_in_prompt: true

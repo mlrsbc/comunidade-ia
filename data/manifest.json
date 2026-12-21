@@ -1,0 +1,134 @@
+{
+  "collections": [
+    {
+      "collection": "skills",
+      "description": "Habilidades reutilizáveis por área.",
+      "file": "skills.json",
+      "id_prefix": "skl_",
+      "item_count": 12
+    },
+    {
+      "collection": "agents",
+      "description": "Agentes especialistas, um por área (papéis, não pessoas).",
+      "file": "agents.json",
+      "id_prefix": "agt_",
+      "item_count": 8
+    },
+    {
+      "collection": "parameters",
+      "description": "Parâmetros tipados de configuração da comunidade.",
+      "file": "parameters.json",
+      "id_prefix": "par_",
+      "item_count": 12
+    },
+    {
+      "collection": "glossary_terms",
+      "description": "Termos e glossário em linguagem simples.",
+      "file": "glossary_terms.json",
+      "id_prefix": "trm_",
+      "item_count": 12
+    },
+    {
+      "collection": "sources",
+      "description": "Fontes com tipo e nível de confiança.",
+      "file": "sources.json",
+      "id_prefix": "src_",
+      "item_count": 6
+    },
+    {
+      "collection": "posts",
+      "description": "Notícias e posts com fonte, analogia e contexto aplicado.",
+      "file": "posts.json",
+      "id_prefix": "pst_",
+      "item_count": 4
+    },
+    {
+      "collection": "forum_questions",
+      "description": "Perguntas do fórum.",
+      "file": "forum_questions.json",
+      "id_prefix": "qst_",
+      "item_count": 4
+    },
+    {
+      "collection": "forum_answers",
+      "description": "Respostas do fórum.",
+      "file": "forum_answers.json",
+      "id_prefix": "ans_",
+      "item_count": 6
+    },
+    {
+      "collection": "members",
+      "description": "Membros fictícios de simulação (apelidos, sem dados pessoais).",
+      "file": "members.json",
+      "id_prefix": "mem_",
+      "item_count": 5
+    },
+    {
+      "collection": "reputation_events",
+      "description": "Eventos auditáveis de reputação.",
+      "file": "reputation_events.json",
+      "id_prefix": "rep_",
+      "item_count": 6
+    },
+    {
+      "collection": "moderation_actions",
+      "description": "Ações de moderação com motivo e responsável.",
+      "file": "moderation_actions.json",
+      "id_prefix": "mod_",
+      "item_count": 4
+    },
+    {
+      "collection": "metric_definitions",
+      "description": "Definições de métricas com fórmula e período.",
+      "file": "metric_definitions.json",
+      "id_prefix": "mdf_",
+      "item_count": 8
+    },
+    {
+      "collection": "metrics_snapshots",
+      "description": "Retratos periódicos de métricas (simulação).",
+      "file": "metrics_snapshots.json",
+      "id_prefix": "msn_",
+      "item_count": 3
+    }
+  ],
+  "database": {
+    "areas": [
+      "engenharia-arquitetura",
+      "curadoria-noticias",
+      "linguagem-simples",
+      "forum-moderacao",
+      "dados",
+      "acessibilidade-design",
+      "marketplaces-ecommerce",
+      "seguranca-confianca"
+    ],
+    "format": "JSON simples, um arquivo por coleção, envelope meta + items",
+    "id_convention": "prefixo_slug-estavel (ex.: skl_curadoria-fontes). ID nunca é reaproveitado; mudança de nome não muda o ID.",
+    "name": "comunidade-ia",
+    "version": "1.0.0"
+  },
+  "meta": {
+    "collection": "manifest",
+    "disclaimer": "Índice da base versionável. Contagens conferidas pelo validador (validate.py).",
+    "is_simulation": true,
+    "language": "pt-BR",
+    "schema_version": "1.0.0",
+    "updated_at": "2026-12-21"
+  },
+  "support_files": [
+    {
+      "description": "Schema SQL equivalente (SQLite/PostgreSQL) para migração futura.",
+      "file": "schema.sql"
+    },
+    {
+      "description": "Validador sem dependências: JSON, IDs, relações, enums e ausência de dados pessoais.",
+      "file": "validate.py"
+    },
+    {
+      "description": "Guia rápido da pasta data/.",
+      "file": "README.md"
+    }
+  ],
+  "total_items": 90
+}

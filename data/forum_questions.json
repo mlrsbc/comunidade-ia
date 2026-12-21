@@ -1,0 +1,120 @@
+{
+  "items": [
+    {
+      "accepted_answer_id": "ans_exemplo-conferir-fonte-01",
+      "area": "curadoria-noticias",
+      "author_member_id": "mem_novo-membro-exemplo-01",
+      "body": "Vi um post afirmando uma regra nova, mas sem link para a documentação. O que devo conferir antes de compartilhar?",
+      "created_at": "2026-12-21",
+      "glossary_term_ids": [
+        "trm_fonte-primaria",
+        "trm_alucinacao"
+      ],
+      "id": "qst_exemplo-como-conferir-fonte",
+      "skill_ids": [
+        "skl_curadoria-fontes",
+        "skl_verificacao-fatos"
+      ],
+      "slug": "exemplo-como-conferir-fonte",
+      "status": "respondida",
+      "tags": [
+        "simulacao",
+        "fontes",
+        "confianca"
+      ],
+      "title": "[Simulação] Como sei se uma fonte sobre IA é confiável?",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "view_count": 40,
+      "vote_score": 5
+    },
+    {
+      "accepted_answer_id": "ans_exemplo-preco-minimo-01",
+      "area": "marketplaces-ecommerce",
+      "author_member_id": "mem_membro-exemplo-02",
+      "body": "Tenho o custo do produto e quero anunciar em dois canais. A conta de preço mínimo é a mesma?",
+      "created_at": "2026-12-21",
+      "glossary_term_ids": [
+        "trm_marketplace",
+        "trm_acos-e-roas"
+      ],
+      "id": "qst_exemplo-preco-minimo-canal",
+      "skill_ids": [
+        "skl_precificacao-marketplaces"
+      ],
+      "slug": "exemplo-preco-minimo-canal",
+      "status": "respondida",
+      "tags": [
+        "simulacao",
+        "marketplaces",
+        "precificacao"
+      ],
+      "title": "[Simulação] Posso usar a mesma conta de preço em dois marketplaces?",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "view_count": 65,
+      "vote_score": 7
+    },
+    {
+      "accepted_answer_id": null,
+      "area": "linguagem-simples",
+      "author_member_id": "mem_membro-exemplo-01",
+      "body": "Preciso explicar RAG em uma reunião curta, sem jargão e com um exemplo prático.",
+      "created_at": "2026-12-21",
+      "glossary_term_ids": [
+        "trm_rag"
+      ],
+      "id": "qst_exemplo-explicar-rag-simples",
+      "skill_ids": [
+        "skl_resumo-linguagem-simples",
+        "skl_analogia-aplicada"
+      ],
+      "slug": "exemplo-explicar-rag-simples",
+      "status": "aberta",
+      "tags": [
+        "simulacao",
+        "rag",
+        "linguagem-simples"
+      ],
+      "title": "[Simulação] Como explico RAG para quem nunca ouviu falar?",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "view_count": 28,
+      "vote_score": 3
+    },
+    {
+      "accepted_answer_id": null,
+      "area": "forum-moderacao",
+      "author_member_id": "mem_novo-membro-exemplo-01",
+      "body": "Registro de simulação para demonstrar fechamento de duplicada com apontamento para a pergunta original.",
+      "created_at": "2026-12-21",
+      "duplicate_of_question_id": "qst_exemplo-como-conferir-fonte",
+      "glossary_term_ids": [
+        "trm_moderacao"
+      ],
+      "id": "qst_exemplo-duplicada-simulacao",
+      "skill_ids": [
+        "skl_moderacao-forum"
+      ],
+      "slug": "exemplo-duplicada-simulacao",
+      "status": "fechada-duplicada",
+      "tags": [
+        "simulacao",
+        "moderacao"
+      ],
+      "title": "[Simulação] Pergunta duplicada de exemplo para moderação",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "view_count": 4,
+      "vote_score": 0
+    }
+  ],
+  "meta": {
+    "collection": "forum_questions",
+    "disclaimer": "Perguntas de exemplo (simulação) com membros fictícios. Sem dados pessoais.",
+    "is_simulation": true,
+    "language": "pt-BR",
+    "schema_version": "1.0.0",
+    "updated_at": "2026-12-21"
+  }
+}

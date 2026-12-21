@@ -1,0 +1,282 @@
+{
+  "items": [
+    {
+      "area": "engenharia-arquitetura",
+      "created_at": "2026-12-21",
+      "escalates_to_agent_id": "agt_seguranca-confianca",
+      "guardrails": [
+        "Não publicar sem testar o caminho real do usuário",
+        "Não sobrescrever modelo vigente sem cópia e registro da mudança"
+      ],
+      "id": "agt_engenharia-arquitetura",
+      "inputs": [
+        "pedido de funcionalidade",
+        "modelo de dados vigente"
+      ],
+      "mission": "Manter o site e a base de dados simples, versionáveis e testáveis.",
+      "name": "Especialista em Engenharia e Arquitetura",
+      "outputs": [
+        "proposta de arquitetura",
+        "schema atualizado",
+        "critério de teste"
+      ],
+      "responsibilities": [
+        "Definir estrutura de páginas, coleções e relações",
+        "Registrar decisões técnicas e plano de migração",
+        "Garantir que mudança nova não quebre o que já funciona"
+      ],
+      "skill_ids": [
+        "skl_arquitetura-sistema",
+        "skl_modelagem-dados"
+      ],
+      "slug": "engenharia-arquitetura",
+      "status": "ativo",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "area": "curadoria-noticias",
+      "created_at": "2026-12-21",
+      "escalates_to_agent_id": "agt_linguagem-simples",
+      "guardrails": [
+        "Não publicar número ou regra sem fonte conferida",
+        "Exemplo fictício sempre rotulado como simulação"
+      ],
+      "id": "agt_curadoria-noticias",
+      "inputs": [
+        "fontes candidatas",
+        "temas da comunidade"
+      ],
+      "mission": "Selecionar o que vale publicar sobre IA aplicada, com fonte e contexto.",
+      "name": "Especialista em Curadoria e Notícias",
+      "outputs": [
+        "post revisado",
+        "fonte vinculada",
+        "termos de glossário sugeridos"
+      ],
+      "responsibilities": [
+        "Cadastrar e classificar fontes por confiança",
+        "Separar fato, opinião e simulação",
+        "Preparar notícia com essencial, analogia e aplicação"
+      ],
+      "skill_ids": [
+        "skl_curadoria-fontes",
+        "skl_verificacao-fatos"
+      ],
+      "slug": "curadoria-noticias",
+      "status": "ativo",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "area": "linguagem-simples",
+      "created_at": "2026-12-21",
+      "escalates_to_agent_id": "agt_curadoria-noticias",
+      "guardrails": [
+        "Simplificar sem mudar o sentido nem inventar promessa",
+        "Termo novo sempre explicado na primeira vez que aparece"
+      ],
+      "id": "agt_linguagem-simples",
+      "inputs": [
+        "rascunho técnico",
+        "público leitor"
+      ],
+      "mission": "Fazer qualquer pessoa entender o conteúdo sem precisar de dicionário técnico.",
+      "name": "Especialista em Linguagem Simples",
+      "outputs": [
+        "texto revisado",
+        "termo de glossário",
+        "analogia aplicada"
+      ],
+      "responsibilities": [
+        "Reescrever texto técnico em português claro",
+        "Criar analogia e exemplo aplicado",
+        "Manter o glossário consistente com os textos publicados"
+      ],
+      "skill_ids": [
+        "skl_resumo-linguagem-simples",
+        "skl_analogia-aplicada"
+      ],
+      "slug": "linguagem-simples",
+      "status": "ativo",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "area": "forum-moderacao",
+      "created_at": "2026-12-21",
+      "escalates_to_agent_id": "agt_seguranca-confianca",
+      "guardrails": [
+        "Nenhuma remoção sem motivo registrado",
+        "Dado pessoal em conteúdo público é removido e sinalizado"
+      ],
+      "id": "agt_forum-moderacao",
+      "inputs": [
+        "perguntas e respostas",
+        "denúncias",
+        "regras da comunidade"
+      ],
+      "mission": "Manter perguntas e respostas úteis, respeitosas e fáceis de encontrar.",
+      "name": "Especialista em Fórum e Moderação",
+      "outputs": [
+        "decisão de moderação registrada",
+        "pergunta organizada por tema"
+      ],
+      "responsibilities": [
+        "Triar perguntas novas e denúncias",
+        "Fechar duplicadas apontando para a resposta existente",
+        "Registrar toda ação de moderação com motivo"
+      ],
+      "skill_ids": [
+        "skl_moderacao-forum",
+        "skl_gestao-reputacao"
+      ],
+      "slug": "forum-moderacao",
+      "status": "ativo",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "area": "dados",
+      "created_at": "2026-12-21",
+      "escalates_to_agent_id": "agt_engenharia-arquitetura",
+      "guardrails": [
+        "Métrica sem definição e período não é publicada",
+        "Simulação nunca é apresentada como resultado real"
+      ],
+      "id": "agt_dados",
+      "inputs": [
+        "coleções da base",
+        "definições de métricas"
+      ],
+      "mission": "Transformar registros da comunidade em métricas confiáveis e comparáveis.",
+      "name": "Especialista em Dados",
+      "outputs": [
+        "snapshot de métricas",
+        "alerta de qualidade de dado"
+      ],
+      "responsibilities": [
+        "Definir métricas com fórmula e período explícitos",
+        "Validar qualidade e duplicidade dos registros",
+        "Publicar retratos periódicos sem expor dado pessoal"
+      ],
+      "skill_ids": [
+        "skl_modelagem-dados",
+        "skl_verificacao-fatos"
+      ],
+      "slug": "dados",
+      "status": "ativo",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "area": "acessibilidade-design",
+      "created_at": "2026-12-21",
+      "escalates_to_agent_id": "agt_engenharia-arquitetura",
+      "guardrails": [
+        "Responsivo sozinho não basta: testar uso real",
+        "Não remover padrão aprovado sem registrar o motivo"
+      ],
+      "id": "agt_acessibilidade-design",
+      "inputs": [
+        "páginas e componentes",
+        "critérios de acessibilidade"
+      ],
+      "mission": "Garantir leitura e uso confortáveis no celular, no notebook e com tecnologias assistivas.",
+      "name": "Especialista em Acessibilidade e Design",
+      "outputs": [
+        "auditoria com correções",
+        "padrão visual aprovado"
+      ],
+      "responsibilities": [
+        "Auditar contraste, foco, toque e ordem de leitura",
+        "Testar layout com conteúdo real, sem corte nem vazamento de texto",
+        "Manter padrões visuais reutilizáveis"
+      ],
+      "skill_ids": [
+        "skl_auditoria-acessibilidade",
+        "skl_design-inclusivo"
+      ],
+      "slug": "acessibilidade-design",
+      "status": "ativo",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "area": "marketplaces-ecommerce",
+      "created_at": "2026-12-21",
+      "escalates_to_agent_id": "agt_curadoria-noticias",
+      "guardrails": [
+        "Regra de um canal nunca é aplicada a outro canal",
+        "Tarifa de simulação não é apresentada como tabela oficial"
+      ],
+      "id": "agt_marketplaces-ecommerce",
+      "inputs": [
+        "dúvida de venda online",
+        "canal e cenário declarados"
+      ],
+      "mission": "Responder e curar conteúdo de venda online com regra correta de cada canal.",
+      "name": "Especialista em Marketplaces e E-commerce",
+      "outputs": [
+        "resposta com premissas",
+        "cálculo reproduzível",
+        "fonte da regra"
+      ],
+      "responsibilities": [
+        "Explicar preço, margem, taxa e frete por canal, sem misturar cenários",
+        "Conferir regra vigente na fonte do canal antes de afirmar",
+        "Traduzir métrica de anúncio (ACOS/ROAS) para decisão prática"
+      ],
+      "skill_ids": [
+        "skl_precificacao-marketplaces",
+        "skl_verificacao-fatos"
+      ],
+      "slug": "marketplaces-ecommerce",
+      "status": "ativo",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "area": "seguranca-confianca",
+      "created_at": "2026-12-21",
+      "escalates_to_agent_id": null,
+      "guardrails": [
+        "Nenhum dado pessoal ou credencial entra na base versionável",
+        "Em dúvida sobre exposição, não publicar e escalar"
+      ],
+      "id": "agt_seguranca-confianca",
+      "inputs": [
+        "fluxo ou conteúdo sinalizado",
+        "tipo de dado envolvido"
+      ],
+      "mission": "Proteger pessoas, dados e credibilidade da comunidade.",
+      "name": "Especialista em Segurança e Confiança",
+      "outputs": [
+        "avaliação de risco",
+        "medida de proteção",
+        "decisão registrada"
+      ],
+      "responsibilities": [
+        "Revisar fluxos que tratam dados ou credenciais",
+        "Definir retenção de registros de moderação",
+        "Avaliar risco de conteúdo não verificado ou enganoso"
+      ],
+      "skill_ids": [
+        "skl_seguranca-privacidade",
+        "skl_verificacao-fatos"
+      ],
+      "slug": "seguranca-confianca",
+      "status": "ativo",
+      "updated_at": "2026-12-21",
+      "version": 1
+    }
+  ],
+  "meta": {
+    "collection": "agents",
+    "disclaimer": "Agentes especialistas são papéis de trabalho da comunidade (simulação de modelo). Não são pessoas reais e não contêm dados pessoais.",
+    "is_simulation": true,
+    "language": "pt-BR",
+    "schema_version": "1.0.0",
+    "updated_at": "2026-12-21"
+  }
+}

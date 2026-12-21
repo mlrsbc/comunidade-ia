@@ -1,0 +1,5 @@
+name: comunidade_ia_base_dados_parametros_skills
+title: Comunidade de IA — Base de dados e parâmetros das skills
+description: Manter glossário, fontes, regras, métricas e parâmetros das skills da comunidade de IA com fonte única, versão e registro auditável, sem duplicidade.
+category: Community
+include_in_prompt: true

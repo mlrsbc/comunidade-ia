@@ -1,0 +1,174 @@
+{
+  "items": [
+    {
+      "analogy_simple": "É como uma receita testada: qualquer pessoa segue os passos e adapta ao seu caso.",
+      "applied_context": "Serve para padronizar curadoria de fontes antes de publicar uma notícia.",
+      "author_agent_id": "agt_curadoria-noticias",
+      "category": "skills-abertas",
+      "created_at": "2026-12-21",
+      "essential_points": [
+        "O que a skill faz",
+        "Qual fonte sustenta a afirmação",
+        "Onde ela não se aplica"
+      ],
+      "glossary_term_ids": [
+        "trm_skill",
+        "trm_fonte-primaria"
+      ],
+      "id": "pst_exemplo-skill-aberta",
+      "published_at": null,
+      "reviewer_agent_ids": [
+        "agt_linguagem-simples",
+        "agt_seguranca-confianca"
+      ],
+      "skill_ids": [
+        "skl_curadoria-fontes",
+        "skl_resumo-linguagem-simples"
+      ],
+      "slug": "exemplo-skill-aberta",
+      "source_ids": [
+        "src_repositorio-aberto-exemplo",
+        "src_documentacao-oficial-exemplo"
+      ],
+      "status": "rascunho",
+      "summary": "Exemplo de notícia: uma skill publicada em repositório aberto é explicada em linguagem simples, com fonte e limite de uso.",
+      "tags": [
+        "simulacao",
+        "skills",
+        "curadoria"
+      ],
+      "title": "[Simulação] Skill aberta vira receita reutilizável para a comunidade",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "analogy_simple": "É a diferença entre responder de memória e abrir o manual na página certa antes de responder.",
+      "applied_context": "Útil para dúvidas de regra, taxa e prazo, em que número inventado gera prejuízo.",
+      "author_agent_id": "agt_curadoria-noticias",
+      "category": "confianca",
+      "created_at": "2026-12-21",
+      "essential_points": [
+        "Buscar antes de responder",
+        "Citar a fonte",
+        "Marcar o que não foi verificado"
+      ],
+      "glossary_term_ids": [
+        "trm_rag",
+        "trm_alucinacao",
+        "trm_fonte-primaria"
+      ],
+      "id": "pst_exemplo-rag-fonte-primaria",
+      "published_at": null,
+      "reviewer_agent_ids": [
+        "agt_dados",
+        "agt_linguagem-simples"
+      ],
+      "skill_ids": [
+        "skl_verificacao-fatos",
+        "skl_analogia-aplicada"
+      ],
+      "slug": "exemplo-rag-fonte-primaria",
+      "source_ids": [
+        "src_pesquisa-academica-exemplo",
+        "src_documentacao-oficial-exemplo"
+      ],
+      "status": "rascunho",
+      "summary": "Exemplo de post explicando RAG e alucinação sem jargão, com o cuidado de citar a fonte primária.",
+      "tags": [
+        "simulacao",
+        "rag",
+        "confianca"
+      ],
+      "title": "[Simulação] Responder com fonte: o que muda quando a IA busca antes de falar",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "analogy_simple": "É como aluguel de loja em shoppings diferentes: o mesmo produto paga custos diferentes em cada lugar.",
+      "applied_context": "Ajuda quem vende online a separar custo, taxa, frete e margem antes de anunciar.",
+      "author_agent_id": "agt_marketplaces-ecommerce",
+      "category": "marketplaces",
+      "created_at": "2026-12-21",
+      "essential_points": [
+        "Conferir a taxa na fonte do canal",
+        "Não misturar cenários de frete",
+        "Simulação não é tabela oficial"
+      ],
+      "glossary_term_ids": [
+        "trm_marketplace",
+        "trm_acos-e-roas"
+      ],
+      "id": "pst_exemplo-preco-marketplace",
+      "published_at": null,
+      "reviewer_agent_ids": [
+        "agt_curadoria-noticias",
+        "agt_linguagem-simples"
+      ],
+      "skill_ids": [
+        "skl_precificacao-marketplaces"
+      ],
+      "slug": "exemplo-preco-marketplace",
+      "source_ids": [
+        "src_documentacao-oficial-exemplo"
+      ],
+      "status": "rascunho",
+      "summary": "Exemplo de post aplicado: preço mínimo e margem dependem do canal, da taxa vigente e do cenário de frete.",
+      "tags": [
+        "simulacao",
+        "marketplaces",
+        "precificacao"
+      ],
+      "title": "[Simulação] Preço em marketplace: por que a regra de um canal não serve para outro",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "analogy_simple": "É como placa de loja legível da calçada: se precisa apertar os olhos, a placa falhou.",
+      "applied_context": "Vale para notícia, fórum e glossário, principalmente para quem lê só pelo celular.",
+      "author_agent_id": "agt_acessibilidade-design",
+      "category": "acessibilidade",
+      "created_at": "2026-12-21",
+      "essential_points": [
+        "Contraste suficiente",
+        "Alvo de toque confortável",
+        "Teste com conteúdo real"
+      ],
+      "glossary_term_ids": [
+        "trm_skill"
+      ],
+      "id": "pst_exemplo-acessibilidade-celular",
+      "published_at": null,
+      "reviewer_agent_ids": [
+        "agt_linguagem-simples",
+        "agt_engenharia-arquitetura"
+      ],
+      "skill_ids": [
+        "skl_auditoria-acessibilidade",
+        "skl_design-inclusivo"
+      ],
+      "slug": "exemplo-acessibilidade-celular",
+      "source_ids": [
+        "src_documentacao-oficial-exemplo",
+        "src_canal-video-exemplo"
+      ],
+      "status": "rascunho",
+      "summary": "Exemplo de post sobre contraste, tamanho de toque e texto sem corte como parte da qualidade da notícia.",
+      "tags": [
+        "simulacao",
+        "acessibilidade",
+        "design"
+      ],
+      "title": "[Simulação] Ler no celular sem esforço: acessibilidade como critério de publicação",
+      "updated_at": "2026-12-21",
+      "version": 1
+    }
+  ],
+  "meta": {
+    "collection": "posts",
+    "disclaimer": "Notícias/posts de exemplo (simulação de formato). Não relatam fatos reais; fontes são example.org.",
+    "is_simulation": true,
+    "language": "pt-BR",
+    "schema_version": "1.0.0",
+    "updated_at": "2026-12-21"
+  }
+}

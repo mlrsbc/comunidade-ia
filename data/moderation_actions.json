@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "action_type": "fechar-duplicada",
+      "created_at": "2026-12-21",
+      "id": "mod_exemplo-fechar-duplicada-01",
+      "moderator_member_id": "mem_moderador-exemplo-01",
+      "reason": "Pergunta já respondida na original; apontamento registrado (simulação).",
+      "reason_code": "duplicada",
+      "related_target_id": "qst_exemplo-como-conferir-fonte",
+      "report_count": 1,
+      "responsible_agent_id": "agt_forum-moderacao",
+      "status": "concluida",
+      "target_id": "qst_exemplo-duplicada-simulacao",
+      "target_type": "forum_questions",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "action_type": "enviar-para-revisao",
+      "created_at": "2026-12-21",
+      "id": "mod_exemplo-revisao-linguagem-01",
+      "moderator_member_id": "mem_moderador-exemplo-01",
+      "reason": "Revisar clareza antes de destacar a resposta (simulação).",
+      "reason_code": "linguagem",
+      "related_target_id": null,
+      "report_count": 0,
+      "responsible_agent_id": "agt_linguagem-simples",
+      "status": "em-revisao",
+      "target_id": "ans_exemplo-explicar-rag-02",
+      "target_type": "forum_answers",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "action_type": "aprovar",
+      "created_at": "2026-12-21",
+      "id": "mod_exemplo-aprovar-post-01",
+      "moderator_member_id": "mem_moderador-exemplo-01",
+      "reason": "Fonte vinculada e simulação rotulada; aguardando decisão de publicação (simulação).",
+      "reason_code": "fonte-conferida",
+      "related_target_id": null,
+      "report_count": 0,
+      "responsible_agent_id": "agt_curadoria-noticias",
+      "status": "concluida",
+      "target_id": "pst_exemplo-skill-aberta",
+      "target_type": "posts",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "action_type": "sinalizar",
+      "created_at": "2026-12-21",
+      "id": "mod_exemplo-sinalizar-fonte-fraca-01",
+      "moderator_member_id": "mem_moderador-exemplo-01",
+      "reason": "Fonte de comunidade não sustenta afirmação sozinha; exige fonte primária ao lado (simulação).",
+      "reason_code": "confianca-baixa",
+      "related_target_id": null,
+      "report_count": 3,
+      "responsible_agent_id": "agt_seguranca-confianca",
+      "status": "concluida",
+      "target_id": "src_comunidade-exemplo",
+      "target_type": "sources",
+      "updated_at": "2026-12-21",
+      "version": 1
+    }
+  ],
+  "meta": {
+    "collection": "moderation_actions",
+    "disclaimer": "Ações de moderação de exemplo (simulação). Toda ação real deve registrar motivo, responsável e alvo.",
+    "is_simulation": true,
+    "language": "pt-BR",
+    "schema_version": "1.0.0",
+    "updated_at": "2026-12-21"
+  }
+}

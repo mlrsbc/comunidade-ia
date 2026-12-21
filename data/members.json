@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "badge_slugs": [
+        "primeira-resposta-aceita"
+      ],
+      "created_at": "2026-12-21",
+      "handle": "membro-exemplo-01",
+      "id": "mem_membro-exemplo-01",
+      "reputation_score": 42,
+      "role": "membro",
+      "status": "ativo",
+      "trust_level": "confiavel",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "badge_slugs": [],
+      "created_at": "2026-12-21",
+      "handle": "membro-exemplo-02",
+      "id": "mem_membro-exemplo-02",
+      "reputation_score": 18,
+      "role": "membro",
+      "status": "ativo",
+      "trust_level": "regular",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "badge_slugs": [
+        "moderacao"
+      ],
+      "created_at": "2026-12-21",
+      "handle": "moderador-exemplo-01",
+      "id": "mem_moderador-exemplo-01",
+      "reputation_score": 120,
+      "role": "moderador",
+      "status": "ativo",
+      "trust_level": "moderacao",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "badge_slugs": [
+        "respostas-verificadas"
+      ],
+      "created_at": "2026-12-21",
+      "handle": "especialista-exemplo-01",
+      "id": "mem_especialista-exemplo-01",
+      "reputation_score": 86,
+      "role": "especialista",
+      "status": "ativo",
+      "trust_level": "confiavel",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "badge_slugs": [],
+      "created_at": "2026-12-21",
+      "handle": "novo-membro-exemplo-01",
+      "id": "mem_novo-membro-exemplo-01",
+      "reputation_score": 0,
+      "role": "novo-membro",
+      "status": "ativo",
+      "trust_level": "novo",
+      "updated_at": "2026-12-21",
+      "version": 1
+    }
+  ],
+  "meta": {
+    "collection": "members",
+    "disclaimer": "Membros fictícios de simulação, apenas apelidos de exemplo. Sem nome real, e-mail, telefone ou qualquer dado pessoal.",
+    "is_simulation": true,
+    "language": "pt-BR",
+    "schema_version": "1.0.0",
+    "updated_at": "2026-12-21"
+  }
+}

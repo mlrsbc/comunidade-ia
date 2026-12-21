@@ -1,0 +1,275 @@
+{
+  "items": [
+    {
+      "area": "engenharia-arquitetura",
+      "created_at": "2026-12-21",
+      "id": "skl_arquitetura-sistema",
+      "inputs": [
+        "objetivo do produto",
+        "entidades e relações",
+        "limites técnicos"
+      ],
+      "level": "especialista",
+      "name": "Arquitetura de sistema",
+      "outputs": [
+        "modelo de dados",
+        "decisões registradas",
+        "plano de migração"
+      ],
+      "slug": "arquitetura-sistema",
+      "status": "ativo",
+      "summary": "Desenhar a estrutura do site e da base de dados de forma simples, versionável e fácil de evoluir.",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "when_to_use": "Ao criar ou mudar coleções, relações, páginas ou integrações."
+    },
+    {
+      "area": "dados",
+      "created_at": "2026-12-21",
+      "id": "skl_modelagem-dados",
+      "inputs": [
+        "perguntas que a comunidade precisa responder",
+        "exemplos de registros"
+      ],
+      "level": "especialista",
+      "name": "Modelagem de dados",
+      "outputs": [
+        "schema JSON/SQL",
+        "dicionário de dados",
+        "regras de validação"
+      ],
+      "slug": "modelagem-dados",
+      "status": "ativo",
+      "summary": "Definir entidades, campos, IDs estáveis e relações sem duplicar informação.",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "when_to_use": "Ao adicionar uma coleção nova ou um campo que se relaciona com outra coleção."
+    },
+    {
+      "area": "curadoria-noticias",
+      "created_at": "2026-12-21",
+      "id": "skl_curadoria-fontes",
+      "inputs": [
+        "link ou referência da fonte",
+        "tema",
+        "data de publicação"
+      ],
+      "level": "especialista",
+      "name": "Curadoria de fontes",
+      "outputs": [
+        "fonte cadastrada",
+        "resumo do essencial",
+        "nível de confiança"
+      ],
+      "slug": "curadoria-fontes",
+      "status": "ativo",
+      "summary": "Selecionar fontes relevantes sobre IA aplicada, registrar origem e nível de confiança.",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "when_to_use": "Antes de publicar notícia, post ou recomendação de skill."
+    },
+    {
+      "area": "curadoria-noticias",
+      "created_at": "2026-12-21",
+      "id": "skl_verificacao-fatos",
+      "inputs": [
+        "afirmação a conferir",
+        "fonte primária"
+      ],
+      "level": "especialista",
+      "name": "Verificação de fatos",
+      "outputs": [
+        "afirmação confirmada, corrigida ou marcada como não verificada"
+      ],
+      "slug": "verificacao-fatos",
+      "status": "ativo",
+      "summary": "Conferir afirmações, números e datas na fonte original antes de publicar.",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "when_to_use": "Sempre que um texto citar número, regra, preço, taxa ou resultado."
+    },
+    {
+      "area": "linguagem-simples",
+      "created_at": "2026-12-21",
+      "id": "skl_resumo-linguagem-simples",
+      "inputs": [
+        "texto técnico original",
+        "público leitor"
+      ],
+      "level": "especialista",
+      "name": "Resumo em linguagem simples",
+      "outputs": [
+        "resumo curto",
+        "termos explicados",
+        "exemplo do dia a dia"
+      ],
+      "slug": "resumo-linguagem-simples",
+      "status": "ativo",
+      "summary": "Traduzir termo técnico para português claro, sem perder o sentido.",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "when_to_use": "Em notícias, glossário, respostas do fórum e textos de ajuda."
+    },
+    {
+      "area": "linguagem-simples",
+      "created_at": "2026-12-21",
+      "id": "skl_analogia-aplicada",
+      "inputs": [
+        "conceito",
+        "contexto de uso real"
+      ],
+      "level": "intermediario",
+      "name": "Analogia aplicada",
+      "outputs": [
+        "analogia em uma frase",
+        "onde se aplica",
+        "limite da analogia"
+      ],
+      "slug": "analogia-aplicada",
+      "status": "ativo",
+      "summary": "Explicar um conceito de IA com uma comparação concreta e um uso prático.",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "when_to_use": "Quando o conceito é abstrato ou novo para quem está começando."
+    },
+    {
+      "area": "forum-moderacao",
+      "created_at": "2026-12-21",
+      "id": "skl_moderacao-forum",
+      "inputs": [
+        "conteúdo sinalizado",
+        "regra da comunidade aplicável"
+      ],
+      "level": "especialista",
+      "name": "Moderação de fórum",
+      "outputs": [
+        "decisão registrada",
+        "motivo em linguagem simples"
+      ],
+      "slug": "moderacao-forum",
+      "status": "ativo",
+      "summary": "Revisar perguntas, respostas e denúncias com critério público e registro da ação.",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "when_to_use": "Ao aprovar, editar, fechar ou remover conteúdo do fórum."
+    },
+    {
+      "area": "forum-moderacao",
+      "created_at": "2026-12-21",
+      "id": "skl_gestao-reputacao",
+      "inputs": [
+        "evento de reputação",
+        "parâmetros de pontuação vigentes"
+      ],
+      "level": "intermediario",
+      "name": "Gestão de reputação",
+      "outputs": [
+        "evento registrado",
+        "saldo atualizado",
+        "nível de confiança"
+      ],
+      "slug": "gestao-reputacao",
+      "status": "ativo",
+      "summary": "Aplicar pontos e níveis de confiança de forma transparente e auditável.",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "when_to_use": "Ao registrar voto, resposta aceita, contribuição aprovada ou infração."
+    },
+    {
+      "area": "acessibilidade-design",
+      "created_at": "2026-12-21",
+      "id": "skl_auditoria-acessibilidade",
+      "inputs": [
+        "página ou componente",
+        "critérios WCAG aplicáveis"
+      ],
+      "level": "especialista",
+      "name": "Auditoria de acessibilidade",
+      "outputs": [
+        "lista de problemas",
+        "correções priorizadas",
+        "reteste"
+      ],
+      "slug": "auditoria-acessibilidade",
+      "status": "ativo",
+      "summary": "Conferir contraste, foco, leitura por tela, toque e navegação por teclado.",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "when_to_use": "Antes de publicar página nova ou mudança visual relevante."
+    },
+    {
+      "area": "acessibilidade-design",
+      "created_at": "2026-12-21",
+      "id": "skl_design-inclusivo",
+      "inputs": [
+        "fluxo do usuário",
+        "conteúdo real de exemplo"
+      ],
+      "level": "especialista",
+      "name": "Design inclusivo",
+      "outputs": [
+        "layout testado",
+        "padrões reutilizáveis"
+      ],
+      "slug": "design-inclusivo",
+      "status": "ativo",
+      "summary": "Desenhar telas legíveis no celular e no notebook, com hierarquia clara e sem corte de texto.",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "when_to_use": "Em layout, componentes, estados vazios e mensagens de erro."
+    },
+    {
+      "area": "marketplaces-ecommerce",
+      "created_at": "2026-12-21",
+      "id": "skl_precificacao-marketplaces",
+      "inputs": [
+        "custo do produto",
+        "canal de venda",
+        "taxas vigentes conferidas na fonte do canal"
+      ],
+      "level": "especialista",
+      "name": "Precificação em marketplaces",
+      "outputs": [
+        "preço mínimo",
+        "margem estimada",
+        "premissas explícitas"
+      ],
+      "slug": "precificacao-marketplaces",
+      "status": "ativo",
+      "summary": "Calcular preço mínimo, margem e preço ideal por canal, sem misturar regras entre canais.",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "when_to_use": "Ao responder dúvidas de preço, taxa, frete, ACOS/ROAS e margem."
+    },
+    {
+      "area": "seguranca-confianca",
+      "created_at": "2026-12-21",
+      "id": "skl_seguranca-privacidade",
+      "inputs": [
+        "fluxo que trata dados",
+        "tipo de dado envolvido"
+      ],
+      "level": "especialista",
+      "name": "Segurança e privacidade",
+      "outputs": [
+        "risco identificado",
+        "medida de proteção",
+        "registro da decisão"
+      ],
+      "slug": "seguranca-privacidade",
+      "status": "ativo",
+      "summary": "Evitar exposição de dados pessoais, credenciais e conteúdo não verificado.",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "when_to_use": "Em cadastro, publicação, moderação, integração e compartilhamento de arquivos."
+    }
+  ],
+  "meta": {
+    "collection": "skills",
+    "disclaimer": "Exemplos de simulação para modelar a base. Não são registros reais nem dados pessoais.",
+    "is_simulation": true,
+    "language": "pt-BR",
+    "schema_version": "1.0.0",
+    "updated_at": "2026-12-21"
+  }
+}

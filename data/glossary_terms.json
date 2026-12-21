@@ -1,0 +1,235 @@
+{
+  "items": [
+    {
+      "area": "curadoria-noticias",
+      "created_at": "2026-12-21",
+      "definition_simple": "Uma habilidade reutilizável, descrita passo a passo, que um agente ou pessoa pode aplicar de novo em situações parecidas.",
+      "example": "Uma skill de curadoria diz como escolher e registrar uma fonte antes de publicar.",
+      "id": "trm_skill",
+      "related_skill_ids": [
+        "skl_curadoria-fontes"
+      ],
+      "related_term_ids": [
+        "trm_agente-especialista",
+        "trm_prompt"
+      ],
+      "slug": "skill",
+      "status": "ativo",
+      "term": "Skill",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "area": "engenharia-arquitetura",
+      "created_at": "2026-12-21",
+      "definition_simple": "Um papel de trabalho focado em uma área, com missão, limites e skills próprias. Não é uma pessoa real.",
+      "example": "O agente de linguagem simples revisa o texto; o de curadoria confere a fonte.",
+      "id": "trm_agente-especialista",
+      "related_skill_ids": [
+        "skl_arquitetura-sistema"
+      ],
+      "related_term_ids": [
+        "trm_skill"
+      ],
+      "slug": "agente-especialista",
+      "status": "ativo",
+      "term": "Agente especialista",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "area": "linguagem-simples",
+      "created_at": "2026-12-21",
+      "definition_simple": "A instrução que você escreve para a IA: o que fazer, com que material, em que formato e com que limite.",
+      "example": "Resuma esta notícia em 5 linhas, em linguagem simples, citando a fonte.",
+      "id": "trm_prompt",
+      "related_skill_ids": [
+        "skl_resumo-linguagem-simples"
+      ],
+      "related_term_ids": [
+        "trm_modelo-de-ia",
+        "trm_skill"
+      ],
+      "slug": "prompt",
+      "status": "ativo",
+      "term": "Prompt",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "area": "engenharia-arquitetura",
+      "created_at": "2026-12-21",
+      "definition_simple": "O programa treinado que lê o prompt e gera a resposta. Modelos diferentes têm forças, limites e custos diferentes.",
+      "example": "Um modelo pode ser melhor em texto longo; outro, mais rápido e barato para tarefas curtas.",
+      "id": "trm_modelo-de-ia",
+      "related_skill_ids": [
+        "skl_arquitetura-sistema"
+      ],
+      "related_term_ids": [
+        "trm_prompt",
+        "trm_token"
+      ],
+      "slug": "modelo-de-ia",
+      "status": "ativo",
+      "term": "Modelo de IA",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "area": "dados",
+      "created_at": "2026-12-21",
+      "definition_simple": "Um pedaço de texto que o modelo processa. Custo e limite de tamanho costumam ser medidos em tokens.",
+      "example": "Um texto longo usa mais tokens do que uma pergunta curta, mesmo com o mesmo assunto.",
+      "id": "trm_token",
+      "related_skill_ids": [
+        "skl_modelagem-dados"
+      ],
+      "related_term_ids": [
+        "trm_modelo-de-ia"
+      ],
+      "slug": "token",
+      "status": "ativo",
+      "term": "Token",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "area": "dados",
+      "created_at": "2026-12-21",
+      "definition_simple": "Técnica em que a IA busca primeiro em documentos confiáveis e só depois responde, citando o que encontrou.",
+      "example": "Antes de responder sobre uma regra, o sistema busca na documentação oficial e mostra a fonte.",
+      "id": "trm_rag",
+      "related_skill_ids": [
+        "skl_modelagem-dados",
+        "skl_verificacao-fatos"
+      ],
+      "related_term_ids": [
+        "trm_fonte-primaria",
+        "trm_alucinacao"
+      ],
+      "slug": "rag",
+      "status": "ativo",
+      "term": "RAG",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "area": "seguranca-confianca",
+      "created_at": "2026-12-21",
+      "definition_simple": "Quando a IA afirma algo falso com aparência de certeza, como um número, uma data ou uma fonte que não existe.",
+      "example": "Citar uma taxa de marketplace inventada é alucinação: precisa conferir na fonte do canal.",
+      "id": "trm_alucinacao",
+      "related_skill_ids": [
+        "skl_verificacao-fatos"
+      ],
+      "related_term_ids": [
+        "trm_fonte-primaria",
+        "trm_rag"
+      ],
+      "slug": "alucinacao",
+      "status": "ativo",
+      "term": "Alucinação",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "area": "curadoria-noticias",
+      "created_at": "2026-12-21",
+      "definition_simple": "O documento original de quem criou a regra, o produto ou a pesquisa, sem intermediário resumindo.",
+      "example": "A página oficial de taxas do canal é fonte primária; um post comentando a taxa não é.",
+      "id": "trm_fonte-primaria",
+      "related_skill_ids": [
+        "skl_curadoria-fontes",
+        "skl_verificacao-fatos"
+      ],
+      "related_term_ids": [
+        "trm_alucinacao"
+      ],
+      "slug": "fonte-primaria",
+      "status": "ativo",
+      "term": "Fonte primária",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "area": "forum-moderacao",
+      "created_at": "2026-12-21",
+      "definition_simple": "Histórico público e auditável de contribuições úteis de um membro, convertido em pontos e nível de confiança.",
+      "example": "Resposta aceita como solução soma pontos; infração confirmada reduz.",
+      "id": "trm_reputacao",
+      "related_skill_ids": [
+        "skl_gestao-reputacao"
+      ],
+      "related_term_ids": [
+        "trm_moderacao"
+      ],
+      "slug": "reputacao",
+      "status": "ativo",
+      "term": "Reputação",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "area": "forum-moderacao",
+      "created_at": "2026-12-21",
+      "definition_simple": "Revisão de conteúdo publicado para manter a comunidade útil e respeitosa, sempre com motivo registrado.",
+      "example": "Fechar pergunta duplicada apontando para a resposta que já existe é moderação.",
+      "id": "trm_moderacao",
+      "related_skill_ids": [
+        "skl_moderacao-forum"
+      ],
+      "related_term_ids": [
+        "trm_reputacao"
+      ],
+      "slug": "moderacao",
+      "status": "ativo",
+      "term": "Moderação",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "area": "marketplaces-ecommerce",
+      "created_at": "2026-12-21",
+      "definition_simple": "Plataforma onde várias lojas vendem no mesmo lugar, cada uma seguindo as regras, taxas e prazos daquele canal.",
+      "example": "A mesma loja pode vender em dois marketplaces com taxas e regras de frete diferentes.",
+      "id": "trm_marketplace",
+      "related_skill_ids": [
+        "skl_precificacao-marketplaces"
+      ],
+      "related_term_ids": [
+        "trm_acos-e-roas"
+      ],
+      "slug": "marketplace",
+      "status": "ativo",
+      "term": "Marketplace",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "area": "marketplaces-ecommerce",
+      "created_at": "2026-12-21",
+      "definition_simple": "Medidas de anúncio: ACOS é quanto do valor vendido foi gasto em anúncio; ROAS é quantos reais de venda voltaram para cada real de anúncio.",
+      "example": "Se o anúncio custou 10 e vendeu 100, o ACOS é 10% e o ROAS é 10, antes de outros custos.",
+      "id": "trm_acos-e-roas",
+      "related_skill_ids": [
+        "skl_precificacao-marketplaces"
+      ],
+      "related_term_ids": [
+        "trm_marketplace"
+      ],
+      "slug": "acos-e-roas",
+      "status": "ativo",
+      "term": "ACOS e ROAS",
+      "updated_at": "2026-12-21",
+      "version": 1
+    }
+  ],
+  "meta": {
+    "collection": "glossary_terms",
+    "disclaimer": "Glossário inicial de exemplo (simulação de conteúdo), em linguagem simples, para ser revisado antes de publicação oficial.",
+    "is_simulation": true,
+    "language": "pt-BR",
+    "schema_version": "1.0.0",
+    "updated_at": "2026-12-21"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "items": [
+    {
+      "author_member_id": "mem_especialista-exemplo-01",
+      "body": "Confira três coisas: quem publicou, se há link para a fonte primária e se a data faz sentido. Sem fonte primária, trate como pista, não como prova, e marque como não verificado.",
+      "created_at": "2026-12-21",
+      "id": "ans_exemplo-conferir-fonte-01",
+      "is_accepted": true,
+      "question_id": "qst_exemplo-como-conferir-fonte",
+      "source_ids": [
+        "src_documentacao-oficial-exemplo"
+      ],
+      "status": "publicada",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "vote_score": 9
+    },
+    {
+      "author_member_id": "mem_membro-exemplo-01",
+      "body": "Complemento de simulação: compare a afirmação com pelo menos uma segunda fonte independente antes de compartilhar.",
+      "created_at": "2026-12-21",
+      "id": "ans_exemplo-conferir-fonte-02",
+      "is_accepted": false,
+      "question_id": "qst_exemplo-como-conferir-fonte",
+      "source_ids": [
+        "src_comunidade-exemplo"
+      ],
+      "status": "publicada",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "vote_score": 2
+    },
+    {
+      "author_member_id": "mem_especialista-exemplo-01",
+      "body": "Não é a mesma conta. Cada canal tem taxa, regra de frete e cenário próprios. Monte o preço mínimo por canal, com a taxa conferida na fonte oficial de cada um, e deixe as premissas escritas.",
+      "created_at": "2026-12-21",
+      "id": "ans_exemplo-preco-minimo-01",
+      "is_accepted": true,
+      "question_id": "qst_exemplo-preco-minimo-canal",
+      "source_ids": [
+        "src_documentacao-oficial-exemplo"
+      ],
+      "status": "publicada",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "vote_score": 11
+    },
+    {
+      "author_member_id": "mem_membro-exemplo-02",
+      "body": "Exemplo de simulação: depois do preço mínimo, confira a margem com e sem anúncio, separando ACOS/ROAS dos demais custos.",
+      "created_at": "2026-12-21",
+      "id": "ans_exemplo-preco-minimo-02",
+      "is_accepted": false,
+      "question_id": "qst_exemplo-preco-minimo-canal",
+      "source_ids": [],
+      "status": "publicada",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "vote_score": 3
+    },
+    {
+      "author_member_id": "mem_membro-exemplo-01",
+      "body": "Use a analogia do manual: a IA abre o documento certo antes de responder e mostra de onde tirou. Depois dê um exemplo da rotina da pessoa.",
+      "created_at": "2026-12-21",
+      "id": "ans_exemplo-explicar-rag-01",
+      "is_accepted": false,
+      "question_id": "qst_exemplo-explicar-rag-simples",
+      "source_ids": [
+        "src_pesquisa-academica-exemplo"
+      ],
+      "status": "publicada",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "vote_score": 4
+    },
+    {
+      "author_member_id": "mem_moderador-exemplo-01",
+      "body": "Resposta de simulação aguardando revisão de linguagem simples antes de ser marcada como aceita.",
+      "created_at": "2026-12-21",
+      "id": "ans_exemplo-explicar-rag-02",
+      "is_accepted": false,
+      "question_id": "qst_exemplo-explicar-rag-simples",
+      "source_ids": [],
+      "status": "em-revisao",
+      "updated_at": "2026-12-21",
+      "version": 1,
+      "vote_score": 0
+    }
+  ],
+  "meta": {
+    "collection": "forum_answers",
+    "disclaimer": "Respostas de exemplo (simulação) com membros fictícios. Sem dados pessoais.",
+    "is_simulation": true,
+    "language": "pt-BR",
+    "schema_version": "1.0.0",
+    "updated_at": "2026-12-21"
+  }
+}

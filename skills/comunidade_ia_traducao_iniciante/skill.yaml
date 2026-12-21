@@ -1,0 +1,5 @@
+name: comunidade_ia_traducao_iniciante
+title: Comunidade de IA — Tradução para iniciante
+description: Traduzir termos e documentos longos de IA para português brasileiro que iniciante entende, com termo original preservado, exemplo concreto e fidelidade à fonte.
+category: Community
+include_in_prompt: true

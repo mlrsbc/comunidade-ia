@@ -1,0 +1,5 @@
+name: comunidade_ia_curadoria_noticias_humanizada
+title: Comunidade de IA — Curadoria de notícias humanizada
+description: Curar notícias de IA para a comunidade e reescrevê-las em português brasileiro humano, sem padrão de escrita de IA, com fonte conferida e impacto prático para iniciante.
+category: Community
+include_in_prompt: true

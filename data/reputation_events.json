@@ -1,0 +1,96 @@
+{
+  "items": [
+    {
+      "created_at": "2026-12-21",
+      "event_type": "resposta-aceita",
+      "id": "rep_exemplo-resposta-aceita-01",
+      "member_id": "mem_especialista-exemplo-01",
+      "parameter_id": "par_reputacao-resposta-aceita",
+      "points_delta": 15,
+      "reason": "Resposta aceita como solução (simulação).",
+      "status": "aplicado",
+      "target_id": "ans_exemplo-conferir-fonte-01",
+      "target_type": "forum_answers",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "created_at": "2026-12-21",
+      "event_type": "resposta-aceita",
+      "id": "rep_exemplo-resposta-aceita-02",
+      "member_id": "mem_especialista-exemplo-01",
+      "parameter_id": "par_reputacao-resposta-aceita",
+      "points_delta": 15,
+      "reason": "Resposta aceita como solução (simulação).",
+      "status": "aplicado",
+      "target_id": "ans_exemplo-preco-minimo-01",
+      "target_type": "forum_answers",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "created_at": "2026-12-21",
+      "event_type": "voto-positivo",
+      "id": "rep_exemplo-voto-positivo-01",
+      "member_id": "mem_membro-exemplo-01",
+      "parameter_id": "par_reputacao-voto-positivo",
+      "points_delta": 2,
+      "reason": "Voto positivo recebido (simulação).",
+      "status": "aplicado",
+      "target_id": "ans_exemplo-explicar-rag-01",
+      "target_type": "forum_answers",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "created_at": "2026-12-21",
+      "event_type": "voto-positivo",
+      "id": "rep_exemplo-voto-positivo-02",
+      "member_id": "mem_membro-exemplo-02",
+      "parameter_id": "par_reputacao-voto-positivo",
+      "points_delta": 2,
+      "reason": "Voto positivo recebido (simulação).",
+      "status": "aplicado",
+      "target_id": "qst_exemplo-preco-minimo-canal",
+      "target_type": "forum_questions",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "created_at": "2026-12-21",
+      "event_type": "voto-negativo",
+      "id": "rep_exemplo-voto-negativo-01",
+      "member_id": "mem_novo-membro-exemplo-01",
+      "parameter_id": "par_reputacao-voto-negativo",
+      "points_delta": -1,
+      "reason": "Voto negativo recebido (simulação).",
+      "status": "aplicado",
+      "target_id": "qst_exemplo-duplicada-simulacao",
+      "target_type": "forum_questions",
+      "updated_at": "2026-12-21",
+      "version": 1
+    },
+    {
+      "created_at": "2026-12-21",
+      "event_type": "contribuicao-aprovada",
+      "id": "rep_exemplo-contribuicao-aprovada-01",
+      "member_id": "mem_membro-exemplo-01",
+      "parameter_id": null,
+      "points_delta": 5,
+      "reason": "Sugestão de termo aprovada para o glossário (simulação; valor manual registrado).",
+      "status": "aplicado",
+      "target_id": "trm_rag",
+      "target_type": "glossary_terms",
+      "updated_at": "2026-12-21",
+      "version": 1
+    }
+  ],
+  "meta": {
+    "collection": "reputation_events",
+    "disclaimer": "Eventos de reputação de exemplo (simulação). Pontos seguem parameters.json; saldos em members.json são ilustrativos.",
+    "is_simulation": true,
+    "language": "pt-BR",
+    "schema_version": "1.0.0",
+    "updated_at": "2026-12-21"
+  }
+}

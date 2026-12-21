@@ -1,0 +1,144 @@
+{
+  "items": [
+    {
+      "created_at": "2026-12-21",
+      "generated_by_agent_id": "agt_dados",
+      "id": "msn_2026-12-19",
+      "period_label": "dia (simulação)",
+      "snapshot_date": "2026-12-19",
+      "status": "simulacao",
+      "updated_at": "2026-12-21",
+      "values": [
+        {
+          "metric_definition_id": "mdf_posts-publicados",
+          "value": 0
+        },
+        {
+          "metric_definition_id": "mdf_perguntas-abertas",
+          "value": 1
+        },
+        {
+          "metric_definition_id": "mdf_taxa-resposta-aceita",
+          "value": 0.5
+        },
+        {
+          "metric_definition_id": "mdf_fontes-alta-confianca",
+          "value": 3
+        },
+        {
+          "metric_definition_id": "mdf_termos-glossario",
+          "value": 12
+        },
+        {
+          "metric_definition_id": "mdf_acoes-moderacao",
+          "value": 1
+        },
+        {
+          "metric_definition_id": "mdf_membros-ativos",
+          "value": 3
+        },
+        {
+          "metric_definition_id": "mdf_skills-ativas",
+          "value": 12
+        }
+      ],
+      "version": 1
+    },
+    {
+      "created_at": "2026-12-21",
+      "generated_by_agent_id": "agt_dados",
+      "id": "msn_2026-12-20",
+      "period_label": "dia (simulação)",
+      "snapshot_date": "2026-12-20",
+      "status": "simulacao",
+      "updated_at": "2026-12-21",
+      "values": [
+        {
+          "metric_definition_id": "mdf_posts-publicados",
+          "value": 0
+        },
+        {
+          "metric_definition_id": "mdf_perguntas-abertas",
+          "value": 1
+        },
+        {
+          "metric_definition_id": "mdf_taxa-resposta-aceita",
+          "value": 0.67
+        },
+        {
+          "metric_definition_id": "mdf_fontes-alta-confianca",
+          "value": 3
+        },
+        {
+          "metric_definition_id": "mdf_termos-glossario",
+          "value": 12
+        },
+        {
+          "metric_definition_id": "mdf_acoes-moderacao",
+          "value": 2
+        },
+        {
+          "metric_definition_id": "mdf_membros-ativos",
+          "value": 4
+        },
+        {
+          "metric_definition_id": "mdf_skills-ativas",
+          "value": 12
+        }
+      ],
+      "version": 1
+    },
+    {
+      "created_at": "2026-12-21",
+      "generated_by_agent_id": "agt_dados",
+      "id": "msn_2026-12-21",
+      "period_label": "dia (simulação)",
+      "snapshot_date": "2026-12-21",
+      "status": "simulacao",
+      "updated_at": "2026-12-21",
+      "values": [
+        {
+          "metric_definition_id": "mdf_posts-publicados",
+          "value": 0
+        },
+        {
+          "metric_definition_id": "mdf_perguntas-abertas",
+          "value": 1
+        },
+        {
+          "metric_definition_id": "mdf_taxa-resposta-aceita",
+          "value": 0.67
+        },
+        {
+          "metric_definition_id": "mdf_fontes-alta-confianca",
+          "value": 3
+        },
+        {
+          "metric_definition_id": "mdf_termos-glossario",
+          "value": 12
+        },
+        {
+          "metric_definition_id": "mdf_acoes-moderacao",
+          "value": 3
+        },
+        {
+          "metric_definition_id": "mdf_membros-ativos",
+          "value": 5
+        },
+        {
+          "metric_definition_id": "mdf_skills-ativas",
+          "value": 12
+        }
+      ],
+      "version": 1
+    }
+  ],
+  "meta": {
+    "collection": "metrics_snapshots",
+    "disclaimer": "Retratos de métricas de exemplo (simulação). Valores ilustrativos, não são resultados reais da comunidade.",
+    "is_simulation": true,
+    "language": "pt-BR",
+    "schema_version": "1.0.0",
+    "updated_at": "2026-12-21"
+  }
+}
