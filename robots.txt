@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mlrsbc.github.io/comunidade-ia/sitemap.xml

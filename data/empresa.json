@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "name": "IA com Critério",
+    "status": "nome provisório em validação",
+    "updated_at": "2026-12-21",
+    "note": "Hipóteses rotuladas; sem clientes, vendas ou depoimentos próprios."
+  },
+  "thesis": "Curadoria auditada de skills e agentes traduzida para português e transformada em sistema testável; sprint assistido gera caixa e prova.",
+  "persona": "Profissional aplicado brasileiro, iniciante a intermediário, que quer IA trabalhando sem perder custo, segurança e critério.",
+  "offers": [
+    {
+      "step": 0,
+      "name": "Notícias auditadas e guia gratuito",
+      "price_brl": 0,
+      "status": "notícias no ar"
+    },
+    {
+      "step": 1,
+      "name": "Leia e Adapte uma Skill",
+      "price_brl": 19,
+      "status": "em validação"
+    },
+    {
+      "step": 2,
+      "name": "Pack de skills por problema",
+      "price_brl": "67-297",
+      "status": "hipótese"
+    },
+    {
+      "step": 3,
+      "name": "Assinatura de curadoria",
+      "price_brl": "29.90-97/mês",
+      "status": "depois da prova"
+    },
+    {
+      "step": 4,
+      "name": "Sprint/workshop assistido",
+      "price_brl": "997-1797",
+      "status": "tese principal"
+    },
+    {
+      "step": 5,
+      "name": "Diagnóstico e implementação",
+      "price_brl": "497-15000",
+      "status": "sem agenda aberta"
+    }
+  ],
+  "opportunities_ranking": [
+    "Sprint assistido: 1 sistema no ar em 14 dias",
+    "Skills auditadas em português por função",
+    "Diagnóstico pago de IA para equipe",
+    "Assinatura enxuta de curadoria",
+    "Curso curto de um resultado",
+    "Templates de automação",
+    "Workshop para equipe",
+    "Triagem e organização assistidas",
+    "Notícia e newsletter auditadas",
+    "Kit de uso seguro de IA"
+  ],
+  "validation": {
+    "kill": "menos de 3 pagamentos após 30 conversas e demonstração; suporte >3h/aluno; reembolso >20%; conclusão <50%",
+    "scale": "2 turmas 8-12 vagas, conclusão >=70%, reembolso <10%, suporte <1.5h/aluno, >=30% próximo degrau"
+  },
+  "guardrails": [
+    "sem grupo aberto",
+    "sem promessa de renda",
+    "fonte oficial clicável",
+    "selo testado ou só lido",
+    "auditoria com validade",
+    "aprovação humana"
+  ]
+}
