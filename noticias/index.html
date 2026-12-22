@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="canonical" href="https://mlrsbc.github.io/comunidade-ia/noticias/">
+<script>var t=localStorage.getItem('ia-theme');if(t)document.documentElement.dataset.theme=t</script>
 <title>Notícias auditadas — IA com Critério</title>
 <meta name="description" content="Notícias de IA para o profissional aplicado: consequência primeiro, termo explicado, prova com fonte oficial, risco dito e regra de bolso em cada matéria.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -205,17 +207,31 @@ aside .side{position:sticky;top:206px;display:flex;flex-direction:column;gap:16p
 .fontes a{display:inline-flex;align-items:center;min-height:36px;color:var(--on-black);text-decoration:none;border-bottom:2px solid #444;word-break:break-all}
 .fontes a:hover{border-bottom-color:var(--yellow);color:var(--yellow)}
 .fontes .who{color:#9a9a93;font-family:"IBM Plex Mono",monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;display:block;margin-top:10px}
+
+/* ---------- Integração com o site ---------- */
+.sitebar{position:sticky;top:0;z-index:70;background:var(--black);color:var(--on-black)}
+.sitebar .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.sitebar .brand{font-weight:900;text-decoration:none;font-size:1.05rem;color:var(--on-black)}
+.sitebar .brand i{display:inline-block;width:10px;height:10px;background:var(--yellow);border-radius:50%;margin-left:3px}
+.sitebar nav{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto;align-items:center}
+.sitebar nav a{color:var(--on-black);text-decoration:none;font-size:.95rem;opacity:.92}
+.sitebar nav a:hover{opacity:1;border-bottom:2px solid var(--yellow)}
+.sitebar nav a[aria-current]{border-bottom:2px solid var(--yellow);font-weight:700;opacity:1}
+.sitebar .cta{background:var(--yellow);color:#111;font-weight:800;padding:8px 14px;border-radius:999px}
+.sitefoot{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--muted);margin-top:8px}
+.sitefoot a{color:inherit}
 </style>
 </head>
 <body>
+<header class="sitebar"><div class="wrap"><a class="brand" href="../">IA com Critério<i></i></a><nav aria-label="Principal"><a href="../produto/">Produto</a><a href="../oportunidades/">Oportunidades</a><a href="../como-funciona/">Como funciona</a><a href="./" aria-current="page">Notícias</a><a href="../fontes-e-metodo/">Fontes</a><a href="../faq/">FAQ</a><a class="cta" href="../contato/">Acompanhar</a></nav></div></header>
 <div id="progress" aria-hidden="true"></div>
 
 <header class="cover">
   <div class="wrap">
-    <p class="kicker">Portal de notícias · IA aplicada · 21 de dezembro de 2026</p>
+    <p class="kicker">Portal de notícias · IA aplicada · atualizado em 22 de dezembro de 2026</p>
     <h1>IA trabalhando, sem você virar refém da ferramenta<span class="dot">.</span></h1>
     <p class="lead">Para o profissional aplicado que quer IA na rotina sem perder custo, segurança e critério. Cada notícia abre pela consequência, explica o termo, mostra a prova com fonte oficial, diz o risco e fecha com uma regra de bolso.</p>
-    <p class="byline">Nesta edição: <b>12 repositórios acima de 50 mil stars auditados</b>, as pessoas de grandes marcas que abriram skills e o plantão das empresas — com <b>link da fonte oficial em cada matéria</b>.</p>
+    <p class="byline">Nesta edição: <b>12 repositórios acima de 50 mil stars auditados</b>, as pessoas de grandes marcas que abriram skills e o plantão das empresas — agora com <b>4 notas novas de 21 e 22 de dezembro</b> (Anthropic, Google e GitHub) e <b>link da fonte oficial em cada matéria</b>.</p>
     <div class="cover-cta">
       <a class="btn" href="#repositorios">Ver os repositórios auditados</a>
       <a class="btn ghost" href="#noticias">Ler as notícias</a>
@@ -224,7 +240,7 @@ aside .side{position:sticky;top:206px;display:flex;flex-direction:column;gap:16p
     <div class="cover-stats">
       <div><b>12 repos</b><span>acima de 50 mil stars, auditados</span></div>
       <div><b>10 matérias</b><span>pessoas e o que abriram</span></div>
-      <div><b>12 notas</b><span>plantão das empresas</span></div>
+      <div><b>16 notas</b><span>plantão das empresas</span></div>
       <div><b>Fonte oficial</b><span>link clicável em cada matéria</span></div>
     </div>
   </div>
@@ -701,6 +717,34 @@ aside .side{position:sticky;top:206px;display:flex;flex-direction:column;gap:16p
   <h2><span class="bar"></span>Plantão das empresas</h2>
   <p class="sub">Notas curtas dos repositórios oficiais e de organização — separados dos projetos pessoais. Cada nota traz o essencial em balão, a regra de bolso e o link da <b>Fonte oficial</b>.</p>
   <div class="briefs" id="briefs">
+    <article class="brief" id="brief-anthropic-opus-56" data-kind="empresa" data-search="anthropic claude opus 5.6 sonnet 5.6 modelo novo preco salvaguarda pretraining lancamento dezembro">
+      <h3>Anthropic — Claude novo, preço igual <span class="badge">Oficial · 21 dez 2026</span></h3>
+      <p>A Anthropic lançou o <b>Claude Opus 5.6</b> e o <b>Claude Sonnet 5.6</b> cobrando o mesmo por token da geração anterior (US$ 4/US$ 20 e US$ 2/US$ 10 por milhão de tokens, entrada/saída). O Sonnet 5.6 virou o modelo padrão do plano gratuito, os dois entraram no agente Claude Duet e alimentam o novo Claude 3D Builds. Até 3 de janeiro, planos pagos elegíveis têm até o dobro de uso. O outro lado: as salvaguardas ficaram mais duras — biologia, cibersegurança, criptografia e, só no Opus, bloqueio a pesquisa de pré-treinamento de modelos, com desvio automático para um modelo anterior nesses pedidos.</p>
+      <div class="balao"><b>O essencial</b><p>Quem usa Claude no dia a dia ganha modelo mais capaz sem pagar mais por token; quem pesquisa como modelos são treinados pode bater no bloqueio e ser atendido por um modelo antigo sem escolher isso.</p></div>
+      <div class="regra"><b>Regra de bolso</b><span>Modelo novo com preço igual se testa na sua tarefa real — e salvaguarda nova se descobre lendo o anúncio oficial, não no meio do trabalho.</span></div>
+      <a class="repo-link" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Fonte oficial — Anthropic ↗</a></article>
+
+    <article class="brief" id="brief-google-gemini-helium" data-kind="empresa" data-search="google deepmind gemini helium neon pos-treino modelo rapido barato agente dezembro blog">
+      <h3>Google — Gemini Helium e os bastidores do acerto <span class="badge">Oficial · 22 dez 2026</span></h3>
+      <p>No blog oficial, o Google contou como o Gemini voltou à fronteira: reconstruiu dados de código e de agentes, a receita de pós-treino e as avaliações — e colocou mais de 100 mil engenheiros trabalhando em fluxo de agente. O modelo novo da semana é o <b>Gemini Helium</b>: no ajuste padrão, ele empata no topo da inteligência do Gemini Hydrogen usando mais de 40% menos tokens de saída, virou o modelo padrão do agente do app Gemini e chegou ao Modo IA da Busca para assinantes Pro e Ultra. Número de benchmark aqui é medição da própria empresa, publicada no relatório de segurança dela.</p>
+      <div class="balao"><b>O essencial</b><p>Modelo “mais barato por tarefa” importa mais que modelo “mais inteligente no papel”: menos token por resposta certa é o que aparece na conta no fim do mês.</p></div>
+      <div class="regra"><b>Regra de bolso</b><span>Compare custo por tarefa concluída, não só preço por token nem posição em ranking do fabricante.</span></div>
+      <a class="repo-link" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/" target="_blank" rel="noopener">Fonte oficial — Google ↗</a></article>
+
+    <article class="brief" id="brief-google-ultra-agentes" data-kind="empresa" data-search="google ai ultra plano agentes codigo terceiros amp opencode piloto permissao dezembro">
+      <h3>Google — seu plano AI Ultra dentro de agentes de terceiros <span class="badge">Oficial · 9 dez 2026</span></h3>
+      <p>Um piloto do Google deixa o assinante do <b>Google AI Ultra</b> usar a cota do plano dentro de agentes de código de outras empresas — Amp, fx da Vercel, Hermes Agent, omp, OpenClaw, OpenCode e Pi — com uma cota mensal separada, sem mexer nos limites do app Gemini, do AI Studio ou do Antigravity. O piloto vai até 9 de janeiro de 2027. O ponto de critério está no anúncio: a conexão dá só permissão de inferência (rodar o modelo); ela <b>não</b> abre Gmail, Drive, conversas do Gemini nem chaves da API.</p>
+      <div class="balao"><b>O essencial</b><p>É o desenho certo de integração: conectar a ferramenta nova sem entregar a casa inteira junto. Permissão escrita e limitada vale mais que promessa de “integração total”.</p></div>
+      <div class="regra"><b>Regra de bolso</b><span>Antes de conectar qualquer agente à sua conta, pergunte o que a permissão alcança — se a resposta for “tudo”, não conecte.</span></div>
+      <a class="repo-link" href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" target="_blank" rel="noopener">Fonte oficial — Google ↗</a></article>
+
+    <article class="brief" id="brief-github-skills-dia-a-dia" data-kind="empresa" data-search="github copilot skills funcionarios todo dia skill.md sort-docs contrato legenda slo criar primeira skill">
+      <h3>GitHub — as skills que os funcionários usam todo dia <span class="badge">Oficial · 21 dez 2026</span></h3>
+      <p>O GitHub abriu, no blog oficial, cinco skills de Copilot que funcionários usam no trabalho de verdade: achar as páginas afetadas quando um trecho compartilhado de documentação muda; conferir um resumo de contrato contra a cláusula original, lado a lado; queimar legenda em vídeo vertical fora da zona dos botões do Reels e do TikTok; procurar resposta em conversa, e-mail e tópicos antes de cobrar alguém; e comparar a meta de disponibilidade de um serviço com a diretriz interna. E ensinou o começo: uma skill é uma pasta com um arquivo <code>SKILL.md</code> que diz quando usar e como fazer — a primeira sugerida, <code>sort-docs</code>, só classifica caminhos de arquivo antes de uma revisão.</p>
+      <div class="balao"><b>O essencial</b><p>Nenhuma das cinco “faz o trabalho sozinha”: todas preparam, conferem e apontam — quem decide e revisa continua sendo a pessoa. É esse o formato de skill que vale copiar.</p></div>
+      <div class="regra"><b>Regra de bolso</b><span>Sua primeira skill deve ser pequena, chata e repetida toda semana — classificar, conferir, procurar — não a tarefa mais criativa que você tem.</span></div>
+      <a class="repo-link" href="https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/" target="_blank" rel="noopener">Fonte oficial — GitHub ↗</a></article>
+
     <article class="brief" data-kind="empresa" data-search="anthropic oficial skills xlsx docx pdf pptx skill-creator documentos">
       <h3>Anthropic <span class="badge">Oficial</span></h3>
       <p>Criado em 22 set 2025 · <b>210.325 stars · 24.617 forks</b>. Muitas skills Apache-2.0, incluindo documentos <code>docx</code> <code>pdf</code> <code>pptx</code> <code>xlsx</code>, template, especificação e exemplos. Aviso do próprio repositório: demonstração e educação — testar antes de uso crítico.</p>
@@ -946,11 +990,11 @@ aside .side{position:sticky;top:206px;display:flex;flex-direction:column;gap:16p
     themeBtn.setAttribute('aria-pressed',dark?'true':'false');
   }
   themeBtn.addEventListener('click',function(){
-    document.documentElement.setAttribute('data-theme',isDark()?'light':'dark');
+    var n=isDark()?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('ia-theme',n)}catch(e){}
     syncTheme();
   });
   syncTheme();
 })();
 </script>
-<p style="max-width:1180px;margin:24px auto;padding:0 20px"><a href="../">← Voltar para a empresa</a> · <a href="../produto/">Produto em validação</a></p></body>
+<footer class="sitefoot"><div class="wrap"><strong>IA com Critério</strong> — nome provisório de projeto em validação. Sem venda aberta neste site hoje. Sem grupo aberto. Atualizado em 22 de dezembro de 2026.<br><a href="../fontes-e-metodo/">Fontes e método</a> · <a href="../faq/">Perguntas frequentes</a> · <a href="../contato/">Contato e lista</a> · <a href="../">Página inicial</a></div></footer></body>
 </html>
